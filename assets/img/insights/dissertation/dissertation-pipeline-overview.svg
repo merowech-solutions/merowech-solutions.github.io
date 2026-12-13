@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-label="End-to-end Visual Explainable AI loop for time series classification combining attributions, counterfactuals, quantitative verification, and local-to-global analytics">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7C5A47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#C2410C"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="390" fill="#FFFFFF"/>
+
+  <!-- Top Header Strip -->
+  <text x="20" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#C2410C">VISUAL XAI LOOP FOR TIME SERIES CLASSIFICATION</text>
+  <text x="940" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#7C5A47">Attributions + Counterfactuals + Verification</text>
+
+  <!-- COLUMN 1: INPUT & BLACK-BOX MODEL -->
+  <rect x="20" y="46" width="196" height="260" rx="10" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.5"/>
+  <text x="34" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#7C5A47">1. INPUT &amp; MODEL</text>
+
+  <!-- Mini Signal Box -->
+  <rect x="34" y="82" width="168" height="88" rx="7" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <text x="44" y="100" font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2B1A12">Time Series x(t)</text>
+  <rect x="128" y="108" width="38" height="50" fill="#C2410C" fill-opacity="0.16" rx="2"/>
+  <path d="M 44 138 L 60 134 L 74 141 L 90 131 L 106 138 L 122 135 L 136 154 L 148 114 L 160 144 L 174 134 L 192 138" fill="none" stroke="#2B1A12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <line x1="118" y1="173" x2="118" y2="193" stroke="#7C5A47" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+
+  <!-- Model Box -->
+  <rect x="34" y="199" width="168" height="92" rx="7" fill="#FFFFFF" stroke="#2B1A12" stroke-width="1.6"/>
+  <text x="118" y="222" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="12" font-weight="700" fill="#2B1A12">Black-Box Classifier</text>
+  <text x="118" y="239" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="10.5" fill="#7C5A47">CNN / ResNet / Transformer</text>
+  <rect x="46" y="252" width="144" height="26" rx="13" fill="#C2410C"/>
+  <text x="118" y="269" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF7ED">ŷ = Anomaly (0.94)</text>
+
+  <!-- Branch Arrows Col 1 -> Col 2 -->
+  <path d="M 216 146 C 232 146, 224 107, 242 107" fill="none" stroke="#7C5A47" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+  <path d="M 216 242 C 232 242, 224 245, 242 245" fill="none" stroke="#7C5A47" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+
+  <!-- COLUMN 2: COMPLEMENTARY EXPLANATIONS -->
+  <!-- 2A: Attributions -->
+  <rect x="246" y="46" width="214" height="122" rx="10" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.5"/>
+  <text x="260" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#C2410C">2A. ATTRIBUTIONS (“WHY?”)</text>
+  <rect x="260" y="79" width="186" height="54" rx="6" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <rect x="358" y="83" width="44" height="46" fill="#C2410C" fill-opacity="0.24" rx="2"/>
+  <path d="M 270 109 L 288 106 L 306 112 L 324 104 L 342 109 L 362 124 L 378 89 L 394 117 L 414 105 L 436 109" fill="none" stroke="#2B1A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260" y="153" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#2B1A12">Ranks high-relevance steps &amp; motifs</text>
+
+  <!-- 2B: Counterfactuals -->
+  <rect x="246" y="184" width="214" height="122" rx="10" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.5"/>
+  <text x="260" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#0F766E">2B. COUNTERFACTUALS (“WHAT-IF?”)</text>
+  <rect x="260" y="217" width="186" height="54" rx="6" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <path d="M 270 247 L 288 244 L 306 250 L 324 242 L 342 247 L 362 262 L 378 227 L 394 255 L 414 243 L 436 247" fill="none" stroke="#2B1A12" stroke-width="1.7" stroke-opacity="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 342 247 Q 368 242 394 246 L 414 243 L 436 247" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <text x="260" y="291" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#2B1A12">Minimal realistic edit: ŷ → Normal</text>
+
+  <!-- Merge Arrows Col 2 -> Col 3 -->
+  <path d="M 460 107 C 476 107, 470 156, 486 156" fill="none" stroke="#7C5A47" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+  <path d="M 460 245 C 476 245, 470 202, 486 202" fill="none" stroke="#7C5A47" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+
+  <!-- COLUMN 3: QUANTITATIVE VERIFICATION -->
+  <rect x="490" y="46" width="212" height="260" rx="10" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.5"/>
+  <text x="504" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#7C5A47">3. VERIFICATION GATES</text>
+
+  <!-- Gate 1: Faithfulness -->
+  <rect x="504" y="82" width="184" height="100" rx="7" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <text x="514" y="101" font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2B1A12">Perturbation Faithfulness</text>
+  <line x1="520" y1="158" x2="672" y2="158" stroke="#E5D7C6" stroke-width="1"/>
+  <line x1="520" y1="114" x2="520" y2="158" stroke="#E5D7C6" stroke-width="1"/>
+  <path d="M 522 119 Q 576 122 668 128" fill="none" stroke="#7C5A47" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <path d="M 522 119 C 544 121, 560 148, 668 153" fill="none" stroke="#C2410C" stroke-width="2.4"/>
+  <text x="514" y="174" font-family="Manrope, system-ui, sans-serif" font-size="10" fill="#7C5A47">Masking top steps drops p(ŷ)</text>
+
+  <!-- Gate 2: ASI -->
+  <rect x="504" y="194" width="184" height="97" rx="7" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <text x="514" y="213" font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2B1A12">Stability Indicator (ASI)</text>
+  <rect x="518" y="226" width="152" height="9" rx="2" fill="#F3EADF"/>
+  <rect x="596" y="226" width="28" height="9" rx="2" fill="#C2410C"/>
+  <rect x="518" y="240" width="152" height="9" rx="2" fill="#F3EADF"/>
+  <rect x="594" y="240" width="30" height="9" rx="2" fill="#C2410C"/>
+  <rect x="518" y="254" width="152" height="9" rx="2" fill="#F3EADF"/>
+  <rect x="597" y="254" width="27" height="9" rx="2" fill="#C2410C"/>
+  <text x="514" y="281" font-family="Manrope, system-ui, sans-serif" font-size="10" fill="#7C5A47">Aligned peaks under input jitter</text>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <line x1="702" y1="176" x2="725" y2="176" stroke="#7C5A47" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+
+  <!-- COLUMN 4: LOCAL <-> GLOBAL VISUAL ANALYTICS -->
+  <rect x="729" y="46" width="211" height="260" rx="10" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.5"/>
+  <text x="743" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#7C5A47">4. VISUAL ANALYTICS</text>
+
+  <!-- Mini 2D Scatter + Dense Strip -->
+  <rect x="743" y="82" width="183" height="118" rx="7" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <text x="753" y="100" font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2B1A12">Global ↔ Local Drill-Down</text>
+  <!-- Left mini scatter -->
+  <rect x="753" y="110" width="76" height="76" rx="4" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1"/>
+  <circle cx="770" cy="132" r="3" fill="#2B1A12"/>
+  <circle cx="778" cy="126" r="3" fill="#2B1A12"/>
+  <circle cx="766" cy="142" r="3" fill="#2B1A12"/>
+  <circle cx="772" cy="166" r="3" fill="#0F766E"/>
+  <circle cx="784" cy="171" r="3" fill="#0F766E"/>
+  <circle cx="808" cy="146" r="3.2" fill="#C2410C"/>
+  <circle cx="814" cy="154" r="3.2" fill="#C2410C"/>
+  <circle cx="804" cy="158" r="3.2" fill="#C2410C"/>
+  <circle cx="809" cy="152" r="14" fill="none" stroke="#C2410C" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <!-- Right mini dense pixel -->
+  <rect x="839" y="110" width="76" height="76" rx="4" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1"/>
+  <rect x="844" y="118" width="66" height="10" fill="#F3EADF"/>
+  <rect x="854" y="118" width="12" height="10" fill="#C2410C"/>
+  <rect x="844" y="132" width="66" height="10" fill="#F3EADF"/>
+  <rect x="854" y="132" width="12" height="10" fill="#C2410C"/>
+  <rect x="844" y="146" width="66" height="10" fill="#F3EADF"/>
+  <rect x="854" y="146" width="12" height="10" fill="#C2410C" stroke="#2B1A12" stroke-width="1"/>
+  <rect x="844" y="160" width="66" height="10" fill="#F3EADF"/>
+  <rect x="854" y="160" width="12" height="10" fill="#C2410C"/>
+
+  <!-- Outcome Box -->
+  <rect x="743" y="212" width="183" height="79" rx="7" fill="#F3EADF" stroke="#C2410C" stroke-width="1.4"/>
+  <text x="834" y="238" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="12" font-weight="800" fill="#2B1A12">Model Debugging &amp; Trust</text>
+  <text x="834" y="257" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="10.5" fill="#7C5A47">Expose Clever-Hans shortcuts</text>
+  <text x="834" y="273" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="10.5" fill="#7C5A47">&amp; verify physical tolerances</text>
+
+  <!-- FEEDBACK LOOP BOTTOM -->
+  <path d="M 834 306 L 834 352 L 118 352 L 118 312" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-accent)"/>
+  <rect x="275" y="337" width="410" height="28" rx="14" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.2"/>
+  <text x="480" y="355" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#C2410C">Shortcut Removal · Data Cleaning · Auditable Deployment</text>
+</svg>

@@ -12,6 +12,7 @@ Reads Markdown files in `content/insights/{en,de}/*.md` and generates:
 from __future__ import annotations
 
 import datetime as dt
+import email.utils
 import html
 import json
 import re
@@ -22,6 +23,10 @@ from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = "https://merowech-solutions.de"
+BRAND_NAME = "Merowech Solutions"
+EMAIL = "contact@merowech-solutions.de"
+LINKEDIN_URL = "https://www.linkedin.com/in/udo-schlegel/"
+LINKEDIN_LABEL = "linkedin.com/in/udo-schlegel"
 
 
 def slugify(text: str) -> str:
@@ -69,7 +74,8 @@ def render_inline(text: str) -> str:
     escaped = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", escaped)
     # Links [label](href)
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _format_link, escaped)
-    # Bold & italic
+    # Bold + italic, bold, italic
+    escaped = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<strong><em>\1</em></strong>", escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
     return escaped
@@ -83,8 +89,7 @@ def render_markdown(md: str) -> Tuple[str, List[Tuple[str, str]]]:
     n = len(lines)
 
     while i < n:
-        line = lines[i]
-        stripped = line.strip()
+        stripped = lines[i].strip()
 
         if not stripped:
             i += 1
@@ -97,7 +102,7 @@ def render_markdown(md: str) -> Tuple[str, List[Tuple[str, str]]]:
             while i < n and not lines[i].strip().startswith("```"):
                 code_lines.append(lines[i])
                 i += 1
-            i += 1  # skip closing ```
+            i += 1
             code_escaped = html.escape("\n".join(code_lines))
             out.append(f"<pre><code>{code_escaped}</code></pre>")
             continue
@@ -116,6 +121,16 @@ def render_markdown(md: str) -> Tuple[str, List[Tuple[str, str]]]:
                 f'<span class="callout-title">{html.escape(title)}</span>' if title else ""
             )
             out.append(f'<aside class="callout">{title_html}<p>{c_body}</p></aside>')
+            continue
+
+        # Blockquote > ...
+        if stripped.startswith(">"):
+            q_lines: List[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
+                i += 1
+            q_body = render_inline(" ".join(x for x in q_lines if x))
+            out.append(f"<blockquote><p>{q_body}</p></blockquote>")
             continue
 
         # Headings
@@ -137,7 +152,7 @@ def render_markdown(md: str) -> Tuple[str, List[Tuple[str, str]]]:
         # Markdown Table
         if stripped.startswith("|") and i + 1 < n and re.match(r"^\s*\|[\s\-:|]+\|\s*$", lines[i + 1]):
             headers = [c.strip() for c in stripped.strip("|").split("|")]
-            i += 2  # skip header + separator
+            i += 2
             rows: List[List[str]] = []
             while i < n and lines[i].strip().startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
@@ -147,7 +162,9 @@ def render_markdown(md: str) -> Tuple[str, List[Tuple[str, str]]]:
                 "<tr>" + "".join(f"<td>{render_inline(c)}</td>" for c in r) + "</tr>"
                 for r in rows
             )
-            out.append(f"<table><thead><tr>{th_html}</tr></thead><tbody>{trs_html}</tbody></table>")
+            out.append(
+                f'<div class="table-wrap"><table><thead><tr>{th_html}</tr></thead><tbody>{trs_html}</tbody></table></div>'
+            )
             continue
 
         # Unordered list
@@ -169,12 +186,32 @@ def render_markdown(md: str) -> Tuple[str, List[Tuple[str, str]]]:
             out.append("<ol>" + "".join(items) + "</ol>")
             continue
 
+        # Standalone figure ![alt](src "caption")
+        fig_match = re.match(
+            r'^!\[([^\]]*)\]\(([^\s)"]+)(?:\s+"([^"]*)")?\)$',
+            stripped,
+        )
+        if fig_match:
+            alt_txt = html.escape(fig_match.group(1), quote=True)
+            src_txt = html.escape(fig_match.group(2), quote=True)
+            cap_raw = fig_match.group(3)
+            cap_html = (
+                f"<figcaption>{render_inline(cap_raw)}</figcaption>"
+                if cap_raw
+                else ""
+            )
+            out.append(
+                f'<figure class="prose-figure"><div class="prose-figure-frame"><img src="{src_txt}" alt="{alt_txt}" loading="lazy" decoding="async" /></div>{cap_html}</figure>'
+            )
+            i += 1
+            continue
+
         # Paragraph
         p_lines: List[str] = []
         while (
             i < n
             and lines[i].strip()
-            and not lines[i].strip().startswith(("```", ":::callout", "## ", "### ", "- ", "|"))
+            and not lines[i].strip().startswith(("```", ":::callout", ">", "## ", "### ", "- ", "|", "!["))
             and not re.match(r"^\d+\.\s+", lines[i].strip())
         ):
             p_lines.append(lines[i].strip())
@@ -182,6 +219,62 @@ def render_markdown(md: str) -> Tuple[str, List[Tuple[str, str]]]:
         out.append(f"<p>{render_inline(' '.join(p_lines))}</p>")
 
     return "\n".join(out), toc
+
+
+def render_page_shell(
+    *,
+    lang: str,
+    title: str,
+    description: str,
+    canonical: str,
+    en_url: str,
+    de_url: str,
+    og_type: str,
+    main_html: str,
+    extra_head: str = "",
+) -> str:
+    title_esc = html.escape(title)
+    desc_esc = html.escape(description)
+    extra_block = f"\n{extra_head}" if extra_head else ""
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title_esc}</title>
+  <meta name="description" content="{desc_esc}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="alternate" hreflang="en" href="{en_url}" />
+  <link rel="alternate" hreflang="de" href="{de_url}" />
+  <link rel="alternate" hreflang="x-default" href="{en_url}" />{extra_block}
+
+  <meta property="og:type" content="{og_type}" />
+  <meta property="og:site_name" content="{BRAND_NAME}" />
+  <meta property="og:title" content="{title_esc}" />
+  <meta property="og:description" content="{desc_esc}" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:image" content="{ORIGIN}/assets/img/og-card.svg" />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <site-header></site-header>
+
+  <main id="main-content" class="container">
+{main_html}
+  </main>
+
+  <site-footer></site-footer>
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>
+"""
 
 
 def render_article_page(lang: str, meta: Dict[str, str], body_html: str, toc: List[Tuple[str, str]]) -> str:
@@ -210,7 +303,7 @@ def render_article_page(lang: str, meta: Dict[str, str], body_html: str, toc: Li
     copy_label = "E-Mail kopieren" if is_de else "Copy email"
 
     toc_items = "\n".join(
-        f'<li><a href="#{h_id}" class="{"is-active" if idx == 0 else ""}">{html.escape(h_txt)}</a></li>'
+        f'              <li><a href="#{h_id}"' + (' class="is-active"' if idx == 0 else "") + f">{html.escape(h_txt)}</a></li>"
         for idx, (h_id, h_txt) in enumerate(toc)
     )
 
@@ -224,12 +317,12 @@ def render_article_page(lang: str, meta: Dict[str, str], body_html: str, toc: Li
             "inLanguage": lang,
             "author": {
                 "@type": "Organization",
-                "name": "Merowech Solutions",
+                "name": BRAND_NAME,
                 "url": ORIGIN,
             },
             "publisher": {
                 "@type": "Organization",
-                "name": "Merowech Solutions",
+                "name": BRAND_NAME,
                 "url": ORIGIN,
             },
             "mainEntityOfPage": canonical,
@@ -238,50 +331,17 @@ def render_article_page(lang: str, meta: Dict[str, str], body_html: str, toc: Li
         indent=2,
     )
 
+    extra_head = f'  <script type="application/ld+json">\n{ld_json}\n  </script>'
+    meta_line = f'{html.escape(meta["date_label"])}  ·  {html.escape(meta["read_time"])}  ·  {html.escape(meta["topic"])}'
     title_esc = html.escape(meta["title"])
     sub_esc = html.escape(meta["subtitle"])
-    meta_line = f'{html.escape(meta["date_label"])}  ·  {html.escape(meta["read_time"])}  ·  {html.escape(meta["topic"])}'
 
-    return f"""<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title_esc} — Merowech Solutions</title>
-  <meta name="description" content="{sub_esc}" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="canonical" href="{canonical}" />
-  <link rel="alternate" hreflang="en" href="{en_url}" />
-  <link rel="alternate" hreflang="de" href="{de_url}" />
-  <link rel="alternate" hreflang="x-default" href="{en_url}" />
-
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Merowech Solutions" />
-  <meta property="og:title" content="{title_esc}" />
-  <meta property="og:description" content="{sub_esc}" />
-  <meta property="og:url" content="{canonical}" />
-  <meta property="og:image" content="{ORIGIN}/assets/img/og-card.svg" />
-
-  <script src="/assets/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/assets/css/tokens.css" />
-  <link rel="stylesheet" href="/assets/css/base.css" />
-  <link rel="stylesheet" href="/assets/css/layout.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
-
-  <script type="application/ld+json">
-{ld_json}
-  </script>
-</head>
-<body>
-  <site-header></site-header>
-
-  <main id="main-content" class="container">
-    <section class="page-header">
+    main_html = f"""    <section class="page-header">
       <div class="mb-6">
-        <a href="{back_href}" class="card-cta" style="margin-top:0;">{back_label}</a>
+        <a href="{back_href}" class="card-cta mt-0">{back_label}</a>
       </div>
       <div class="kicker">{meta_line}</div>
-      <h1 class="page-title" style="max-width:28ch;">{title_esc}</h1>
+      <h1 class="page-title page-title-wide">{title_esc}</h1>
       <p class="lead">{sub_esc}</p>
     </section>
 
@@ -304,27 +364,32 @@ def render_article_page(lang: str, meta: Dict[str, str], body_html: str, toc: Li
 
     <section class="section-last">
       <div class="cta-panel">
-        <div style="max-width:38rem;">
-          <div class="kicker" style="margin-bottom:0.55rem;">{cta_kicker}</div>
+        <div class="cta-copy">
+          <div class="kicker kicker-tight">{cta_kicker}</div>
           <h2 class="section-title mb-2">{cta_title}</h2>
           <p class="card-body">{cta_body}</p>
         </div>
         <div class="cta-actions">
           <div class="cta-email-group">
-            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <a href="mailto:{EMAIL}" class="btn btn-primary btn-mono">{EMAIL}</a>
             <button type="button" class="btn btn-secondary btn-mono" data-copy-email>{copy_label}</button>
           </div>
-          <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>
+          <a href="{LINKEDIN_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">{LINKEDIN_LABEL} ↗</a>
         </div>
       </div>
-    </section>
-  </main>
+    </section>"""
 
-  <site-footer></site-footer>
-  <script type="module" src="/assets/js/main.js"></script>
-</body>
-</html>
-"""
+    return render_page_shell(
+        lang=lang,
+        title=f"{meta['title']} — {BRAND_NAME}",
+        description=meta["subtitle"],
+        canonical=canonical,
+        en_url=en_url,
+        de_url=de_url,
+        og_type="article",
+        main_html=main_html,
+        extra_head=extra_head,
+    )
 
 
 def render_insights_index(lang: str, posts: List[Dict[str, str]]) -> str:
@@ -335,9 +400,9 @@ def render_insights_index(lang: str, posts: List[Dict[str, str]]) -> str:
     rss_href = f"/{lang}/insights/rss.xml"
 
     title = (
-        "Insights & Fachbeiträge — Merowech Solutions"
+        f"Insights & Fachbeiträge — {BRAND_NAME}"
         if is_de
-        else "Insights & Technical Essays — Merowech Solutions"
+        else f"Insights & Technical Essays — {BRAND_NAME}"
     )
     desc = (
         "Fachbeiträge aus Forschung und Praxis zu Machine Learning, Data Science, Explainable AI (XAI), Zeitreihenanalyse und GenAI."
@@ -350,31 +415,34 @@ def render_insights_index(lang: str, posts: List[Dict[str, str]]) -> str:
         if is_de
         else "Methodological notes from Machine Learning, Data Science & Explainable AI."
     )
+    toolbar_label = "Themenfilter" if is_de else "Topic filter"
+    rss_label = "RSS-Feed abonnieren ↗" if is_de else "Subscribe via RSS ↗"
 
-    filters = (
-        [
-            ("all", "Alle"),
-            ("Machine Learning", "Machine Learning"),
-            ("Data Science", "Data Science"),
-            ("Explainable AI", "Explainable AI"),
-            ("Time Series", "Zeitreihen"),
-            ("GenAI", "GenAI & Evals"),
-        ]
-        if is_de
-        else [
-            ("all", "All"),
-            ("Machine Learning", "Machine Learning"),
-            ("Data Science", "Data Science"),
-            ("Explainable AI", "Explainable AI"),
-            ("Time Series", "Time Series"),
-            ("GenAI", "GenAI & Evals"),
-        ]
-    )
+    # Build topic filter toolbar only when multiple essays exist
+    filter_html = ""
+    if len(posts) > 1:
+        tag_labels = {
+            "Time Series": "Zeitreihen" if is_de else "Time Series",
+            "GenAI": "GenAI & Evals",
+        }
+        seen_tags: List[str] = []
+        for p in posts:
+            for raw_tag in p.get("tags", "").split(","):
+                t = raw_tag.strip()
+                if t and t not in seen_tags:
+                    seen_tags.append(t)
 
-    pills_html = "\n".join(
-        f'<button type="button" class="pill{" is-active" if idx == 0 else ""}" data-filter-tag="{tag}" aria-pressed="{"true" if idx == 0 else "false"}">{label}</button>'
-        for idx, (tag, label) in enumerate(filters)
-    )
+        filters = [("all", "Alle" if is_de else "All")] + [
+            (t, tag_labels.get(t, t)) for t in seen_tags
+        ]
+        pills_html = "\n".join(
+            f'          <button type="button" class="pill{" is-active" if idx == 0 else ""}" data-filter-tag="{html.escape(tag)}" aria-pressed="{"true" if idx == 0 else "false"}">{html.escape(label)}</button>'
+            for idx, (tag, label) in enumerate(filters)
+        )
+        filter_html = f"""        <div class="filter-bar mb-0" role="toolbar" aria-label="{toolbar_label}">
+{pills_html}
+        </div>
+"""
 
     rows_html = "\n".join(
         f"""        <a href="/{lang}/insights/{p['slug']}/" class="insight-row" data-post-tags="{html.escape(p['tags'])}">
@@ -388,71 +456,43 @@ def render_insights_index(lang: str, posts: List[Dict[str, str]]) -> str:
         for p in posts
     )
 
-    rss_label = "RSS-Feed abonnieren ↗" if is_de else "Subscribe via RSS ↗"
-
-    return f"""<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(title)}</title>
-  <meta name="description" content="{html.escape(desc)}" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="canonical" href="{canonical}" />
-  <link rel="alternate" hreflang="en" href="{en_url}" />
-  <link rel="alternate" hreflang="de" href="{de_url}" />
-  <link rel="alternate" hreflang="x-default" href="{en_url}" />
-  <link rel="alternate" type="application/rss+xml" title="{html.escape(title)}" href="{rss_href}" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="{html.escape(title)}" />
-  <meta property="og:description" content="{html.escape(desc)}" />
-  <meta property="og:url" content="{canonical}" />
-  <meta property="og:image" content="{ORIGIN}/assets/img/og-card.svg" />
-
-  <script src="/assets/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/assets/css/tokens.css" />
-  <link rel="stylesheet" href="/assets/css/base.css" />
-  <link rel="stylesheet" href="/assets/css/layout.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
-</head>
-<body>
-  <site-header></site-header>
-
-  <main id="main-content" class="container">
-    <section class="page-header">
+    main_html = f"""    <section class="page-header">
       <div class="kicker">{kicker}</div>
       <h1 class="page-title">{html.escape(h1)}</h1>
       <p class="lead">{html.escape(desc)}</p>
     </section>
 
     <section class="section-last">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;" class="mb-6">
-        <div class="filter-bar" style="margin-bottom:0;" role="toolbar" aria-label="Topic filter">
-{pills_html}
-        </div>
-        <a href="{rss_href}" class="card-cta" style="margin-top:0;">{rss_label}</a>
+      <div class="toolbar-row mb-6">
+{filter_html}        <a href="{rss_href}" class="card-cta mt-0">{rss_label}</a>
       </div>
 
       <div class="insight-list">
 {rows_html}
       </div>
-    </section>
-  </main>
+    </section>"""
 
-  <site-footer></site-footer>
-  <script type="module" src="/assets/js/main.js"></script>
-</body>
-</html>
-"""
+    extra_head = f'  <link rel="alternate" type="application/rss+xml" title="{html.escape(title)}" href="{rss_href}" />'
+
+    return render_page_shell(
+        lang=lang,
+        title=title,
+        description=desc,
+        canonical=canonical,
+        en_url=en_url,
+        de_url=de_url,
+        og_type="website",
+        main_html=main_html,
+        extra_head=extra_head,
+    )
 
 
 def render_rss(lang: str, posts: List[Dict[str, str]]) -> str:
     is_de = lang == "de"
     title = (
-        "Merowech Solutions — Insights (Deutsch)"
+        f"{BRAND_NAME} — Insights (Deutsch)"
         if is_de
-        else "Merowech Solutions — Insights (English)"
+        else f"{BRAND_NAME} — Insights (English)"
     )
     desc = (
         "Fachbeiträge zu Data Science, Machine Learning und Explainable AI."
@@ -462,7 +502,10 @@ def render_rss(lang: str, posts: List[Dict[str, str]]) -> str:
     items = []
     for p in posts:
         url = f"{ORIGIN}/{lang}/insights/{p['slug']}/"
-        pub_dt = dt.datetime.strptime(p["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0100")
+        d = dt.date.fromisoformat(p["date"])
+        pub_dt = email.utils.format_datetime(
+            dt.datetime(d.year, d.month, d.day, 9, 0, 0, tzinfo=dt.timezone.utc)
+        )
         items.append(
             f"""    <item>
       <title>{xml_escape(p['title'])}</title>
@@ -489,48 +532,41 @@ def render_rss(lang: str, posts: List[Dict[str, str]]) -> str:
 
 def build_sitemap(en_posts: List[Dict[str, str]], de_posts: List[Dict[str, str]]) -> str:
     today = dt.date.today().isoformat()
-    static_pairs = [
-        ("/en/", "/de/"),
-        ("/en/services/machine-learning/", "/de/leistungen/machine-learning/"),
-        ("/en/services/explainable-ai/", "/de/leistungen/explainable-ai/"),
-        ("/en/services/ai-strategy/", "/de/leistungen/ki-strategie/"),
-        ("/en/services/genai-systems/", "/de/leistungen/genai-systeme/"),
-        ("/en/insights/", "/de/insights/"),
-        ("/en/about/", "/de/ueber-uns/"),
-        ("/en/contact/", "/de/kontakt/"),
+    static_routes = [
+        "/en/",
+        "/de/",
+        "/en/services/machine-learning/",
+        "/de/leistungen/machine-learning/",
+        "/en/services/explainable-ai/",
+        "/de/leistungen/explainable-ai/",
+        "/en/services/ai-strategy/",
+        "/de/leistungen/ki-strategie/",
+        "/en/services/genai-systems/",
+        "/de/leistungen/genai-systeme/",
+        "/en/insights/",
+        "/de/insights/",
+        "/en/about/",
+        "/de/ueber-uns/",
+        "/en/contact/",
+        "/de/kontakt/",
     ]
 
     entries: List[str] = [
         f"""  <url>
-    <loc>{ORIGIN}/</loc>
-    <lastmod>{today}</lastmod>
-  </url>"""
-    ]
-
-    for en_p, de_p in static_pairs:
-        for loc in (en_p, de_p):
-            entries.append(
-                f"""  <url>
     <loc>{ORIGIN}{loc}</loc>
     <lastmod>{today}</lastmod>
   </url>"""
+        for loc in static_routes
+    ]
+
+    for lang, posts in (("en", en_posts), ("de", de_posts)):
+        for p in posts:
+            entries.append(
+                f"""  <url>
+    <loc>{ORIGIN}/{lang}/insights/{p['slug']}/</loc>
+    <lastmod>{p['date']}</lastmod>
+  </url>"""
             )
-
-    for p in en_posts:
-        entries.append(
-            f"""  <url>
-    <loc>{ORIGIN}/en/insights/{p['slug']}/</loc>
-    <lastmod>{p['date']}</lastmod>
-  </url>"""
-        )
-
-    for p in de_posts:
-        entries.append(
-            f"""  <url>
-    <loc>{ORIGIN}/de/insights/{p['slug']}/</loc>
-    <lastmod>{p['date']}</lastmod>
-  </url>"""
-        )
 
     urls_xml = "\n".join(entries)
     return f"""<?xml version="1.0" encoding="UTF-8"?>

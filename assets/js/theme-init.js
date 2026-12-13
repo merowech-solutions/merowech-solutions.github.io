@@ -6,11 +6,11 @@
     }
     if (document.documentElement.hasAttribute("data-root-entry")) {
       var savedLang = localStorage.getItem("mw-lang");
-      if (savedLang === "de") {
-        window.location.replace("/de/");
-      }
+      window.location.replace(savedLang === "de" ? "/de/" : "/en/");
     }
   } catch (_) {
-    /* Storage unavailable — fall back cleanly to CSS prefers-color-scheme */
+    if (document.documentElement.hasAttribute("data-root-entry")) {
+      window.location.replace("/en/");
+    }
   }
 })();

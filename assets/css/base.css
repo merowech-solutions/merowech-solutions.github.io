@@ -222,11 +222,43 @@
     margin-bottom: 0.35rem;
   }
 
+  .prose .prose-figure {
+    margin: 2rem 0;
+  }
+
+  .prose .prose-figure-frame {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+
+  .prose .prose-figure-frame img {
+    width: 100%;
+    height: auto;
+  }
+
+  .prose .prose-figure figcaption {
+    margin-top: 0.65rem;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .prose .table-wrap {
+    overflow-x: auto;
+    margin: 1.75rem 0;
+  }
+
   .prose table {
     width: 100%;
     border-collapse: collapse;
     font-size: var(--text-sm);
     margin: 1.75rem 0;
+  }
+
+  .prose .table-wrap table {
+    margin: 0;
   }
 
   .prose th,

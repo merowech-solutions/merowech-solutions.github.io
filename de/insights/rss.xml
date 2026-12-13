@@ -6,10 +6,17 @@
     <description>Fachbeiträge zu Data Science, Machine Learning und Explainable AI.</description>
     <language>de</language>
     <item>
+      <title>Post-hoc-Erklärungen vs. Interpretable by Design für Zeitreihen</title>
+      <link>https://merowech-solutions.de/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/</link>
+      <guid>https://merowech-solutions.de/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Ein empirischer Vergleich am industriellen FordA-Datensatz – zu abweichenden Attributionen, Grenzen von Counterfactuals, Perturbations-Checks, Concept Bottleneck Models (CBMs) und dem Trade-off zwischen Genauigkeit und Erklärbarkeit.</description>
+    </item>
+    <item>
       <title>Visual Explainable AI für Zeitreihen: Attributionen, Counterfactuals und Modellvertrauen</title>
       <link>https://merowech-solutions.de/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/</link>
       <guid>https://merowech-solutions.de/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/</guid>
-      <pubDate>Tue, 17 Nov 2026 09:00:00 +0100</pubDate>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 +0000</pubDate>
       <description>Wie die Dissertation unseres Gründers Udo Schlegel an der Universität Konstanz unsere Beratungspraxis für erklärbares Machine Learning und Data Science prägt.</description>
     </item>
   </channel>

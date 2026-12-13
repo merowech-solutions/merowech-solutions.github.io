@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="Paired attribution and counterfactual comparison contrasting a domain-aligned model against a Clever-Hans shortcut triggered by a boundary calibration artifact">
+  <rect width="960" height="430" fill="#FFFFFF"/>
+
+  <!-- TOP SHARED LEGEND -->
+  <rect x="20" y="14" width="920" height="34" rx="8" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.2"/>
+  <line x1="42" y1="31" x2="72" y2="31" stroke="#2B1A12" stroke-width="2.6"/>
+  <text x="80" y="35" font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2B1A12">Original Signal x (ŷ = Anomaly, p = 0.94)</text>
+
+  <rect x="372" y="23" width="22" height="16" rx="2" fill="#C2410C" fill-opacity="0.25" stroke="#C2410C" stroke-width="1"/>
+  <text x="402" y="35" font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#C2410C">High Attribution Window</text>
+
+  <line x1="600" y1="31" x2="630" y2="31" stroke="#0F766E" stroke-width="2.6" stroke-dasharray="5 3"/>
+  <text x="638" y="35" font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E">Minimal Counterfactual x′ (flips to Normal)</text>
+
+  <!-- LEFT PANEL: CASE A DOMAIN-ALIGNED MODEL -->
+  <rect x="20" y="60" width="450" height="352" rx="10" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.5"/>
+  <text x="38" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#0F766E">CASE A · DOMAIN-ALIGNED MODEL (VALIDATED)</text>
+
+  <!-- Plot Box Left (x=46..444 -> w=398, y=102..302 -> h=200) -->
+  <rect x="46" y="102" width="398" height="200" rx="6" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <line x1="58" y1="202" x2="432" y2="202" stroke="#E5D7C6" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Attribution Band over Anomaly Defect (t = 175..245 -> x = 276..364) -->
+  <rect x="276" y="110" width="88" height="184" rx="3" fill="#C2410C" fill-opacity="0.2"/>
+  <text x="320" y="126" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#C2410C">t = 175–245</text>
+
+  <!-- Confidence shift pill -->
+  <rect x="58" y="114" width="194" height="24" rx="12" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1"/>
+  <text x="155" y="130" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#2B1A12">p(Anomaly): 0.94 → 0.42</text>
+
+  <!-- Original Waveform x with physical anomaly dip/spike at x=276..364 -->
+  <path d="M 60 202 C 75 174, 90 174, 105 202 C 120 230, 135 230, 150 202 C 165 174, 180 174, 195 202 C 210 230, 225 230, 240 202 C 255 174, 268 176, 280 202 L 296 276 L 314 134 L 332 272 L 350 184 L 364 202 C 378 228, 392 228, 406 202 C 416 184, 424 184, 432 202" fill="none" stroke="#2B1A12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Counterfactual x' smoothly repairs physical defect t=175..245 -->
+  <path d="M 276 196 C 292 228, 308 228, 322 202 C 336 175, 350 175, 364 202" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-dasharray="5 3" stroke-linecap="round"/>
+
+  <!-- X-axis ticks Left -->
+  <text x="64" y="319" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">t = 0</text>
+  <text x="184" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">100</text>
+  <text x="308" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">200</text>
+  <text x="424" y="319" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">300</text>
+
+  <!-- Bottom Validation Badge -->
+  <rect x="46" y="340" width="398" height="54" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="245" y="363" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0F766E">Attribution &amp; counterfactual align on physical motif</text>
+  <text x="245" y="381" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#7C5A47">Only suppressing the true fault waveform reverses the prediction.</text>
+
+  <!-- RIGHT PANEL: CASE B CLEVER-HANS SHORTCUT -->
+  <rect x="490" y="60" width="450" height="352" rx="10" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1.5"/>
+  <text x="508" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#C2410C">CASE B · CLEVER-HANS SHORTCUT (FLAGGED)</text>
+
+  <!-- Plot Box Right (x=516..914 -> w=398, y=102..302 -> h=200) -->
+  <rect x="516" y="102" width="398" height="200" rx="6" fill="#FFFFFF" stroke="#E5D7C6" stroke-width="1"/>
+  <line x1="528" y1="202" x2="902" y2="202" stroke="#E5D7C6" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Attribution Band over Boundary Artifact (t = 5..40 -> x = 528..576) -->
+  <rect x="528" y="110" width="48" height="184" rx="3" fill="#C2410C" fill-opacity="0.24"/>
+  <text x="552" y="126" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#C2410C">t = 5–40</text>
+
+  <!-- Confidence shift pill -->
+  <rect x="590" y="114" width="194" height="24" rx="12" fill="#FBF6EF" stroke="#E5D7C6" stroke-width="1"/>
+  <text x="687" y="130" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#2B1A12">p(Anomaly): 0.94 → 0.39</text>
+
+  <!-- Original Waveform x with boundary calibration step at t=5..40 + true defect untouched at t=175..245 -->
+  <path d="M 530 162 L 552 162 L 566 202 C 580 174, 594 174, 608 202 C 622 230, 636 230, 650 202 C 664 174, 678 174, 692 202 C 706 230, 720 230, 734 202 C 744 184, 748 188, 750 202 L 766 276 L 784 134 L 802 272 L 820 184 L 834 202 C 848 228, 862 228, 876 202 C 886 184, 894 184, 902 202" fill="none" stroke="#2B1A12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Counterfactual x' ONLY flattens boundary step t=5..40, leaving fault untouched -->
+  <path d="M 530 202 L 566 202" fill="none" stroke="#0F766E" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round"/>
+
+  <!-- Callout over untouched anomaly -->
+  <rect x="738" y="276" width="132" height="19" rx="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="1"/>
+  <text x="804" y="289" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#C2410C">True fault untouched!</text>
+
+  <!-- X-axis ticks Right -->
+  <text x="534" y="319" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">t = 0</text>
+  <text x="654" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">100</text>
+  <text x="778" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">200</text>
+  <text x="894" y="319" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7C5A47">300</text>
+
+  <!-- Bottom Flagged Badge -->
+  <rect x="516" y="340" width="398" height="54" rx="7" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
+  <text x="715" y="363" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="12" font-weight="800" fill="#C2410C">Shortcut exposed: boundary artifact flips decision</text>
+  <text x="715" y="381" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#7C5A47">Model relies on a recording-start step rather than the physical fault.</text>
+</svg>

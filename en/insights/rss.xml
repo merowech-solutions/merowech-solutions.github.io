@@ -6,10 +6,17 @@
     <description>Technical essays on Data Science, Machine Learning, and Explainable AI.</description>
     <language>en</language>
     <item>
+      <title>Post-Hoc Explanations vs. Interpretable Models by Design on Time Series</title>
+      <link>https://merowech-solutions.de/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/</link>
+      <guid>https://merowech-solutions.de/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+      <description>An empirical comparison on the industrial FordA engine-noise benchmark—examining attribution disagreement, counterfactual limits, perturbation checks, concept bottlenecks (CBMs), and the accuracy–interpretability trade-off.</description>
+    </item>
+    <item>
       <title>Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust</title>
       <link>https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/</link>
       <guid>https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/</guid>
-      <pubDate>Tue, 17 Nov 2026 09:00:00 +0100</pubDate>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 +0000</pubDate>
       <description>How our founder Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.</description>
     </item>
   </channel>

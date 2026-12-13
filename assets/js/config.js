@@ -1,11 +1,9 @@
 export const SITE_CONFIG = {
   brandName: "Merowech Solutions",
   domain: "merowech-solutions.de",
-  canonicalOrigin: "https://merowech-solutions.de",
   email: "contact@merowech-solutions.de",
   linkedinUrl: "https://www.linkedin.com/in/udo-schlegel/",
-  linkedinLabel: "linkedin.com/in/udo-schlegel",
-  founder: "Udo Schlegel"
+  linkedinLabel: "linkedin.com/in/udo-schlegel"
 };
 
 export function renderLogoMark(size = 40) {

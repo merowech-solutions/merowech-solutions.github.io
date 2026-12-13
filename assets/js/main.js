@@ -6,12 +6,16 @@ function initCopyEmailButtons() {
   const isDe = document.documentElement.lang === "de";
   document.querySelectorAll("[data-copy-email]").forEach((btn) => {
     const defaultLabel = btn.textContent.trim();
+    let resetTimer = null;
+
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(SITE_CONFIG.email);
         btn.textContent = isDe ? "Kopiert ✓" : "Copied ✓";
-        setTimeout(() => {
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
           btn.textContent = defaultLabel;
+          resetTimer = null;
         }, 1800);
       } catch (_) {
         window.location.href = `mailto:${SITE_CONFIG.email}`;
@@ -74,14 +78,14 @@ function initArticleToc() {
   targets.forEach((t) => observer.observe(t));
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => {
-    initCopyEmailButtons();
-    initInsightsFilter();
-    initArticleToc();
-  });
-} else {
+function init() {
   initCopyEmailButtons();
   initInsightsFilter();
   initArticleToc();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
 }

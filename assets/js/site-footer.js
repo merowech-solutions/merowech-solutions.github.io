@@ -45,6 +45,9 @@ const FOOTER_I18N = {
 
 class SiteFooter extends HTMLElement {
   connectedCallback() {
+    if (this.dataset.ready) return;
+    this.dataset.ready = "1";
+
     const lang = document.documentElement.lang === "de" ? "de" : "en";
     const t = FOOTER_I18N[lang];
     const year = new Date().getFullYear();
@@ -54,15 +57,15 @@ class SiteFooter extends HTMLElement {
         <div class="container">
           <div class="footer-grid">
             <div>
-              <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.9rem;">
+              <div class="footer-brand">
                 ${renderLogoMark(32)}
-                <div class="brand-wordmark">
-                  <span class="brand-wordmark-top" style="font-size:0.95rem;">MEROWECH</span>
-                  <span class="brand-wordmark-sub" style="font-size:0.55rem;">SOLUTIONS</span>
+                <div class="brand-wordmark brand-wordmark-sm">
+                  <span class="brand-wordmark-top">MEROWECH</span>
+                  <span class="brand-wordmark-sub">SOLUTIONS</span>
                 </div>
               </div>
-              <p style="max-width:38ch;line-height:1.6;margin-bottom:1rem;">${t.tagline}</p>
-              <div class="font-mono" style="display:flex;flex-direction:column;gap:0.35rem;">
+              <p class="footer-tagline">${t.tagline}</p>
+              <div class="footer-contact">
                 <a href="mailto:${SITE_CONFIG.email}" class="text-accent">${SITE_CONFIG.email}</a>
                 <a href="${SITE_CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">${SITE_CONFIG.linkedinLabel} ↗</a>
               </div>

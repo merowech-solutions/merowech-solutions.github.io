@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Hoc Explanations vs. Interpretable Models by Design on Time Series — Merowech Solutions</title>
+  <meta name="description" content="An empirical comparison on the industrial FordA engine-noise benchmark—examining attribution disagreement, counterfactual limits, perturbation checks, concept bottlenecks (CBMs), and the accuracy–interpretability trade-off." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://merowech-solutions.de/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/" />
+  <link rel="alternate" hreflang="en" href="https://merowech-solutions.de/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/" />
+  <link rel="alternate" hreflang="de" href="https://merowech-solutions.de/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/" />
+  <link rel="alternate" hreflang="x-default" href="https://merowech-solutions.de/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Post-Hoc Explanations vs. Interpretable Models by Design on Time Series",
+  "description": "An empirical comparison on the industrial FordA engine-noise benchmark—examining attribution disagreement, counterfactual limits, perturbation checks, concept bottlenecks (CBMs), and the accuracy–interpretability trade-off.",
+  "datePublished": "2026-12-13",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "mainEntityOfPage": "https://merowech-solutions.de/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/"
+}
+  </script>
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Merowech Solutions" />
+  <meta property="og:title" content="Post-Hoc Explanations vs. Interpretable Models by Design on Time Series — Merowech Solutions" />
+  <meta property="og:description" content="An empirical comparison on the industrial FordA engine-noise benchmark—examining attribution disagreement, counterfactual limits, perturbation checks, concept bottlenecks (CBMs), and the accuracy–interpretability trade-off." />
+  <meta property="og:url" content="https://merowech-solutions.de/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/" />
+  <meta property="og:image" content="https://merowech-solutions.de/assets/img/og-card.svg" />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <site-header></site-header>
+
+  <main id="main-content" class="container">
+    <section class="page-header">
+      <div class="mb-6">
+        <a href="/en/insights/" class="card-cta mt-0">← All Insights</a>
+      </div>
+      <div class="kicker">DEC 2026  ·  11 MIN READ  ·  EXPLAINABLE AI × TIME SERIES</div>
+      <h1 class="page-title page-title-wide">Post-Hoc Explanations vs. Interpretable Models by Design on Time Series</h1>
+      <p class="lead">An empirical comparison on the industrial FordA engine-noise benchmark—examining attribution disagreement, counterfactual limits, perturbation checks, concept bottlenecks (CBMs), and the accuracy–interpretability trade-off.</p>
+    </section>
+
+    <section class="section">
+      <div class="article-layout">
+        <article class="prose">
+<p>Deep neural networks achieve strong predictive accuracy on industrial, medical, and operational time series—yet the raw signal hides <em>why</em> a model fires. When teams need to trust or audit a classifier, two fundamentally different routes exist: <strong>explaining a trained black-box model afterwards (post-hoc XAI)</strong>, or <strong>constraining the model architecture so its reasoning is transparent by construction (interpretable by design)</strong>.</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/two-routes-posthoc-vs-bydesign.png" alt="Conceptual comparison of post-hoc explanation versus interpretable by design" loading="lazy" decoding="async" /></div><figcaption>Figure 1: Two architectural routes to explainability—post-hoc methods approximate a trained black box after the fact, whereas interpretable-by-design models expose their reasoning directly alongside the prediction.</figcaption></figure>
+<p>In this technical briefing, we walk through a controlled empirical comparison across both routes using <strong>FordA</strong>, a real-world industrial engine-noise classification benchmark from the UCR Time Series Archive, and show how <strong>domain concepts and Concept Bottleneck Models (CBMs)</strong> bridge raw waveforms and human reasoning.</p>
+<aside class="callout"><span class="callout-title">Core Takeaway: Choose by Stakes</span><p>Audit existing black-box models post-hoc—and always test whether those explanations are faithful. Where operational, safety, or regulatory stakes are high, invest in models designed to be interpretable from the ground up, including concept bottlenecks grounded in domain knowledge.</p></aside>
+<h2 id="1-why-time-series-make-xai-harder-and-the-forda-benchmark">1. Why Time Series Make XAI Harder — and the FordA Benchmark</h2>
+<p>Unlike natural images or text, raw time-series oscillations rarely carry obvious semantic meaning for human readers. A predictive signal can sit at isolated timestamps, span multi-step shapes, emerge across correlated channels, or reside purely in the <strong>frequency spectrum</strong>. Moreover, most popular XAI techniques were originally created for computer vision and NLP, requiring rigorous verification before being trusted on temporal data.</p>
+<h3 id="inside-the-forda-industrial-engine-noise-dataset">Inside the FordA Industrial Engine-Noise Dataset</h3>
+<p>To ground our comparison without synthetic toy assumptions, we evaluate every method on <strong>FordA</strong>, a classic industrial diagnostic benchmark originally introduced for the <strong>IEEE World Congress on Computational Intelligence (WCCI 2008)</strong> Ford Classification Challenge and curated in the <strong>UCR Time Series Classification Archive</strong> (Dau et al., 2019):</p>
+<ul><li><strong>Industrial objective:</strong> Each recording captures acoustic/vibration measurements of an automotive engine subsystem under typical operating conditions with minimal background noise (in contrast to its companion dataset <em>FordB</em>, whose test set introduces noisy operating conditions). The binary classification task is to determine whether a specific diagnostic symptom is present.</li><li><strong>Signal structure:</strong> Every instance is a univariate sequence of <strong><code>T = 500</code></strong> consecutive, equally spaced measurements that are z-normalized to zero mean and unit variance.</li><li><strong>Train/test split &amp; class balance:</strong> The dataset comprises <strong><code>3,601</code> training recordings</strong> (<code>1,846</code> Class 1 ≈ <code>51.3%</code>; <code>1,755</code> Class 2 ≈ <code>48.7%</code>) and <strong><code>1,320</code> balanced test recordings</strong> (with a ~<code>52%</code> majority-class share, which explains the <code>52%</code> collapse baseline observed later under heavy perturbation). Because the archive encodes the two diagnostic states as <code>-1</code> and <code>1</code> without documenting which numeric sign denotes "symptom present", we refer to them neutrally as <strong>Class 1</strong> and <strong>Class 2</strong>.</li><li><strong>Why FordA is an honest XAI stress test:</strong> Visually, recordings from Class 1 and Class 2 look virtually indistinguishable to human experts. Because the waves are not phase-aligned across recordings, a linear logistic regression on raw time steps scores only <strong><code>49%</code></strong> (chance level). Instead, the <strong>average power spectrum</strong> reveals where the true signal resides: a slightly shifted dominant spectral peak near <strong><code>~0.04</code> cycles per step</strong> alongside distinct secondary harmonic energy across <strong><code>0.05–0.11</code> cycles per step</strong>—making FordA a demanding testbed for point-wise time-domain XAI.</li></ul>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/forda-signal-spectrum.png" alt="FordA example recordings and average frequency spectrum" loading="lazy" decoding="async" /></div><figcaption>Figure 2: Raw FordA engine-noise recordings (left) appear visually indistinguishable across classes, while the average power spectrum (right) reveals systematic differences in frequency content near 0.04 and 0.05–0.11 cycles per step.</figcaption></figure>
+<h2 id="2-two-orthogonal-dimensions-explanation-type-and-route">2. Two Orthogonal Dimensions: Explanation Type and Route</h2>
+<p>Following our taxonomy in <em>Explainable AI for Time Series Classification</em> (Theissler et al., 2022), temporal explanations operate at the level of <strong>time points</strong> (attributions, attention, multivariate channel maps), <strong>subsequences</strong> (SAX patterns, shapelets, subsequence prototypes), or <strong>whole instances</strong> (feature summaries, prototypes, counterfactuals). Beyond raw signal coordinates, explanations can also operate at the level of <strong>human-defined domain concepts</strong>—bridging low-level waveforms and engineering semantics.</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/taxonomy-explanation-types.png" alt="Taxonomy of time-series explanation types: time points, subsequences, and instances" loading="lazy" decoding="async" /></div><figcaption>Figure 3: Conceptual overview of explanation types for time series—targeting individual time points, contiguous subsequences, or whole instances (Theissler et al., 2022).</figcaption></figure>
+<p>Crucially, the explanation <em>type</em> (what is shown) is independent of the <em>route</em> (how faithfully it reflects the model):</p>
+<div class="table-wrap"><table><thead><tr><th>Explanation Type</th><th>Post-Hoc Route (Explain After Training)</th><th>Interpretable by Design (Built-In Reasoning)</th></tr></thead><tbody><tr><td>Time points</td><td>Integrated Gradients</td><td>Rare / open research</td></tr><tr><td>Subsequences</td><td>TS-MULE on time segments</td><td>Shapelet rules</td></tr><tr><td>Instances</td><td>Native Guide counterfactuals</td><td>ProSeNet prototypes</td></tr><tr><td>Concepts</td><td>TCAV &amp; post-hoc concept probing</td><td>Concept Bottleneck Models (CBMs)</td></tr></tbody></table></div>
+<h2 id="3-post-hoc-explanations-on-a-1d-cnn">3. Post-Hoc Explanations on a 1D CNN</h2>
+<p>To benchmark post-hoc XAI, we train a 3-layer 1D convolutional neural network (CNN) on FordA. The explained model reaches <strong>86% test accuracy</strong> (<code>83–87%</code>, mean <code>85%</code> across three training runs).</p>
+<h3 id="attribution-disagreement-on-the-same-prediction">Attribution Disagreement on the Same Prediction</h3>
+<p>When we explain a single confident test prediction (<code>Class 1</code>, <code>p = 1.00</code>) using three standard post-hoc methods—<strong>Saliency</strong> (<code>|gradient|</code>), <strong>Integrated Gradients</strong>, and <strong>Occlusion</strong> (25-step sliding window)—the resulting maps disagree sharply:</p>
+<ul><li><strong>Saliency</strong> highlights nearly every oscillation across the entire recording.</li><li><strong>Integrated Gradients</strong> isolates sparse individual time steps scattered across the sequence.</li><li><strong>Occlusion</strong> concentrates relevance into broader windows near the beginning and around step <code>200</code>.</li></ul>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/forda-three-attributions.png" alt="Comparison of Saliency, Integrated Gradients, and Occlusion on a FordA CNN prediction" loading="lazy" decoding="async" /></div><figcaption>Figure 4: Three post-hoc attribution methods explaining the exact same 1D CNN prediction (Class 1, p = 1.00) highlight incompatible regions of the oscillation.</figcaption></figure>
+<h3 id="counterfactual-limits-on-frequency-driven-signals">Counterfactual Limits on Frequency-Driven Signals</h3>
+<p>What about instance-based <em>what-if</em> explanations? Using a <strong>Native Guide</strong>-style counterfactual—replacing the highest-relevance Integrated Gradients window with the nearest Class 2 training recording until the CNN flips its prediction—the network requires replacing <strong><code>381</code> of <code>500</code> time steps</strong> just to cross the boundary to <code>p(class 2) = 0.52</code>.</p>
+<p>Across <code>100</code> confidently classified Class 1 test recordings, the median counterfactual swaps <strong><code>381</code> steps</strong> (middle half <code>300–450</code>, full range <code>141–500</code>). For a spectral classification problem, overwriting three-quarters of the recording provides no actionable diagnostic guidance.</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/forda-counterfactual.png" alt="Native Guide counterfactual on FordA replacing 381 of 500 time steps" loading="lazy" decoding="async" /></div><figcaption>Figure 5: A Native-Guide-style counterfactual must overwrite 381 of 500 steps to push the 1D CNN marginally across the decision threshold (p = 0.52).</figcaption></figure>
+<h3 id="perturbation-faithfulness-and-model-fragility">Perturbation Faithfulness — and Model Fragility</h3>
+<p>Because visual attribution maps can mislead, we benchmark faithfulness quantitatively across all <code>1,320</code> test recordings (Schlegel et al., 2019): time steps are ranked by relevance, the top <code>k%</code> are set to zero, and test accuracy is measured against a <strong>random-removal baseline</strong>.</p>
+<ul><li>At just <strong><code>1%</code> removed</strong> (<code>5</code> time steps), accuracy drops from <strong><code>86%</code> to <code>69%</code></strong> under <strong>Integrated Gradients</strong>, compared with <code>84%</code> for random removal, <code>83%</code> for <strong>Occlusion</strong>, and <code>86%</code> for <strong>Saliency</strong>.</li><li>Thus, only Integrated Gradients identifies time steps the CNN actually relies on, whereas Saliency and Occlusion select points that matter less than random masking (aligning with Ismail et al., 2020).</li><li><strong>Important fragility caveat:</strong> Above roughly <code>10%</code> of steps removed, <em>every</em> method—including random masking and local-mean replacement—collapses the CNN into predicting a single majority class (<code>52%</code> accuracy). As Baer et al. (2025) note, perturbation curves on fragile networks quickly reflect class-collapse artifacts rather than attribution quality.</li></ul>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/forda-perturbation-faithfulness.png" alt="Perturbation faithfulness curve comparing Integrated Gradients, Occlusion, Saliency, and Random removal on FordA" loading="lazy" decoding="async" /></div><figcaption>Figure 6: Perturbation evaluation across 1,320 FordA test series. At 1–5% removal, only Integrated Gradients degrades accuracy faster than random masking.</figcaption></figure>
+<p>In practice, our post-hoc toolbox—spanning gradient methods (<strong>Integrated Gradients</strong>), perturbation checks (<strong>Occlusion</strong>), segmented surrogates (<strong>TS-MULE</strong>), counterfactuals (<strong>Native Guide</strong>), and <strong>post-hoc concept probing</strong> such as <strong>TCAV</strong> (Testing with Concept Activation Vectors, Kim et al., 2018) to test whether latent representations align with domain concepts—works on any trained model while preserving peak accuracy. Yet as Cynthia Rudin (2019) argues, a post-hoc explainer only approximates the black box; it is never the decision mechanism itself.</p>
+<h2 id="4-interpretable-models-by-design">4. Interpretable Models by Design</h2>
+<p>In an interpretable-by-design architecture, the explanation <em>is</em> the model. On time-series data, core design mechanisms allow domain experts to inspect decisions directly: <strong>Shapelet distance</strong> (matching learned discriminative subsequences), <strong>Learned prototypes</strong> (comparing an input against representative full sequences as in <strong>ProSeNet</strong>), <strong>Additive trend + season decomposition</strong> (splitting forecasts into explicit structural blocks as in <strong>N-BEATS</strong>, alongside variable-selection architectures such as the <strong>Temporal Fusion Transformer</strong>), and <strong>Concept Bottleneck Models (CBMs)</strong>.</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/bydesign-concepts.png" alt="Conceptual illustration of interpretable-by-design time-series models: shapelet distance, learned prototype, and trend plus season blocks" loading="lazy" decoding="async" /></div><figcaption>Figure 7: Three structural interpretable-by-design paradigms for time series—matching a localized shapelet (left), comparing against a learned prototype sequence (center), or decomposing the signal into additive trend and seasonal components (right).</figcaption></figure>
+<p>To measure the concrete accuracy–interpretability trade-off of a minimal pattern-based rule on FordA, we evaluate a single <strong>100-step shapelet rule</strong> (Ye &amp; Keogh, 2009—selected from roughly <code>2,000</code> candidates of lengths <code>25</code>, <code>50</code>, and <code>100</code> across <code>30</code> training recordings and scored on <code>300</code>):</p>
+<blockquote><p>If the z-normalized Euclidean distance to the learned 100-step shapelet is below <code>0.68</code>, predict <strong>Class 2</strong>; otherwise predict <strong>Class 1</strong>.</p></blockquote>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/forda/forda-shapelet-vs-nn.png" alt="Single 100-step shapelet decision rule vs. 1-nearest neighbour on FordA" loading="lazy" decoding="async" /></div><figcaption>Figure 8: A single transparent 100-step shapelet rule reaches 78% test accuracy (top), compared with 67% for 1-nearest neighbour (bottom) and 86% for the 1D CNN.</figcaption></figure>
+<ul><li><strong>1D CNN (black box):</strong> <code>86%</code> test accuracy (<code>85%</code> mean across three runs)</li><li><strong>Single Shapelet Rule (by design):</strong> <code>78%</code> test accuracy — an <strong>8-percentage-point trade-off</strong></li><li><strong>1-Nearest Neighbour:</strong> <code>67%</code> test accuracy (matching series loosely on FordA)</li><li><strong>Logistic Regression on raw values:</strong> <code>49%</code> test accuracy (chance level)</li></ul>
+<p>Closing that 8-point gap without sacrificing transparency requires domain-informed engineering—for frequency-dominated tasks like FordA, designing <strong>interpretable spectral features</strong> or <strong>concept bottlenecks</strong> is the natural next step. We also caution teams against assuming every built-in neural component explains itself: as Jain &amp; Wallace (2019) demonstrate, raw attention weights still require faithfulness validation.</p>
+<h3 id="concept-bottleneck-models-cbms-and-domain-concepts">Concept Bottleneck Models (CBMs) and Domain Concepts</h3>
+<p>Rather than forcing experts to interpret <code>500</code> individual oscillations, <strong>Concept Bottleneck Models (CBMs)</strong> (Koh et al., 2020) factor prediction into an explicit two-stage <code>x -&gt; c -&gt; y</code> pipeline: a first stage maps the raw time-series input <code>x</code> onto a compact set of <strong>human-defined, understandable concepts</strong> <code>c</code>, and a second, transparent predictor (such as a sparse linear layer or shallow decision tree) computes the final decision <code>y</code> <em>solely</em> from those concept scores.</p>
+<p>On industrial or sensor tasks like FordA, meaningful bottleneck concepts move explanations from raw timestamps into engineering language—such as <strong>dominant spectral peak shift</strong> (near <code>~0.04</code> cycles per step), <strong>secondary harmonic band energy</strong> (<code>0.05–0.11</code> cycles per step), <strong>amplitude envelope stability</strong>, <strong>baseline drift</strong>, or <strong>transient impulse counts</strong>.</p>
+<p>CBMs introduce two decisive operational advantages alongside two engineering caveats we audit carefully:</p>
+<ul><li><strong>Test-time concept interventions:</strong> Because the intermediate layer <code>c</code> has real domain semantics, an engineer or clinician can inspect a predicted concept value, correct a misidentified concept at inference time, and immediately observe how the downstream decision <code>y</code> updates—turning explainability into interactive model steering.</li><li><strong>Concept supervision &amp; extractors:</strong> Standard CBMs require concept labels during training (or reliable, domain-verified signal extractors—e.g., spectral descriptors or unsupervised concept discovery paired with human validation).</li><li><strong>Guard against concept leakage:</strong> As Mahinpei et al. (2021) show, continuous soft concept activations can inadvertently encode extra information beyond the named concepts—smuggling raw-signal shortcuts past the bottleneck unless constrained, binarized, or audited for leakage.</li></ul>
+<h2 id="5-choosing-by-stakes-post-hoc-vs-by-design">5. Choosing by Stakes: Post-Hoc vs. By Design</h2>
+<div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Post-Hoc Explanations</th><th>Interpretable by Design</th></tr></thead><tbody><tr><td>Faithfulness</td><td>Approximate</td><td>Faithful by construction</td></tr><tr><td>Accuracy</td><td>State-of-the-art preserved</td><td>May trade off without domain feature/concept design</td></tr><tr><td>Flexibility</td><td>Works on any trained model</td><td>Model-specific architecture</td></tr><tr><td>Evaluation</td><td>Perturbation checks (no ground truth)</td><td>Inspect &amp; intervene on the model directly</td></tr><tr><td>Best suited for</td><td>Auditing existing black-box models</td><td>High-stakes operational &amp; regulated decisions</td></tr></tbody></table></div>
+<p>At Merowech Solutions, we translate these empirical findings into a pragmatic strategy for clients:</p>
+<ol><li><strong>Audit existing models post-hoc with quantitative verification:</strong> Never rely on a single heatmap or unvalidated saliency plot—pair Integrated Gradients, TS-MULE, TCAV concept probing, or counterfactuals with perturbation checks and shortcut audits.</li><li><strong>Invest in interpretable-by-design models where decisions carry risk:</strong> Combine domain-meaningful representations—such as <strong>Concept Bottleneck Models (CBMs)</strong>, spectral concepts, trend/seasonal blocks, or prototype features—with transparent decision rules.</li><li><strong>Move toward verified hybrids:</strong> Pair concept-bottleneck, prototype, or decomposition architectures with post-hoc leakage/sanity checks, ground-truth benchmarks, and visual evaluations with domain experts.</li></ol>
+<h3 id="selected-references-further-reading">Selected References &amp; Further Reading</h3>
+<ul><li><strong>Visual XAI Demos &amp; Research Portal:</strong> <a href="https://time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">time-series-xai.dbvis.de</a></li><li><strong>Taxonomy:</strong> A. Theissler, F. Spinnato, U. Schlegel, R. Guidotti — <em>Explainable AI for Time Series Classification: A Review, Taxonomy and Research Directions</em>, IEEE Access, 2022.</li><li><strong>Perturbation Evaluation:</strong> U. Schlegel, H. Arnout, M. El-Assady, D. Oelke, D. A. Keim — <em>Towards a Rigorous Evaluation of XAI Methods on Time Series</em>, ICCV Workshop, 2019.</li><li><strong>Time-Series Surrogates:</strong> U. Schlegel, D. L. Vo, D. A. Keim, D. Seebacher — <em>TS-MULE: Local Interpretable Model-Agnostic Explanations for Time Series Forecast Models</em>, AIMLAI @ ECML PKDD, 2021.</li><li><strong>Concepts &amp; CBMs:</strong> B. Kim et al. (ICML 2018, <em>TCAV</em>); P. W. Koh et al. (ICML 2020, <em>Concept Bottleneck Models</em>); A. Mahinpei et al. (2021, <em>Promises and Pitfalls of Black-Box Concept Learning Models</em>).</li><li><strong>Additional Cited Works:</strong> Ye &amp; Keogh (KDD 2009, Shapelets); Simonyan et al. (ICLRW 2014, Saliency); Zeiler &amp; Fergus (ECCV 2014, Occlusion); Sundararajan et al. (ICML 2017, Integrated Gradients); Ming et al. (KDD 2019, ProSeNet); Rudin (Nature Machine Intelligence 2019); Jain &amp; Wallace (NAACL 2019); Dau et al. (JAS 2019, UCR Archive); Oreshkin et al. (ICLR 2020, N-BEATS); Ismail et al. (NeurIPS 2020); Lim et al. (IJF 2021, TFT); Delaney et al. (ICCBR 2021, Native Guide); Baer, Isel Grau, Zhang &amp; Van Gorp (xAI 2025).</li></ul>
+        </article>
+
+        <aside class="sticky-rail">
+          <div class="toc-box">
+            <div class="toc-title">ON THIS PAGE</div>
+            <ul class="toc-list">
+              <li><a href="#1-why-time-series-make-xai-harder-and-the-forda-benchmark" class="is-active">1. Why Time Series Make XAI Harder — and the FordA Benchmark</a></li>
+              <li><a href="#2-two-orthogonal-dimensions-explanation-type-and-route">2. Two Orthogonal Dimensions: Explanation Type and Route</a></li>
+              <li><a href="#3-post-hoc-explanations-on-a-1d-cnn">3. Post-Hoc Explanations on a 1D CNN</a></li>
+              <li><a href="#4-interpretable-models-by-design">4. Interpretable Models by Design</a></li>
+              <li><a href="#5-choosing-by-stakes-post-hoc-vs-by-design">5. Choosing by Stakes: Post-Hoc vs. By Design</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-last">
+      <div class="cta-panel">
+        <div class="cta-copy">
+          <div class="kicker kicker-tight">TECHNICAL EXCHANGE</div>
+          <h2 class="section-title mb-2">Working on a related machine learning or XAI challenge?</h2>
+          <p class="card-body">Reach out directly via email or connect on LinkedIn for a straightforward technical discussion.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="cta-email-group">
+            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <button type="button" class="btn btn-secondary btn-mono" data-copy-email>Copy email</button>
+          </div>
+          <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

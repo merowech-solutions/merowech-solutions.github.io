@@ -65,40 +65,21 @@
     --radius-lg: 0.625rem;
     --container-max: 68rem;
 
-    /* Warm Light Mode Defaults (Exact Merowech Solutions Logo Palette) */
-    --bg: #FBF6EF;
-    --surface: #F3EADF;
-    --surface-elevated: #FFF7ED;
-    --ink: #2B1A12;
-    --muted: #7C5A47;
-    --subtle: #967461;
-    --border: #E5D7C6;
-    --border-strong: #D0BBA3;
-    --accent: #C2410C;
-    --accent-hover: #9A3412;
-    --accent-soft: #F6E4D7;
-    --accent-ink: #FFF7ED;
-    --code-bg: #EFE5D8;
-    --backdrop: rgba(43, 26, 18, 0.45);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #18100C;
-      --surface: #231712;
-      --surface-elevated: #2C1E17;
-      --ink: #FFF7ED;
-      --muted: #C9B2A3;
-      --subtle: #987E6E;
-      --border: #3A281F;
-      --border-strong: #50392D;
-      --accent: #EA580C;
-      --accent-hover: #F97316;
-      --accent-soft: #311D14;
-      --accent-ink: #FFF7ED;
-      --code-bg: #1E140F;
-      --backdrop: rgba(10, 6, 4, 0.68);
-    }
+    /* Brand Palette (Warm Light & Espresso Dark via light-dark()) */
+    --bg: light-dark(#FBF6EF, #18100C);
+    --surface: light-dark(#F3EADF, #231712);
+    --surface-elevated: light-dark(#FFF7ED, #2C1E17);
+    --ink: light-dark(#2B1A12, #FFF7ED);
+    --muted: light-dark(#7C5A47, #C9B2A3);
+    --subtle: light-dark(#967461, #987E6E);
+    --border: light-dark(#E5D7C6, #3A281F);
+    --border-strong: light-dark(#D0BBA3, #50392D);
+    --accent: light-dark(#C2410C, #EA580C);
+    --accent-hover: light-dark(#9A3412, #F97316);
+    --accent-soft: light-dark(#F6E4D7, #311D14);
+    --accent-ink: light-dark(#FFF7ED, #FFF7ED);
+    --code-bg: light-dark(#EFE5D8, #1E140F);
+    --backdrop: light-dark(rgba(43, 26, 18, 0.45), rgba(10, 6, 4, 0.68));
   }
 
   html[data-theme="light"] {
@@ -107,19 +88,5 @@
 
   html[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #18100C;
-    --surface: #231712;
-    --surface-elevated: #2C1E17;
-    --ink: #FFF7ED;
-    --muted: #C9B2A3;
-    --subtle: #987E6E;
-    --border: #3A281F;
-    --border-strong: #50392D;
-    --accent: #EA580C;
-    --accent-hover: #F97316;
-    --accent-soft: #311D14;
-    --accent-ink: #FFF7ED;
-    --code-bg: #1E140F;
-    --backdrop: rgba(10, 6, 4, 0.68);
   }
 }

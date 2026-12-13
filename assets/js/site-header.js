@@ -5,6 +5,7 @@ const NAV_I18N = {
     homeHref: "/en/",
     skip: "Skip to main content",
     navLabel: "Main navigation",
+    mobileNavLabel: "Mobile navigation",
     menuOpen: "Open navigation menu",
     menuClose: "Close navigation menu",
     themeLabel: "Toggle light or dark color theme",
@@ -21,6 +22,7 @@ const NAV_I18N = {
     homeHref: "/de/",
     skip: "Zum Hauptinhalt springen",
     navLabel: "Hauptnavigation",
+    mobileNavLabel: "Mobile Navigation",
     menuOpen: "Navigationsmenü öffnen",
     menuClose: "Navigationsmenü schließen",
     themeLabel: "Helles oder dunkles Farbschema umschalten",
@@ -56,6 +58,9 @@ function getAlternateHref(targetLang) {
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
+    if (this.dataset.ready) return;
+    this.dataset.ready = "1";
+
     const lang = document.documentElement.lang === "de" ? "de" : "en";
     const t = NAV_I18N[lang];
     const path = window.location.pathname;
@@ -72,7 +77,7 @@ class SiteHeader extends HTMLElement {
     const mobileLinks = t.items
       .map((item) => {
         const active = item.match(path);
-        return `<a href="${item.href}" class="${active ? "is-active" : ""}"${active ? ' aria-current="page"' : ""}>${item.label}</a>`;
+        return `<a href="${item.href}"${active ? ' class="is-active" aria-current="page"' : ""}>${item.label}</a>`;
       })
       .join("");
 
@@ -118,18 +123,24 @@ class SiteHeader extends HTMLElement {
         </div>
       </header>
 
-      <dialog class="nav-dialog" aria-label="${t.navLabel}">
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span class="brand-wordmark-top" style="font-size:0.95rem;">MEROWECH</span>
+      <dialog class="nav-dialog" aria-label="${t.mobileNavLabel}">
+        <div class="dialog-header">
+          <span class="brand-wordmark brand-wordmark-sm">
+            <span class="brand-wordmark-top">MEROWECH</span>
+          </span>
           <button type="button" class="control-btn" data-menu-close aria-label="${t.menuClose}">✕</button>
         </div>
-        <nav class="nav-dialog-links" aria-label="${t.navLabel}">
+        <nav class="nav-dialog-links" aria-label="${t.mobileNavLabel}">
           ${mobileLinks}
         </nav>
       </dialog>
     `;
 
     this.syncThemeIcons();
+
+    this._colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    this._onColorSchemeChange = () => this.syncThemeIcons();
+    this._colorSchemeQuery.addEventListener("change", this._onColorSchemeChange);
 
     const themeBtn = this.querySelector("[data-theme-toggle]");
     themeBtn?.addEventListener("click", () => {
@@ -157,6 +168,12 @@ class SiteHeader extends HTMLElement {
     dialog?.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
     });
+  }
+
+  disconnectedCallback() {
+    if (this._colorSchemeQuery && this._onColorSchemeChange) {
+      this._colorSchemeQuery.removeEventListener("change", this._onColorSchemeChange);
+    }
   }
 
   syncThemeIcons() {

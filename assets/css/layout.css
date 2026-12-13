@@ -11,11 +11,6 @@
     border-bottom: 1px solid var(--border);
   }
 
-  .section-tight {
-    padding-block: clamp(2.5rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--border);
-  }
-
   .section-last {
     padding-block: var(--space-section);
     border-bottom: none;
