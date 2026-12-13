@@ -13,11 +13,32 @@
       <description>Ein empirischer Vergleich am industriellen FordA-Datensatz – zu abweichenden Attributionen, Grenzen von Counterfactuals, Perturbations-Checks, Concept Bottleneck Models (CBMs) und dem Trade-off zwischen Genauigkeit und Erklärbarkeit.</description>
     </item>
     <item>
+      <title>Explainable ECG Learning: Concept Bottlenecks, Self-Organizing Maps und geprüfte 12-Kanal-EKG-Pipelines</title>
+      <link>https://merowech-solutions.de/de/insights/explainable-ecg-learning-open-source-referenz/</link>
+      <guid>https://merowech-solutions.de/de/insights/explainable-ecg-learning-open-source-referenz/</guid>
+      <pubDate>Thu, 15 Jan 2026 09:00:00 +0000</pubDate>
+      <description>Eine offene Referenz-Suite für klinisch interpretierbare Herz-KI – von kuratierten 12-Kanal-EKG-Datensätzen (ecg-data-repo) über zeitpunktgenaue Concept Bottleneck &amp; Embedding Models (ecg-heartbeat-cbm) bis zu entkoppelten Self-Organizing Maps (ecg-som).</description>
+    </item>
+    <item>
+      <title>Die Lücke schließen: Visuelle Erklärungen für Zeitreihenmodelle extrahieren und kommunizieren</title>
+      <link>https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/</link>
+      <guid>https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/</guid>
+      <pubDate>Mon, 08 Dec 2025 09:00:00 +0000</pubDate>
+      <description>Basierend auf dem Pitch-Talk von Udo Schlegel für Munich Re &amp; MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen.</description>
+    </item>
+    <item>
+      <title>Grundrechte-Folgenabschätzung (FRIA) für Hochrisiko-KI: Von VIKING &amp; DIN SPEC 91517 zu automatisierten Workflows</title>
+      <link>https://merowech-solutions.de/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/</link>
+      <guid>https://merowech-solutions.de/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/</guid>
+      <pubDate>Thu, 21 Aug 2025 09:00:00 +0000</pubDate>
+      <description>Erkenntnisse aus dem Forschungsprojekt VIKING für polizeiliche KI, der technischen Normung (DIN SPEC 91517) und wie ontologiebasierte Workflows Artikel 27 des EU AI Act praxistauglich machen.</description>
+    </item>
+    <item>
       <title>Visual Explainable AI für Zeitreihen: Attributionen, Counterfactuals und Modellvertrauen</title>
       <link>https://merowech-solutions.de/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/</link>
       <guid>https://merowech-solutions.de/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/</guid>
-      <pubDate>Tue, 17 Nov 2026 09:00:00 +0000</pubDate>
-      <description>Wie die Dissertation unseres Gründers Udo Schlegel an der Universität Konstanz unsere Beratungspraxis für erklärbares Machine Learning und Data Science prägt.</description>
+      <pubDate>Fri, 20 Dec 2024 09:00:00 +0000</pubDate>
+      <description>Wie die Dissertation von Udo Schlegel an der Universität Konstanz unsere Beratungspraxis für erklärbares Machine Learning und Data Science prägt.</description>
     </item>
   </channel>
 </rss>

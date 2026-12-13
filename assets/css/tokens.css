@@ -42,7 +42,7 @@
   }
 
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
 
     /* Typography */
     --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

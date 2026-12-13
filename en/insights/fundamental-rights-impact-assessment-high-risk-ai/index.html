@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamental Rights Impact Assessments (FRIA) for High-Risk AI: From VIKING &amp; DIN SPEC 91517 to Automated Workflows — Merowech Solutions</title>
+  <meta name="description" content="Lessons from trustworthy AI in law enforcement (VIKING), technical standardization (DIN SPEC 91517), and how ontology-driven workflows operationalize EU AI Act Article 27 assessments." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://merowech-solutions.de/en/insights/fundamental-rights-impact-assessment-high-risk-ai/" />
+  <link rel="alternate" hreflang="en" href="https://merowech-solutions.de/en/insights/fundamental-rights-impact-assessment-high-risk-ai/" />
+  <link rel="alternate" hreflang="de" href="https://merowech-solutions.de/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/" />
+  <link rel="alternate" hreflang="x-default" href="https://merowech-solutions.de/en/insights/fundamental-rights-impact-assessment-high-risk-ai/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Fundamental Rights Impact Assessments (FRIA) for High-Risk AI: From VIKING & DIN SPEC 91517 to Automated Workflows",
+  "description": "Lessons from trustworthy AI in law enforcement (VIKING), technical standardization (DIN SPEC 91517), and how ontology-driven workflows operationalize EU AI Act Article 27 assessments.",
+  "datePublished": "2025-08-21",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "mainEntityOfPage": "https://merowech-solutions.de/en/insights/fundamental-rights-impact-assessment-high-risk-ai/"
+}
+  </script>
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Merowech Solutions" />
+  <meta property="og:title" content="Fundamental Rights Impact Assessments (FRIA) for High-Risk AI: From VIKING &amp; DIN SPEC 91517 to Automated Workflows — Merowech Solutions" />
+  <meta property="og:description" content="Lessons from trustworthy AI in law enforcement (VIKING), technical standardization (DIN SPEC 91517), and how ontology-driven workflows operationalize EU AI Act Article 27 assessments." />
+  <meta property="og:url" content="https://merowech-solutions.de/en/insights/fundamental-rights-impact-assessment-high-risk-ai/" />
+  <meta property="og:image" content="https://merowech-solutions.de/assets/img/og-card.svg" />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <site-header></site-header>
+
+  <main id="main-content" class="container">
+    <section class="page-header">
+      <div class="mb-6">
+        <a href="/en/insights/" class="card-cta mt-0">← All Insights</a>
+      </div>
+      <div class="kicker">AUG 2025  ·  10 MIN READ  ·  AI GOVERNANCE × HIGH-RISK AI</div>
+      <h1 class="page-title page-title-wide">Fundamental Rights Impact Assessments (FRIA) for High-Risk AI: From VIKING &amp; DIN SPEC 91517 to Automated Workflows</h1>
+      <p class="lead">Lessons from trustworthy AI in law enforcement (VIKING), technical standardization (DIN SPEC 91517), and how ontology-driven workflows operationalize EU AI Act Article 27 assessments.</p>
+    </section>
+
+    <section class="section">
+      <div class="article-layout">
+        <article class="prose">
+<p>With the <strong>European Union Artificial Intelligence Act (EU AI Act)</strong> entering application, deployers of high-risk AI systems—spanning public authorities, law enforcement agencies, healthcare institutions, and critical infrastructure operators—face a mandatory governance checkpoint before go-live: the <strong>Fundamental Rights Impact Assessment (FRIA)</strong> under <strong>Article 27</strong>. Beyond formal legal documentation, a credible FRIA requires verifiable proof that an AI system is accurate, robust, fair, and explainable inside its real operational environment.</p>
+<p>At Merowech Solutions, our perspective on <strong>AI &amp; Data Strategy</strong> and <strong>Explainable AI</strong> builds directly on applied research in this space. Drawing on Udo Schlegel’s invited technical talk at the August 21, 2025 online workshop <a href="https://www.institut-fuer-menschenrechte.de/veranstaltungen/detail/kuenstliche-intelligenz-bei-der-polizei-grundrechte-folgenabschaetzung-fuer-hochrisiko-ki" target="_blank" rel="noopener noreferrer"><em>Artificial Intelligence in Policing: Fundamental Rights Impact Assessment for High-Risk AI</em></a> hosted by the German Institute for Human Rights (supported by ENNHRI), his work in the BMBF project <strong>VIKING</strong> (<em>Vertrauenswürdige Künstliche Intelligenz für polizeiliche Anwendungen</em> — Trustworthy Artificial Intelligence for Police Applications), alongside technical standardization in <strong>DIN SPEC 91517</strong> and recent literature on automated FRIA tooling, we outline how organizations can turn abstract regulatory mandates into repeatable engineering workflows.</p>
+<aside class="callout"><span class="callout-title">Event Context, Technical Standard &amp; Open Literature</span><p>Based on the German Institute for Human Rights workshop (<a href="https://www.institut-fuer-menschenrechte.de/veranstaltungen/detail/kuenstliche-intelligenz-bei-der-polizei-grundrechte-folgenabschaetzung-fuer-hochrisiko-ki" target="_blank" rel="noopener noreferrer"><em>Künstliche Intelligenz bei der Polizei: Grundrechte-Folgenabschätzung für Hochrisiko-KI</em>, Aug 21, 2025</a>), Udo Schlegel’s VIKING presentation at the <a href="https://www.sifo.de/sifo/shareddocs/Downloads/ppts-EuropKongr-2023/Hr._Schlegel_VIKING.pdf?__blob=publicationFile&amp;v=2" target="_blank" rel="noopener noreferrer">BMBF Sifo European Congress 2023</a>, the standard <a href="https://www.dinmedia.de/de/technische-regel/din-spec-91517/390603276" target="_blank" rel="noopener noreferrer">DIN SPEC 91517: Requirements for trustworthy AI methods in police applications</a>, and FRIA ontology/workflow papers (<a href="https://arxiv.org/abs/2501.10391" target="_blank" rel="noopener noreferrer">arXiv:2501.10391</a>, <a href="https://arxiv.org/abs/2501.14756" target="_blank" rel="noopener noreferrer">arXiv:2501.14756</a>, <a href="https://arxiv.org/abs/2503.18994" target="_blank" rel="noopener noreferrer">arXiv:2503.18994</a>).</p></aside>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/fria/fria-implementation-blueprint.svg" alt="Operationalizing EU AI Act Article 27 FRIA via standards, ontologies, and modular workflows" loading="lazy" decoding="async" /></div><figcaption>Figure 1 — Architectural blueprint for operationalizing Fundamental Rights Impact Assessments (FRIA): technical standards such as DIN SPEC 91517, DPV-based machine-readable ontologies reusing GDPR DPIA artifacts, and modular gate workflows convert Article 27 duties into auditable engineering practice.</figcaption></figure>
+<h2 id="1-the-viking-framework-uniting-ethics-law-and-technology">1. The VIKING Framework: Uniting Ethics, Law, and Technology</h2>
+<p>High-stakes public-sector AI systems cannot be evaluated by software accuracy benchmarks alone, nor by detached legal memos written without inspecting the underlying model. The interdisciplinary <strong>VIKING</strong> research project tackled this gap directly for law enforcement—a domain where errors carry severe consequences for fundamental rights, due process, and public trust.</p>
+<p>The overarching goal of VIKING was to construct a <strong>holistic assessment framework</strong> that evaluates candidate AI applications <em>prior to operational deployment</em> and produces actionable recommendations spanning three inseparable pillars:</p>
+<ul><li><strong>Ethical Requirements:</strong> Fairness, accountability, proportionality, non-discrimination, and preservation of human agency.</li><li><strong>General &amp; Technical Requirements:</strong> Statistical accuracy, out-of-distribution robustness, uncertainty calibration, <strong>Explainable AI (XAI)</strong>, and traceable evidence trails.</li><li><strong>Legal Requirements:</strong> Statutory limits under police and constitutional law, fundamental rights safeguards, and <strong>EU AI Act</strong> compliance obligations.</li></ul>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/fria/viking-holistic-framework.svg" alt="VIKING Holistic Framework architecture uniting requirement dimensions and police AI modalities into DIN SPEC 91517" loading="lazy" decoding="async" /></div><figcaption>Figure 2 — Conceptual architecture of the VIKING Holistic Framework: ethical, technical, and legal requirements intersect across four high-stakes modalities (face detection, automated text evaluation, speech recognition, and object detection) to form concrete guidelines and feed into DIN SPEC 91517.</figcaption></figure>
+<p>Rather than staying abstract, VIKING grounded these dimensions in four concrete investigative AI modalities: <strong>face detection and biometric identification</strong>, <strong>automated text evaluation</strong> for large digital evidence corpora, <strong>speech recognition</strong>, and <strong>object detection</strong>. By translating cross-disciplinary findings into operational criteria, the consortium anchored its recommendations in <strong><a href="https://www.dinmedia.de/de/technische-regel/din-spec-91517/390603276" target="_blank" rel="noopener noreferrer">DIN SPEC 91517</a></strong> (<em>Requirements for trustworthy AI methods in police applications</em>, published May 2025)—giving developers, procurement leads, and oversight bodies a shared technical reference for court-proof, traceable AI systems.</p>
+<h2 id="2-why-real-world-ai-impact-assessments-stall-in-practice">2. Why Real-World AI Impact Assessments Stall in Practice</h2>
+<p>Despite growing consensus on trustworthy AI principles, organizations implementing a <strong>Fundamental Rights Impact Assessment</strong> under Article 27 frequently hit three recurring operational bottlenecks:</p>
+<div class="table-wrap"><table><thead><tr><th>Practical Challenge</th><th>Operational Bottleneck</th><th>Engineering &amp; Governance Remedy</th></tr></thead><tbody><tr><td>Rapidly shifting requirements</td><td>Evolving legal interpretations, harmonised standards, and model updates quickly invalidate static Word/PDF reports</td><td>Anchor assessments to baseline standards (<code>DIN SPEC 91517</code>) and modular gates that support delta re-evaluation</td></tr><tr><td>Ambiguous recommendations</td><td>High-level ethical guidance rarely specifies concrete accuracy bounds, subgroup tolerances, or verification checks</td><td>Pair governance criteria with quantitative Machine Learning tests (calibration, subgroup error bounds, XAI faithfulness)</td></tr><tr><td>Restricted cross-team exchange</td><td>In sensitive sectors such as policing or regulated finance, strict confidentiality limits sharing worked FRIA templates</td><td>Use standardized semantic schemas and abstracted workflow patterns to share reusable structure without exposing case data</td></tr></tbody></table></div>
+<p>When impact assessments remain monolithic, free-text compliance questionnaires, engineering and legal teams end up speaking different languages—and assessments lag behind every model update.</p>
+<h2 id="3-three-technical-levers-to-operationalize-fria">3. Three Technical Levers to Operationalize FRIA</h2>
+<p>Research in trustworthy AI and regulatory engineering points to three complementary technical levers that bridge legal accountability and practical Machine Learning engineering:</p>
+<ol><li><strong>Technical standards as engineering guardrails:</strong> Specifications such as <strong>DIN SPEC 91517</strong> act as concrete checkpoints. Instead of debating abstract terms like <em>“transparency”</em> on every project, teams evaluate defined criteria for data quality, human oversight interfaces, robustness stress-testing, and XAI documentation.</li><li><strong>Ontology-based, machine-readable models &amp; GDPR DPIA reuse:</strong> Most organizations deploying high-risk AI already maintain <strong>Data Protection Impact Assessments (DPIAs)</strong> under the GDPR covering processing purposes, data categories, and technical safeguards. Semantic web ontologies built on the W3C Data Privacy Vocabulary (DPV)—as proposed by <em>Rintamäki &amp; Pandit</em> (<a href="https://arxiv.org/abs/2501.10391" target="_blank" rel="noopener noreferrer">arXiv:2501.10391</a>, <a href="https://arxiv.org/abs/2501.14756" target="_blank" rel="noopener noreferrer">arXiv:2501.14756</a>)—represent FRIA concepts in machine-readable form, pre-populating shared fields from existing DPIAs rather than duplicating compliance effort from scratch.</li><li><strong>Workflow automation via modular FRIA tools:</strong> Splitting Article 27 obligations into structured sequential gates—along the lines of the <strong>HH4AI</strong> gate-based methodology (<em>Ceravolo et al.</em>, <a href="https://arxiv.org/abs/2503.18994" target="_blank" rel="noopener noreferrer">arXiv:2503.18994</a>)—turns an overwhelming compliance exercise into an auditable step-by-step workflow culminating in a simplified, traceable qualitative evaluation.</li></ol>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/fria/automated-fria-workflow.svg" alt="Ontology-driven automated FRIA workflow reusing GDPR DPIA artifacts across four modular gates" loading="lazy" decoding="async" /></div><figcaption>Figure 3 — Automated FRIA workflow combining ontology-based GDPR DPIA reuse with four modular assessment gates (system context, fundamental rights screening, impact severity, and technical/human safeguards) to produce a traceable qualitative evaluation and targeted delta updates.</figcaption></figure>
+<h2 id="4-turning-governance-into-actionable-engineering-practice">4. Turning Governance into Actionable Engineering Practice</h2>
+<p>At Merowech Solutions, we treat AI governance not as paperwork bolted onto a finished model, but as a structured feedback loop between <strong>strategy, legal risk bounds, and empirical Machine Learning diagnostics</strong>. When a FRIA flags a potential bias risk, opacity barrier, or human-oversight blind spot, resolution happens inside the modeling and validation stack:</p>
+<ul><li><strong>Measurable technical evidence for Gate 3 &amp; Gate 4:</strong> Empirical checks from our XAI and robustness toolkit—whether comparing <a href="/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/">post-hoc explanations against interpretable-by-design models</a> or auditing sequential classifiers via <a href="/en/insights/visual-explainable-ai-for-time-series-dissertation/">perturbation faithfulness and counterfactuals</a>—provide the concrete verification artifacts that Article 27 assessments demand.</li><li><strong>Standards-aligned model audits:</strong> We map your existing GDPR DPIA documentation, ML evaluation pipelines, and monitoring controls against <strong>DIN SPEC 91517</strong> and EU AI Act obligations so engineering and compliance teams work from a single source of truth.</li><li><strong>Operator-ready human oversight:</strong> We design domain-specific diagnostic views and clear escalation thresholds so human reviewers retain genuine control—not rubber-stamping opaque risk scores.</li></ul>
+<h3 id="primary-references-further-reading">Primary References &amp; Further Reading</h3>
+<ul><li><strong>Workshop (German Institute for Human Rights, Aug 21, 2025):</strong> <a href="https://www.institut-fuer-menschenrechte.de/veranstaltungen/detail/kuenstliche-intelligenz-bei-der-polizei-grundrechte-folgenabschaetzung-fuer-hochrisiko-ki" target="_blank" rel="noopener noreferrer">Künstliche Intelligenz bei der Polizei: Grundrechte-Folgenabschätzung für Hochrisiko-KI</a></li><li><strong>VIKING Project Presentation (BMBF Sifo European Congress 2023):</strong> <a href="https://www.sifo.de/sifo/shareddocs/Downloads/ppts-EuropKongr-2023/Hr._Schlegel_VIKING.pdf?__blob=publicationFile&amp;v=2" target="_blank" rel="noopener noreferrer">Udo Schlegel — Vertrauenswürdige KI für polizeiliche Anwendungen (PDF)</a></li><li><strong>Technical Standard (DIN Media, May 2025):</strong> <a href="https://www.dinmedia.de/de/technische-regel/din-spec-91517/390603276" target="_blank" rel="noopener noreferrer">DIN SPEC 91517 — Requirements for trustworthy AI methods in police applications</a></li><li><strong>FRIA Ontology (Rintamäki &amp; Pandit, 2025):</strong> <a href="https://arxiv.org/abs/2501.10391" target="_blank" rel="noopener noreferrer">Developing an Ontology for AI Act Fundamental Rights Impact Assessments (arXiv:2501.10391)</a></li><li><strong>Automated FRIA &amp; DPIA Reuse (Rintamäki &amp; Pandit, 2025):</strong> <a href="https://arxiv.org/abs/2501.14756" target="_blank" rel="noopener noreferrer">Towards An Automated AI Act FRIA Tool That Can Reuse GDPR’s DPIA (arXiv:2501.14756)</a></li><li><strong>Gate-Based Assessment Methodology (Ceravolo et al., 2025):</strong> <a href="https://arxiv.org/abs/2503.18994" target="_blank" rel="noopener noreferrer">HH4AI: A methodological Framework for AI Human Rights impact assessment under the EU AI Act (arXiv:2503.18994)</a></li></ul>
+        </article>
+
+        <aside class="sticky-rail">
+          <div class="toc-box">
+            <div class="toc-title">ON THIS PAGE</div>
+            <ul class="toc-list">
+              <li><a href="#1-the-viking-framework-uniting-ethics-law-and-technology" class="is-active">1. The VIKING Framework: Uniting Ethics, Law, and Technology</a></li>
+              <li><a href="#2-why-real-world-ai-impact-assessments-stall-in-practice">2. Why Real-World AI Impact Assessments Stall in Practice</a></li>
+              <li><a href="#3-three-technical-levers-to-operationalize-fria">3. Three Technical Levers to Operationalize FRIA</a></li>
+              <li><a href="#4-turning-governance-into-actionable-engineering-practice">4. Turning Governance into Actionable Engineering Practice</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-last">
+      <div class="cta-panel">
+        <div class="cta-copy">
+          <div class="kicker kicker-tight">TECHNICAL EXCHANGE</div>
+          <h2 class="section-title mb-2">Working on a related machine learning or XAI challenge?</h2>
+          <p class="card-body">Reach out directly via email or connect on LinkedIn for a straightforward technical discussion.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="cta-email-group">
+            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <button type="button" class="btn btn-secondary btn-mono" data-copy-email>Copy email</button>
+          </div>
+          <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Die Lücke schließen: Visuelle Erklärungen für Zeitreihenmodelle extrahieren und kommunizieren — Merowech Solutions</title>
+  <meta name="description" content="Basierend auf dem Pitch-Talk von Udo Schlegel für Munich Re &amp; MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/" />
+  <link rel="alternate" hreflang="en" href="https://merowech-solutions.de/en/insights/bridging-the-gap-visual-explanations-time-series/" />
+  <link rel="alternate" hreflang="de" href="https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/" />
+  <link rel="alternate" hreflang="x-default" href="https://merowech-solutions.de/en/insights/bridging-the-gap-visual-explanations-time-series/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Die Lücke schließen: Visuelle Erklärungen für Zeitreihenmodelle extrahieren und kommunizieren",
+  "description": "Basierend auf dem Pitch-Talk von Udo Schlegel für Munich Re & MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen.",
+  "datePublished": "2025-12-08",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "mainEntityOfPage": "https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/"
+}
+  </script>
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Merowech Solutions" />
+  <meta property="og:title" content="Die Lücke schließen: Visuelle Erklärungen für Zeitreihenmodelle extrahieren und kommunizieren — Merowech Solutions" />
+  <meta property="og:description" content="Basierend auf dem Pitch-Talk von Udo Schlegel für Munich Re &amp; MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen." />
+  <meta property="og:url" content="https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/" />
+  <meta property="og:image" content="https://merowech-solutions.de/assets/img/og-card.svg" />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <site-header></site-header>
+
+  <main id="main-content" class="container">
+    <section class="page-header">
+      <div class="mb-6">
+        <a href="/de/insights/" class="card-cta mt-0">← Alle Insights</a>
+      </div>
+      <div class="kicker">DEZ 2025  ·  10 MIN LESEZEIT  ·  VISUAL XAI × ZEITREIHEN</div>
+      <h1 class="page-title page-title-wide">Die Lücke schließen: Visuelle Erklärungen für Zeitreihenmodelle extrahieren und kommunizieren</h1>
+      <p class="lead">Basierend auf dem Pitch-Talk von Udo Schlegel für Munich Re &amp; MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen.</p>
+    </section>
+
+    <section class="section">
+      <div class="article-layout">
+        <article class="prose">
+<p>Sequenzielle Messdaten – von Windkraftanlagen-Telemetrie und industriellen Vibrationsprofilen bis hin zu EKG-Kurven und Risikokennzahlen – prägen moderne datengetriebene Prozesse. Tiefe neuronale Netze erzielen auf diesen Zeitreihen hohe Prognosegüten, doch <em>wie</em> ein Modell zu seinem Urteil gelangt, bleibt oft schwer greifbar. Gelernte Muster algorithmisch zu extrahieren ist bereits anspruchsvoll; <strong>sie für Fachabteilungen, Aktuariate und Engineering-Teams nachvollziehbar zu kommunizieren, ist oft noch deutlich schwieriger</strong>.</p>
+<p>Aufbauend auf dem Pitch-Talk von Udo Schlegel vom 8. Dezember 2025 für <strong>Munich Re &amp; das Munich Center for Machine Learning (MCML)</strong> (<em>Bridging the Gap: Extracting and Communicating Explanations for Time Series Models</em>) zeigen wir in diesem Beitrag, wie koordinierte Visual-Analytics-Verfahren lokale XAI-Erklärungen auf ganze Datensätze skalieren und Counterfactuals global prüfbar machen.</p>
+<aside class="callout"><span class="callout-title">Interaktive Live-Demos &amp; Forschungsportal</span><p>Testen Sie den interaktiven <a href="https://davots.time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">DAVOTS Dense-Attribution-Workspace</a>, erkunden Sie kombinierte Attributions- und Counterfactual-Projektionen unter <a href="https://visual-explanations.time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">Visual Explanations on Time Series</a> und entdecken Sie sämtliche Open-Source-Werkzeuge unter <a href="https://time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">time-series-xai.dbvis.de</a>.</p></aside>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/bridging-gap/davots-ordering-pipeline.png" alt="Pipeline von unsortierten Zeitreihen, Modellaktivierungen und Attributionen hin zu geordneten Dense-Pixel-Matrizen und Perzentil-Plots" loading="lazy" decoding="async" /></div><figcaption>Abbildung 1 — Vom unsortierten Datensatz zu sichtbaren Modellstrategien: Rohkurven, neuronale Aktivierungen und Attributionsvektoren ausrichten (A–B), anhand der Attributionsähnlichkeit ordnen (C) und erkannte Streifen gezielt als Perzentil-Plots auswerten (D).</figcaption></figure>
+<h2 id="1-warum-das-extrahieren-und-kommunizieren-von-zeitreihen-erklaerungen-schwierig-ist">1. Warum das Extrahieren und Kommunizieren von Zeitreihen-Erklärungen schwierig ist</h2>
+<p>Werden klassische Post-hoc-XAI-Verfahren wie Saliency, LRP, DeepLIFT, LIME oder SHAP unmittelbar auf Zeitreihenmodelle angewandt, treten drei strukturelle Hürden zutage:</p>
+<ol><li><strong>Zeitreihen sind nicht unmittelbar lesbar:</strong> Anders als auf einem Foto oder in einem Textdokument erkennt das menschliche Auge in einer <code>500</code>-Schritte-Sensorkurve keine intuitiven Objekte auf einen Blick.</li><li><strong>XAI-Verfahren stammen meist aus verständlichen Modalitäten:</strong> Werden punktuelle Relevanzwerte als Farbstreifen über Rohsignale gelegt, verschmelzen echte Signalmotive rasch mit visuellem Rauschen.</li><li><strong>Standard-Attributionen wirken rein lokal:</strong> Einzelbeispiele verraten nicht, ob eine Erklärung ein durchgängiges Modellprinzip oder bloß einen Ausreißer abbildet – zudem weichen verschiedene XAI-Verfahren oft sichtbar voneinander ab.</li></ol>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/bridging-gap/five-attributions-comparison.png" alt="Vergleich von fünf Post-hoc-Attributions-Heatmaps (Saliency, LRP, DeepLIFT, LIME, SHAP) auf einer FordA-Zeitreihe" loading="lazy" decoding="async" /></div><figcaption>Abbildung 2 — Fünf Attributionsverfahren auf derselben FordA-Testkurve: Saliency, LRP, DeepLIFT, LIME und SHAP betonen unterschiedliche Schwingungsfenster und liefern unübersichtliche Einzelfall-Streifen.</figcaption></figure>
+<p>Um Modellentscheidungen über hunderte oder tausende Zyklen hinweg vermittelbar zu machen, müssen Erklärungen über isolierte Einzelkurven hinauswachsen – strukturiert nach <strong>zeitpunkt-</strong>, <strong>teilsequenz-</strong> und <strong>instanzbasierten</strong> Erkläransätzen (Theissler, Spinnato, Schlegel &amp; Guidotti, <em>IEEE Access</em> 2022).</p>
+<h2 id="2-skalierung-auf-ganze-datensaetze-mit-davots-dense-pixel-visualisierungen">2. Skalierung auf ganze Datensätze mit DAVOTS (Dense-Pixel-Visualisierungen)</h2>
+<p>Statt hunderte Liniencharts einzeln durchzusehen, verdichtet <strong>DAVOTS</strong> (<em>Dense Attributions and Activations Visualization Over Time Series</em>) sämtliche Zeitreihen, internen Modellaktivierungen und Attributionsprofile in synchronisierten <strong>Dense-Pixel-Visualisierungen</strong>. Jede Kurve wird zu einer kompakten horizontalen Pixelzeile (<code>x = Zeitschritte</code>, Farbe = Signal- oder Relevanzwert).</p>
+<p>Unsortiert wirkt eine solche Pixelmatrix wie Rauschen (<code>Abbildung 1B</code>). Wird der Datensatz jedoch über eine <strong>attributionsgetriebene Sortierstrategie</strong> geordnet – etwa hierarchisches <strong>Ward-Clustering mit euklidischer Distanz auf den Attributionen</strong> statt auf den Rohsignalen –, gruppieren sich Zyklen danach, <em>wie das Modell sie bewertet</em>. Verborgene Signalmotive erscheinen sofort als markante horizontale Bänder (<code>Abbildung 1C</code>), die sich direkt markieren und in aggregierten <strong>Perzentil-Plots</strong> hinsichtlich Median, Streuung und Extremwerten prüfen lassen.</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/bridging-gap/davots-interactive-overview.png" alt="Interaktiver DAVOTS-Workspace mit synchronisierten Dense-Pixel-Ansichten für Zeitreihendaten, Aktivierungen, Attributionen und Perzentil-Plots" loading="lazy" decoding="async" /></div><figcaption>Abbildung 3 — Interaktiver DAVOTS-Workspace: Synchronisierte Dense-Pixel-Matrizen für Rohzeitreihen, verdeckte Aktivierungen und DeepLIFT-Attributionen, ergänzt um Histogramme sowie schwebende Perzentil-Plots selektierter Kohorten.</figcaption></figure>
+<h2 id="3-globale-modelluebersicht-projektionsraeume-systematisch-vergleichen">3. Globale Modellübersicht: Projektionsräume systematisch vergleichen</h2>
+<p>Während Dense-Pixel-Matrizen zeitliche Muster aufdecken, macht Dimensionsreduktion sichtbar, wie sauber verschiedene Merkmals- und Erklärungsräume Klassen global trennen. Durch Projektionen des gesamten Datensatzes mittels <strong>PCA</strong>, <strong>t-SNE</strong> und <strong>UMAP</strong> über Rohkurven, <code>FFT</code>-Spektren, <code>model-logits</code> und sechs Attributionsverfahren (Occlusion, <code>grad*input</code>, DeepLIFT, Integrated Gradients, Shapley Sampling, LIME) lässt sich die Trennschärfe über einen <strong>Cluster Score (<code>CS</code>)</strong> objektiv vergleichen.</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/bridging-gap/global-projection-matrix.png" alt="Drei-mal-neun-Projektionsmatrix über PCA, t-SNE und UMAP für Rohdaten, FFT, Model Logits und sechs Attributionsverfahren" loading="lazy" decoding="async" /></div><figcaption>Abbildung 4 — Globale 2D-Projektionen im Vergleich über PCA, t-SNE und UMAP: Rohdaten (CS = 0,08–0,26) und FFT-Spektren (CS = 0,28–0,48) überlappen stark, während Attributionsräume wie Shapley Sampling, Occlusion und LIME Cluster Scores zwischen 0,71 und 1,00 erreichen.</figcaption></figure>
+<p>Zwei Erkenntnisse aus Abbildung 4 sind für Modell-Audits besonders wertvoll:</p>
+<ul><li><strong>Rohsignalraum vs. Erklärungsgeometrie:</strong> Auf Rohdaten überlagern sich Klassen (<code>CS = 0,08–0,26</code>), weil kleine Phasenverschiebungen klassische Distanzen dominieren; Attributionsprojektionen (<code>CS</code> bis <code>0,82–1,00</code>) ordnen die Zyklen dagegen exakt entlang der gelernten Entscheidungssignale.</li><li><strong>Grenzfälle sofort erkennen:</strong> Werden wahre Labels und Modellvorhersagen farblich gekoppelt, stechen fehlklassifizierte Grenzfälle direkt an den Clusterübergängen heraus.</li></ul>
+<h2 id="4-den-kreis-schliessen-lokale-counterfactuals-globale-reprojektion">4. Den Kreis schließen: Lokale Counterfactuals &amp; globale Reprojektion</h2>
+<p>Identifiziert die globale Projektion einen auffälligen Ausreißer – wie die fehlklassifizierte Testinstanz <strong><code>ID 41</code></strong> (<code>Label: -1</code>, <code>Prediction: 1</code>) –, verbindet der letzte Schritt <strong>lokale Diagnose</strong> und <strong>globale Reprojektion</strong>:</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/bridging-gap/local-cf-attribution-id41.png" alt="Lokale Attributions- und Counterfactual-Analyse für Instanz ID 41 und Gegenbeispiel cf-41" loading="lazy" decoding="async" /></div><figcaption>Abbildung 5 — Lokaler Counterfactual- und DeepLIFT-Vergleich für Instanz ID 41 (Prediction: 1) und Counterfactual cf-41 (Prediction: -1): Die Überlagerung beider Kurven isoliert eine kompakte Signaländerung bei t ≈ 285, die den Klassenwechsel auslöst.</figcaption></figure>
+<ol><li><strong>Lokaler Counterfactual- &amp; Attributionsvergleich:</strong> In Abbildung 5 zeigt die direkte Gegenüberstellung von <code>ID 41</code> und Counterfactual <code>cf-41</code> (<code>Prediction: -1</code>), dass bereits eine gezielte Anpassung einer kleinen Auslenkung bei <code>t ≈ 285</code> das Modellurteil kippt – sichtbar begleitet von verschobenen DeepLIFT-Bändern.</li><li><strong>Globale Counterfactual-Reprojektion:</strong> Werden <code>ID 41</code> und <code>cf-41</code> in die <strong>IPCA-Projektion</strong> zurückgeführt (<code>Abbildung 6</code>), lässt sich die Bewegung im <code>model-logits</code>-Raum (<code>CS: 0,58</code>, stark überlappend) direkt mit dem <code>deeplift</code>-Attributionsraum (<code>CS: 0,83</code>) vergleichen, in dem die Trajektorie sauber von einem Cluster in den Zielklassen-Cluster wandert.</li></ol>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/bridging-gap/counterfactual-reprojection-id41.png" alt="Globale IPCA-Reprojektion im Vergleich zwischen Model-Logits und DeepLIFT beim Übergang von ID 41 zu cf-41" loading="lazy" decoding="async" /></div><figcaption>Abbildung 6 — Reprojektion von Counterfactual cf-41 in globale IPCA-Ansichten: Im DeepLIFT-Attributionsraum (rechts, CS = 0,83) überquert die Trajektorie klar getrennte Klassencluster und verknüpft lokale Änderungsgröße mit globaler Dateneinbettung.</figcaption></figure>
+<p>Diese Rückprojektion verhindert Fehlinterpretationen: Teams prüfen unmittelbar, ob ein Counterfactual das Signal in eine fachlich dichte Zielregion bewegt oder bloß knapp über eine instabile lokale Grenze schiebt.</p>
+<h2 id="5-zentrale-erkenntnisse-fuer-produktives-ml-und-risikoanalytik">5. Zentrale Erkenntnisse für produktives ML und Risikoanalytik</h2>
+<p>Die vier Kernbotschaften des Munich Re &amp; MCML Pitch-Talks prägen auch unsere Projektarbeit bei Merowech Solutions in Industrie, Risikoanalytik und regulierter KI:</p>
+<ul><li><strong>Tiefe Modelle leisten auf Zeitreihen Starkes – doch Gütemaße allein täuschen:</strong> Ohne strukturierte XAI-Prüfung bleiben Scheinkorrelationen leicht unentdeckt.</li><li><strong>Erklärungsextraktion braucht gezielte visuelle Vermittlung:</strong> Erst abgestimmte Darstellungen machen mathematische Relevanzen für Fachbereich, Risikomanagement und Engineering gemeinsam diskutierbar.</li><li><strong>Die Kombination aus Algorithmen und interaktiven Ansichten schließt die Lücke:</strong> Das Zusammenspiel aus <strong>Dense-Pixel-Matrizen</strong>, <strong>globalen Attributionsprojektionen</strong> und <strong>reprojizierten Counterfactuals</strong> verbindet datensatzweite Modell-Audits mit präziser Einzelanalyse – als Brücke zwischen unserem empirischen Vergleich <a href="/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/">Post-hoc vs. Interpretable by Design</a>, <a href="/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/">EU-AI-Act-Grundrechte-Folgenabschätzungen</a> und unserer <a href="/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/">Visual-XAI-Dissertation</a>.</li></ul>
+<h3 id="primaerquellen-interaktive-demos">Primärquellen &amp; Interaktive Demos</h3>
+<ul><li><strong>DAVOTS Interaktiver Prototyp:</strong> <a href="https://davots.time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">davots.time-series-xai.dbvis.de</a></li><li><strong>Visual Explanations &amp; Counterfactual-Reprojektion:</strong> <a href="https://visual-explanations.time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">visual-explanations.time-series-xai.dbvis.de</a></li><li><strong>Forschungsportal &amp; Open-Source-Code:</strong> <a href="https://time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">time-series-xai.dbvis.de</a></li><li><strong>Taxonomie-Überblick:</strong> Theissler, Spinnato, Schlegel &amp; Guidotti (2022), <em>Explainable AI for Time Series Classification: A review, taxonomy and research directions</em>, IEEE Access.</li><li><strong>Evaluierungsfundament:</strong> Schlegel, Arnout, El-Assady, Oelke &amp; Keim (2019), <em>Towards A Rigorous Evaluation Of XAI Methods On Time Series</em>, IEEE/CVF ICCV Workshop.</li></ul>
+        </article>
+
+        <aside class="sticky-rail">
+          <div class="toc-box">
+            <div class="toc-title">INHALT</div>
+            <ul class="toc-list">
+              <li><a href="#1-warum-das-extrahieren-und-kommunizieren-von-zeitreihen-erklaerungen-schwierig-ist" class="is-active">1. Warum das Extrahieren und Kommunizieren von Zeitreihen-Erklärungen schwierig ist</a></li>
+              <li><a href="#2-skalierung-auf-ganze-datensaetze-mit-davots-dense-pixel-visualisierungen">2. Skalierung auf ganze Datensätze mit DAVOTS (Dense-Pixel-Visualisierungen)</a></li>
+              <li><a href="#3-globale-modelluebersicht-projektionsraeume-systematisch-vergleichen">3. Globale Modellübersicht: Projektionsräume systematisch vergleichen</a></li>
+              <li><a href="#4-den-kreis-schliessen-lokale-counterfactuals-globale-reprojektion">4. Den Kreis schließen: Lokale Counterfactuals &amp; globale Reprojektion</a></li>
+              <li><a href="#5-zentrale-erkenntnisse-fuer-produktives-ml-und-risikoanalytik">5. Zentrale Erkenntnisse für produktives ML und Risikoanalytik</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-last">
+      <div class="cta-panel">
+        <div class="cta-copy">
+          <div class="kicker kicker-tight">FACHLICHER AUSTAUSCH</div>
+          <h2 class="section-title mb-2">Sie arbeiten an einer ähnlichen Fragestellung?</h2>
+          <p class="card-body">Schreiben Sie uns direkt per E-Mail oder vernetzen Sie sich auf LinkedIn für ein unverbindliches Fachgespräch.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="cta-email-group">
+            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <button type="button" class="btn btn-secondary btn-mono" data-copy-email>E-Mail kopieren</button>
+          </div>
+          <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable ECG Learning: Concept Bottlenecks, Self-Organizing Maps und geprüfte 12-Kanal-EKG-Pipelines — Merowech Solutions</title>
+  <meta name="description" content="Eine offene Referenz-Suite für klinisch interpretierbare Herz-KI – von kuratierten 12-Kanal-EKG-Datensätzen (ecg-data-repo) über zeitpunktgenaue Concept Bottleneck &amp; Embedding Models (ecg-heartbeat-cbm) bis zu entkoppelten Self-Organizing Maps (ecg-som)." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://merowech-solutions.de/de/insights/explainable-ecg-learning-open-source-referenz/" />
+  <link rel="alternate" hreflang="en" href="https://merowech-solutions.de/en/insights/explainable-ecg-learning-open-source-reference/" />
+  <link rel="alternate" hreflang="de" href="https://merowech-solutions.de/de/insights/explainable-ecg-learning-open-source-referenz/" />
+  <link rel="alternate" hreflang="x-default" href="https://merowech-solutions.de/en/insights/explainable-ecg-learning-open-source-reference/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Explainable ECG Learning: Concept Bottlenecks, Self-Organizing Maps und geprüfte 12-Kanal-EKG-Pipelines",
+  "description": "Eine offene Referenz-Suite für klinisch interpretierbare Herz-KI – von kuratierten 12-Kanal-EKG-Datensätzen (ecg-data-repo) über zeitpunktgenaue Concept Bottleneck & Embedding Models (ecg-heartbeat-cbm) bis zu entkoppelten Self-Organizing Maps (ecg-som).",
+  "datePublished": "2026-01-15",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Merowech Solutions",
+    "url": "https://merowech-solutions.de"
+  },
+  "mainEntityOfPage": "https://merowech-solutions.de/de/insights/explainable-ecg-learning-open-source-referenz/"
+}
+  </script>
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Merowech Solutions" />
+  <meta property="og:title" content="Explainable ECG Learning: Concept Bottlenecks, Self-Organizing Maps und geprüfte 12-Kanal-EKG-Pipelines — Merowech Solutions" />
+  <meta property="og:description" content="Eine offene Referenz-Suite für klinisch interpretierbare Herz-KI – von kuratierten 12-Kanal-EKG-Datensätzen (ecg-data-repo) über zeitpunktgenaue Concept Bottleneck &amp; Embedding Models (ecg-heartbeat-cbm) bis zu entkoppelten Self-Organizing Maps (ecg-som)." />
+  <meta property="og:url" content="https://merowech-solutions.de/de/insights/explainable-ecg-learning-open-source-referenz/" />
+  <meta property="og:image" content="https://merowech-solutions.de/assets/img/og-card.svg" />
+
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <site-header></site-header>
+
+  <main id="main-content" class="container">
+    <section class="page-header">
+      <div class="mb-6">
+        <a href="/de/insights/" class="card-cta mt-0">← Alle Insights</a>
+      </div>
+      <div class="kicker">JAN 2026  ·  10 MIN LESEZEIT  ·  EXPLAINABLE AI × MEDIZINISCHE ZEITREIHEN</div>
+      <h1 class="page-title page-title-wide">Explainable ECG Learning: Concept Bottlenecks, Self-Organizing Maps und geprüfte 12-Kanal-EKG-Pipelines</h1>
+      <p class="lead">Eine offene Referenz-Suite für klinisch interpretierbare Herz-KI – von kuratierten 12-Kanal-EKG-Datensätzen (ecg-data-repo) über zeitpunktgenaue Concept Bottleneck &amp; Embedding Models (ecg-heartbeat-cbm) bis zu entkoppelten Self-Organizing Maps (ecg-som).</p>
+    </section>
+
+    <section class="section">
+      <div class="article-layout">
+        <article class="prose">
+<p>Die Auswertung klinischer <strong>12-Kanal-Elektrokardiogramme (EKG)</strong> zählt zu den anspruchsvollsten Einsatzfeldern für sequenzielles Machine Learning. Tiefe neuronale Netze erreichen hohe Diagnosegüten, doch reine Black-Box-Scores lassen zentrales Fragen offen: <em>Welche Wellenabschnitte haben eine Vorhersage getragen?</em>, <em>haben demografische Merkmale wie Alter oder Geschlecht die Repräsentation verzerrt?</em> und <em>wie sicher ist das Modell an unscharfen Wellengrenzen?</em></p>
+<p>Um zu zeigen, wie <strong>Interpretable-by-Design Machine Learning</strong> durchgängig funktioniert – von geprüften Rohsignalen bis zum interaktiven Browser-Explorer –, bündelt die Open-Source-Organisation <strong><a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">Explainable ECG Learning</a></strong> kuratierte 12-Kanal-EKG-Datenpipelines, zeitpunktgenaue <strong>Concept Bottleneck &amp; Concept Embedding Models</strong>, entkoppelte <strong>Self-Organizing Maps</strong> sowie direkt nutzbare Web-Anwendungen.</p>
+<aside class="callout"><span class="callout-title">Open-Source-Organisation &amp; Interaktive Live-Explorer</span><p>Entdecken Sie sämtliche Repositories unter <a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">github.com/explainable-ecg-learning</a> (<a href="https://github.com/explainable-ecg-learning/ecg-data-repo" target="_blank" rel="noopener noreferrer">ecg-data-repo</a>, <a href="https://github.com/explainable-ecg-learning/ecg-heartbeat-cbm" target="_blank" rel="noopener noreferrer">ecg-heartbeat-cbm</a>, <a href="https://github.com/explainable-ecg-learning/ecg-som" target="_blank" rel="noopener noreferrer">ecg-som</a>) oder starten Sie direkt die interaktiven Web-Explorer unter <a href="https://ecg-heartbeat-cbm.vercel.app" target="_blank" rel="noopener noreferrer">ecg-heartbeat-cbm.vercel.app</a> und <a href="https://ecg-som.vercel.app" target="_blank" rel="noopener noreferrer">ecg-som.vercel.app</a>.</p></aside>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/explainable-ecg/dense_softseg_cbm_vs_cem.png" alt="Zeitpunktgenaue Dense-Soft-Segmentation-Vorhersagen für DenseSoftSegCEM und DenseSoftSegCBM inklusive Grenzunsicherheit auf PTB-XL Test Record #9" loading="lazy" decoding="async" /></div><figcaption>Abbildung 1 — Zeitpunktgenaue 100-Hz-Wellenkonzepte (10 ms Auflösung: P, PQ, QRS, ST, T) von DenseSoftSegCEM und DenseSoftSegCBM im Vergleich zur Zenodo-7610236-Referenz auf PTB-XL Test Record #9, inklusive aleatorischer + epistemischer Grenzunsicherheit σ(t) exakt an den Wellenübergängen.</figcaption></figure>
+<h2 id="1-gepruefte-12-kanal-ekg-datenbasis-ecg-data-repo">1. Geprüfte 12-Kanal-EKG-Datenbasis (<code>ecg-data-repo</code>)</h2>
+<p>Erklärbare Modelle bleiben fragil, wenn Trainingskorpora unerkannte Null-Linien, Netzbrummen, Sentinel-Werte oder inkonsistente Splits enthalten. <strong><a href="https://github.com/explainable-ecg-learning/ecg-data-repo" target="_blank" rel="noopener noreferrer">ecg-data-repo</a></strong> stellt eine einheitliche PyTorch-Datenschicht bereit, abgesichert durch <code>41</code> ausgeführte Prüf-Notebooks und versionierte Fehlertabellen je Aufzeichnung (<code>0_clean</code> bis <code>3_severe_error</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Datensatz</th><th>Geprüfte EKG-Aufnahmen</th><th>Saubere Aufnahmen (<code>0_clean</code>)</th><th>Rolle in der Referenz-Suite</th></tr></thead><tbody><tr><td><strong>PTB-XL</strong></td><td><code>21.799</code></td><td><code>10.154</code> (<code>46,6 %</code>)</td><td>Primärer Trainings- &amp; Fold-10-Benchmark inkl. 24-Klassen-Zenodo-7610236-Masken</td></tr><tr><td><strong>MIMIC-IV-ECG</strong></td><td><code>800.035</code></td><td><code>421.460</code> (<code>52,7 %</code>)</td><td>Großskalige Sentinel-Bereinigung &amp; klinische Diversität</td></tr><tr><td><strong>Georgia 12-Lead ECG</strong></td><td><code>10.344</code></td><td><code>8.770</code> (<code>84,8 %</code>)</td><td>Externe US-SNOMED-CT-Validierung (<code>8,77 Mio.</code> Zeitpunkte @ <code>100 Hz</code>)</td></tr><tr><td><strong>Chapman-Shaoxing</strong></td><td><code>45.053</code></td><td><code>29.708</code> (<code>65,9 %</code>)</td><td>Externer 9-/14-Klassen-Transfer-Benchmark</td></tr><tr><td><strong>CODE-15%</strong></td><td><code>345.779</code></td><td><code>79.857</code> (<code>23,1 %</code>)</td><td>Partielle-HDF5-Prüfung auf großskaligen klinischen Kohorten</td></tr><tr><td><strong>Combined Corpus</strong></td><td><code>547.452</code></td><td><code>126.374</code> (<code>23,1 %</code>)</td><td>Vereinheitlichtes, neu abgetastetes und notch-gefiltertes Multi-Kohorten-Korpus</td></tr></tbody></table></div>
+<p>Alle Loader bieten einheitliche Filter (<code>max_error_severity</code>, <code>exclude_error_flags</code>), sodass Teams Modelle wahlweise auf geprüften <code>0_clean</code>-Daten trainieren oder gezielt gegen reale Störsignale testen können.</p>
+<h2 id="2-zeitpunktgenaue-concept-bottlenecks-unsicherheit-ecg-heartbeat-cbm">2. Zeitpunktgenaue Concept Bottlenecks &amp; Unsicherheit (<code>ecg-heartbeat-cbm</code>)</h2>
+<p><strong><a href="https://github.com/explainable-ecg-learning/ecg-heartbeat-cbm" target="_blank" rel="noopener noreferrer">ecg-heartbeat-cbm</a></strong> (<a href="https://ecg-heartbeat-cbm.vercel.app" target="_blank" rel="noopener noreferrer">Live-Explorer</a>) ersetzt klassische Black-Box-Klassifikation durch eine <strong>zeitpunktgenaue <code>100 Hz</code> (<code>10 ms</code>) Dense 1D U-Net Soft-Segmentation</strong> über ein sich gegenseitig ausschließendes Wahrscheinlichkeits-Simplex klinischer Konzepte: <code>wave6</code> (<code>[P, PQ, QRS, ST, T, TP]</code> inklusive expliziter isoelektrischer Zwischenphase <code>TP</code>) sowie <code>fiducial24</code> (24 Start-, Peak- und Endpunkte). Vor den fünf PTB-XL-Diagnoseoberklassen (<code>NORM</code>, <code>MI</code>, <code>STTC</code>, <code>CD</code>, <code>HYP</code>) zerlegt das Modell die Vorhersageunsicherheit in <strong>heteroskedastische aleatorische</strong> und <strong>MC-Dropout-epistemische</strong> Unsicherheit <code>σ(t)</code> und erlaubt kausale Testzeit-Konzeptinterventionen.</p>
+<ul><li><strong>Präzise Wellenabgrenzung ohne Ausfälle:</strong> Auf PTB-XL Test Fold 10 (<code>2.198</code> Aufnahmen, <code>2,20 Mio.</code> Zeitpunkte, 3 Seeds) erreicht das gradientenisolierte <strong><code>dense_cbm_detached</code></strong> <code>97,01 %</code> Segmentierungsgenauigkeit, <code>0,9472</code> Hard Macro-Dice und <code>4,5 ms</code> T-Wellen-MAE bei <code>0,0 %</code> Ausfallrate (gegenüber <code>43,7 ms</code> bei klassischem NeuroKit2 DWT).</li><li><strong>Einbettungskapazität vs. strikter Flaschenhals:</strong> <strong><code>dense_cem</code></strong> erreicht Black-Box-Diagnosegüte (<code>0,9013</code> Pathology AUROC) bei führender Fehlererkennung (<code>0,8884</code> AUROC) und einem <code>2,23×</code>-Kontrast der Grenzunsicherheit <code>σ(t)</code>, während <strong><code>dense_cbm_detached</code></strong> überschüssiges zeitliches Leakage sogar auf <code>Δ = -0,0022</code> senkt.</li><li><strong>Zero-Shot-Generalisierung auf Georgia 12-Lead ECG:</strong> Ohne Nachtraining erreicht <strong><code>dense_cem</code></strong> über <code>8.770</code> geprüfte Georgia-EKGs (<code>Abbildung 2</code>) <code>0,969 / 0,948 / 0,805</code> F1 (<code>QRS / P / T</code>), <code>99,35 %</code> physiologisch valide Herzzyklus-Übergänge und <code>0,8276</code> 4-Klassen-Pathologie-AUROC (leicht vor <code>dense_blackbox</code> mit <code>0,8257</code>). Vorhergesagte Intervalle bilden Lehrbuch-Elektrophysiologie direkt ab – etwa verbreiterte <code>QRS</code>-Komplexe bei Linksschenkelblock (<code>LBBB</code>, AUROC <code>0,986</code>), verlängerte <code>PR</code>-Zeiten bei AV-Block I. Grades (<code>IAVB</code>, AUROC <code>0,903</code>) und verlängertes <code>QT</code> bei <code>LQT</code> (<code>0,760</code>).</li></ul>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/explainable-ecg/external_georgia_segmentation.png" alt="Zero-Shot-Validierung auf 8.770 Georgia-12-Kanal-EKGs mit Wellenbändern, Grenzunsicherheit und klinischen Intervallmaßen" loading="lazy" decoding="async" /></div><figcaption>Abbildung 2 — Zero-Shot-Validierung auf ungesehenen Georgia-12-Kanal-EKGs: Die gelernten Wellenbänder treffen Vorhofflimmern, Rechts- und Linksschenkelblock präzise (oben), halten das PTB-XL-Niveau bei der Wellenerkennung (unten links) und trennen diagnostische QRS-, PR- und QT-Intervalle über 8.770 klinische Aufnahmen (unten rechts).</figcaption></figure>
+<h2 id="3-entkoppelte-unueberwachte-ekg-karten-ecg-som">3. Entkoppelte unüberwachte EKG-Karten (<code>ecg-som</code>)</h2>
+<p>In der klinischen Praxis fehlen häufig feingranulare Labels für seltene Rhythmen, während demografische Faktoren wie Alter und Geschlecht latente Räume verzerren. <strong><a href="https://github.com/explainable-ecg-learning/ecg-som" target="_blank" rel="noopener noreferrer">ecg-som</a></strong> (<a href="https://ecg-som.vercel.app" target="_blank" rel="noopener noreferrer">Live-Explorer</a>) löst beides über eine <strong>Deep Probabilistic Self-Organizing Map (DPSOM-ECG)</strong> mit <strong>drei getrennten Faltungs-Encodern</strong>: <code>z</code> für die Herzmorphologie sowie <code>z_age</code> und <code>z_sex</code> für Demografie.</p>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/explainable-ecg/dpsom_architecture.png" alt="DPSOM-ECG-Architektur mit getrennten Morphologie-, Alters- und Geschlechts-Encodern sowie Residualisierung" loading="lazy" decoding="async" /></div><figcaption>Abbildung 3 — Entkoppelte DPSOM-ECG-Architektur: Normierte Herzschläge speisen drei getrennte Encoder; vor der Zuweisung zur toroidalen SOM werden normierte Kreuzkovarianz-Richtungen von Alter und Geschlecht mittels Gram-Schmidt in FP32 aus dem Morphologie-Raum z herausprojiziert.</figcaption></figure>
+<p>Vor der Zuweisung zur toroidalen <code>8×8</code>- oder <code>16×16</code>-SOM werden die normierten Kreuzkovarianz-Richtungen <code>cov(μ, age)</code> und <code>cov(μ, sex)</code> orthogonalisiert und geschlossen aus <code>z</code> herausgerechnet:</p>
+<ul><li><strong>Überlegener Zero-Shot-Kohortentransfer:</strong> Das Entfernen demografischer Leckagen steigert die unüberwachte Cluster-Übereinstimmung (<code>Rec AMI</code> bei <code>k = 64</code>) auf beiden externen Kohorten deutlich – von <code>0,1680</code> auf <code>0,1914</code> (Georgia) und von <code>0,1822</code> auf <code>0,1989</code> (Chapman-Shaoxing), womit <code>DPSOM-ECG</code> sowohl <code>VAE + K-Means</code> (<code>0,1667</code> / <code>0,1438</code>) als auch überwachtes <code>1D-ResNet h + K-Means</code> (<code>0,1258</code> auf Chapman-Shaoxing) schlägt.</li><li><strong>Erhaltene Demografie-Prädiktion in eigenen Köpfen:</strong> Die separaten <code>z_age</code>/<code>z_sex</code>-Zweige erreichen <code>8,31</code> Jahre Alters-MAE und <code>0,884</code> Geschlechts-AUROC auf PTB-XL (<code>10,72</code> Jahre MAE auf Chapman-Shaoxing), ohne die Morphologiekarte zu verzerren.</li><li><strong>Interaktive klinische Exploration (<code>Abbildung 4</code>):</strong> Der <a href="https://ecg-som.vercel.app" target="_blank" rel="noopener noreferrer">ECG-SOM Explorer</a> visualisiert alle 12-Kanal-Prototypen auf dem toroidalen Raster und erlaubt direkten Upload neuer <code>.hea</code>/<code>.npy</code>/<code>.csv</code>-Messungen.</li></ul>
+<figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/explainable-ecg/ecg_som_explorer.png" alt="Interaktiver ECG-SOM Explorer mit 16x16 toroidalem Raster aus 12-Kanal-EKG-Prototypen" loading="lazy" decoding="async" /></div><figcaption>Abbildung 4 — Der interaktive ECG-SOM Explorer (ecg-som.vercel.app): Jede Kachel zeigt den gelernten 12-Kanal-EKG-Prototyp inklusive Diagnoseverteilung auf dem 16×16-Raster – ideal für klinische Qualitätsprüfungen und Live-Projektionen neuer EKGs.</figcaption></figure>
+<h2 id="4-was-diese-referenz-suite-fuer-produktive-ml-projekte-zeigt">4. Was diese Referenz-Suite für produktive ML-Projekte zeigt</h2>
+<p>Auch wenn EKG-Kurven hier als offener Benchmark dienen, lassen sich die Architekturprinzipien unmittelbar auf <strong>industrielle Sensortelemetrie, Predictive Maintenance, Energieprognosen und regulierte Medizin-KI</strong> übertragen:</p>
+<ol><li><strong>Datenqualität systematisch vorab prüfen:</strong> Versionierte Qualitäts- und Fehlerlabels je Messung decken Resampling-Fehler, Sentinel-Werte und Störsignale auf, bevor sie Klassifikatoren verfälschen.</li><li><strong>Erklärbarkeit und Entkopplung in die Architektur integrieren:</strong> Sowohl klinische Concept Bottlenecks (<code>ecg-heartbeat-cbm</code>, passend zu unseren Erkenntnissen bei <a href="/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/">FordA-Concept-Bottlenecks</a>) als auch Kreuzkovarianz-Residualisierung (<code>ecg-som</code>) übertreffen unter Domain-Shift vergleichbare Black-Box-Modelle.</li><li><strong>Interaktive Evidenz statt statischer Tabellen liefern:</strong> Vorgebaute Explorer und Grenzunsicherheitskurven geben Fachärzten, Ingenieuren und Prüfern nach <strong>EU AI Act Artikel 27</strong> (<a href="/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/">FRIA-Workflows</a>) belastbare Kontrolle auf Ebene einzelner Signale.</li></ol>
+<h3 id="open-source-repositories-live-explorer">Open-Source-Repositories &amp; Live-Explorer</h3>
+<ul><li><strong>GitHub-Organisation:</strong> <a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">github.com/explainable-ecg-learning</a></li><li><strong>Geprüfte Multi-Kohorten-Datenpipelines:</strong> <a href="https://github.com/explainable-ecg-learning/ecg-data-repo" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-data-repo</a></li><li><strong>Zeitpunktgenaue Soft-Segmentation CBM &amp; CEM:</strong> <a href="https://github.com/explainable-ecg-learning/ecg-heartbeat-cbm" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-heartbeat-cbm</a> · <a href="https://ecg-heartbeat-cbm.vercel.app" target="_blank" rel="noopener noreferrer">Live-Explorer</a></li><li><strong>Entkoppelte Self-Organizing Maps (DPSOM-ECG):</strong> <a href="https://github.com/explainable-ecg-learning/ecg-som" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-som</a> · <a href="https://ecg-som.vercel.app" target="_blank" rel="noopener noreferrer">Live-Explorer</a></li></ul>
+        </article>
+
+        <aside class="sticky-rail">
+          <div class="toc-box">
+            <div class="toc-title">INHALT</div>
+            <ul class="toc-list">
+              <li><a href="#1-gepruefte-12-kanal-ekg-datenbasis-ecg-data-repo" class="is-active">1. Geprüfte 12-Kanal-EKG-Datenbasis (`ecg-data-repo`)</a></li>
+              <li><a href="#2-zeitpunktgenaue-concept-bottlenecks-unsicherheit-ecg-heartbeat-cbm">2. Zeitpunktgenaue Concept Bottlenecks &amp; Unsicherheit (`ecg-heartbeat-cbm`)</a></li>
+              <li><a href="#3-entkoppelte-unueberwachte-ekg-karten-ecg-som">3. Entkoppelte unüberwachte EKG-Karten (`ecg-som`)</a></li>
+              <li><a href="#4-was-diese-referenz-suite-fuer-produktive-ml-projekte-zeigt">4. Was diese Referenz-Suite für produktive ML-Projekte zeigt</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-last">
+      <div class="cta-panel">
+        <div class="cta-copy">
+          <div class="kicker kicker-tight">FACHLICHER AUSTAUSCH</div>
+          <h2 class="section-title mb-2">Sie arbeiten an einer ähnlichen Fragestellung?</h2>
+          <p class="card-body">Schreiben Sie uns direkt per E-Mail oder vernetzen Sie sich auf LinkedIn für ein unverbindliches Fachgespräch.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="cta-email-group">
+            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <button type="button" class="btn btn-secondary btn-mono" data-copy-email>E-Mail kopieren</button>
+          </div>
+          <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

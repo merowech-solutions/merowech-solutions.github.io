@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust — Merowech Solutions</title>
-  <meta name="description" content="How our founder Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice." />
+  <meta name="description" content="How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href="https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/" />
   <link rel="alternate" hreflang="en" href="https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/" />
@@ -15,8 +15,8 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust",
-  "description": "How our founder Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.",
-  "datePublished": "2026-11-17",
+  "description": "How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.",
+  "datePublished": "2024-12-20",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -35,7 +35,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Merowech Solutions" />
   <meta property="og:title" content="Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust — Merowech Solutions" />
-  <meta property="og:description" content="How our founder Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice." />
+  <meta property="og:description" content="How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice." />
   <meta property="og:url" content="https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/" />
   <meta property="og:image" content="https://merowech-solutions.de/assets/img/og-card.svg" />
 
@@ -53,15 +53,15 @@
       <div class="mb-6">
         <a href="/en/insights/" class="card-cta mt-0">← All Insights</a>
       </div>
-      <div class="kicker">RESEARCH FOUNDATION  ·  11 MIN READ  ·  EXPLAINABLE AI × MACHINE LEARNING</div>
+      <div class="kicker">DEC 2024  ·  11 MIN READ  ·  EXPLAINABLE AI × MACHINE LEARNING</div>
       <h1 class="page-title page-title-wide">Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust</h1>
-      <p class="lead">How our founder Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.</p>
+      <p class="lead">How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.</p>
     </section>
 
     <section class="section">
       <div class="article-layout">
         <article class="prose">
-<p>At Merowech Solutions, our approach to <strong>Machine Learning</strong>, <strong>Data Science</strong>, and <strong>Explainable AI (XAI)</strong> rests directly on peer-reviewed research. A cornerstone of that foundation is our founder Udo Schlegel’s doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): <strong><em>Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals</em></strong>.</p>
+<p>At Merowech Solutions, our approach to <strong>Machine Learning</strong>, <strong>Data Science</strong>, and <strong>Explainable AI (XAI)</strong> rests directly on peer-reviewed research. A cornerstone of that foundation is Udo Schlegel’s doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): <strong><em>Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals</em></strong>.</p>
 <p>Deep neural networks and modern ensemble architectures achieve state-of-the-art accuracy on sequential and operational data—from industrial sensor telemetry and energy load profiles to medical diagnostics. Yet their internal decision logic remains largely opaque, limiting trust in high-stakes environments. Below, we walk through the core scientific contributions of the dissertation, illustrate each methodology with concrete diagnostic examples, and show how we translate these ideas into production Machine Learning consulting (for a complementary hands-on benchmark on industrial sensor waves, see our empirical study comparing <a href="/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/">post-hoc explanations and interpretable-by-design models</a>).</p>
 <aside class="callout"><span class="callout-title">Open-Access Dissertation, Interactive Portal &amp; Code</span><p>Explore the full open-access thesis on <a href="https://kops.uni-konstanz.de/entities/publication/4e108aaf-2cf9-4cfb-bc98-2730b512880b/full" target="_blank" rel="noopener noreferrer">KOPS (University of Konstanz)</a>, browse interactive visual demonstrations at <a href="https://time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">time-series-xai.dbvis.de</a>, and inspect the accompanying PyTorch and visual analytics repositories at <a href="https://github.com/visual-xai-for-time-series" target="_blank" rel="noopener noreferrer">github.com/visual-xai-for-time-series</a>.</p></aside>
 <figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/dissertation/dissertation-pipeline-overview.svg" alt="End-to-end Visual XAI Loop for Time Series Classification" loading="lazy" decoding="async" /></div><figcaption>Figure 1 — The Visual XAI diagnostic loop developed across the dissertation: sequential signals and black-box predictions are audited through complementary attributions (“Why?”) and counterfactuals (“What-If?”), verified quantitatively via perturbation faithfulness and stability (ASI), and explored interactively from global cohort structure down to single cycles.</figcaption></figure>

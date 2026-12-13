@@ -1,8 +1,8 @@
 ---
 title: Visual Explainable AI für Zeitreihen: Attributionen, Counterfactuals und Modellvertrauen
-subtitle: Wie die Dissertation unseres Gründers Udo Schlegel an der Universität Konstanz unsere Beratungspraxis für erklärbares Machine Learning und Data Science prägt.
-date: 2026-11-17
-date_label: FORSCHUNGSFUNDAMENT
+subtitle: Wie die Dissertation von Udo Schlegel an der Universität Konstanz unsere Beratungspraxis für erklärbares Machine Learning und Data Science prägt.
+date: 2024-12-20
+date_label: DEZ 2024
 read_time: 11 MIN LESEZEIT
 topic: EXPLAINABLE AI × MACHINE LEARNING
 tags: Explainable AI, Machine Learning, Data Science, Time Series
@@ -10,7 +10,7 @@ slug: visual-explainable-ai-fuer-zeitreihen-dissertation
 alt_slug: visual-explainable-ai-for-time-series-dissertation
 ---
 
-Bei Merowech Solutions ruht unsere Arbeit in **Machine Learning**, **Data Science** und **Explainable AI (XAI)** unmittelbar auf begutachteter wissenschaftlicher Forschung. Ein zentraler Baustein dieses Fundaments ist die Informatik-Dissertation unseres Gründers Udo Schlegel an der Universität Konstanz (Arbeitsgruppe Data Analysis and Visualization — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
+Bei Merowech Solutions ruht unsere Arbeit in **Machine Learning**, **Data Science** und **Explainable AI (XAI)** unmittelbar auf begutachteter wissenschaftlicher Forschung. Ein zentraler Baustein dieses Fundaments ist die Informatik-Dissertation von Udo Schlegel an der Universität Konstanz (Arbeitsgruppe Data Analysis and Visualization — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
 
 Tiefe neuronale Netze und moderne Ensemble-Verfahren erzielen auf sequenziellen und operativen Daten – von industrieller Sensortelemetrie und Energielastgängen bis hin zur medizinischen Diagnostik – herausragende Klassifikations- und Prognosegüten. Gleichzeitig bleibt ihre interne Entscheidungslogik häufig eine Black Box. Im Folgenden stellen wir die Kernergebnisse der Dissertation anhand konkreter Diagnosebeispiele vor und zeigen, wie wir diese Methodik heute in produktive Machine-Learning-Projekte einbringen (eine ergänzende empirische Benchmark-Studie auf industriellen Motorensignalen finden Sie in unserem Beitrag [Post-hoc-Erklärungen vs. Interpretable by Design für Zeitreihen](/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/)).
 

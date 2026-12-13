@@ -61,7 +61,7 @@ def parse_frontmatter(raw: str) -> Tuple[Dict[str, str], str]:
 
 def _format_link(match: re.Match[str]) -> str:
     label = match.group(1)
-    href_raw = match.group(2)
+    href_raw = html.unescape(match.group(2))
     href = html.escape(href_raw, quote=True)
     if href_raw.startswith(("http://", "https://")) and not href_raw.startswith(ORIGIN):
         return f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label}</a>'

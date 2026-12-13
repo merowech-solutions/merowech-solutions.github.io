@@ -38,9 +38,7 @@ const NAV_I18N = {
 };
 
 function getEffectiveTheme() {
-  const explicit = document.documentElement.getAttribute("data-theme");
-  if (explicit === "light" || explicit === "dark") return explicit;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
 function getAlternateHref(targetLang) {
@@ -138,10 +136,6 @@ class SiteHeader extends HTMLElement {
 
     this.syncThemeIcons();
 
-    this._colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    this._onColorSchemeChange = () => this.syncThemeIcons();
-    this._colorSchemeQuery.addEventListener("change", this._onColorSchemeChange);
-
     const themeBtn = this.querySelector("[data-theme-toggle]");
     themeBtn?.addEventListener("click", () => {
       const next = getEffectiveTheme() === "dark" ? "light" : "dark";
@@ -168,12 +162,6 @@ class SiteHeader extends HTMLElement {
     dialog?.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
     });
-  }
-
-  disconnectedCallback() {
-    if (this._colorSchemeQuery && this._onColorSchemeChange) {
-      this._colorSchemeQuery.removeEventListener("change", this._onColorSchemeChange);
-    }
   }
 
   syncThemeIcons() {

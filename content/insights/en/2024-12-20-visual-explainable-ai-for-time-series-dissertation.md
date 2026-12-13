@@ -1,8 +1,8 @@
 ---
 title: Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust
-subtitle: How our founder Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.
-date: 2026-11-17
-date_label: RESEARCH FOUNDATION
+subtitle: How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.
+date: 2024-12-20
+date_label: DEC 2024
 read_time: 11 MIN READ
 topic: EXPLAINABLE AI × MACHINE LEARNING
 tags: Explainable AI, Machine Learning, Data Science, Time Series
@@ -10,7 +10,7 @@ slug: visual-explainable-ai-for-time-series-dissertation
 alt_slug: visual-explainable-ai-fuer-zeitreihen-dissertation
 ---
 
-At Merowech Solutions, our approach to **Machine Learning**, **Data Science**, and **Explainable AI (XAI)** rests directly on peer-reviewed research. A cornerstone of that foundation is our founder Udo Schlegel’s doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
+At Merowech Solutions, our approach to **Machine Learning**, **Data Science**, and **Explainable AI (XAI)** rests directly on peer-reviewed research. A cornerstone of that foundation is Udo Schlegel’s doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
 
 Deep neural networks and modern ensemble architectures achieve state-of-the-art accuracy on sequential and operational data—from industrial sensor telemetry and energy load profiles to medical diagnostics. Yet their internal decision logic remains largely opaque, limiting trust in high-stakes environments. Below, we walk through the core scientific contributions of the dissertation, illustrate each methodology with concrete diagnostic examples, and show how we translate these ideas into production Machine Learning consulting (for a complementary hands-on benchmark on industrial sensor waves, see our empirical study comparing [post-hoc explanations and interpretable-by-design models](/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/)).
 
