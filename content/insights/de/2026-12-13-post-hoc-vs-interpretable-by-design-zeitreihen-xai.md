@@ -14,7 +14,7 @@ Tiefe neuronale Netze erreichen auf industriellen, medizinischen und operativen 
 
 ![Konzeptvergleich zwischen Post-hoc-Erklärung und Interpretable by Design](/assets/img/insights/forda/two-routes-posthoc-vs-bydesign.png "Abbildung 1: Zwei architektonische Wege zur Erklärbarkeit – Post-hoc-Verfahren nähern eine trainierte Black Box nachträglich an, während Interpretable-by-Design-Modelle ihre Begründung direkt mit der Vorhersage liefern.")
 
-In diesem Fachbeitrag vergleichen wir beide Ansätze empirisch anhand von **FordA**, einem realen industriellen Benchmark zur Klassifikation von Motorgeräuschen aus dem UCR Time Series Archive, und zeigen, wie **Domänenkonzepte und Concept Bottleneck Models (CBMs)** die Lücke zwischen Rohsignalen und fachlicher Nachvollziehbarkeit schließen.
+In diesem Fachbeitrag vergleiche ich beide Ansätze empirisch anhand von **FordA**, einem realen industriellen Benchmark zur Klassifikation von Motorgeräuschen aus dem UCR Time Series Archive, und zeige, wie **Domänenkonzepte und Concept Bottleneck Models (CBMs)** die Lücke zwischen Rohsignalen und fachlicher Nachvollziehbarkeit schließen.
 
 :::callout Kernaussage: Nach Tragweite entscheiden
 Prüfen Sie bestehende Black-Box-Modelle nachträglich mittels Post-hoc-Verfahren – und verifizieren Sie stets die Faithfulness dieser Erklärungen. Wo operative, sicherheitskritische oder regulatorische Konsequenzen hoch sind, lohnt sich die Investition in von Grund auf interpretierbare Modelle wie domänenbasierte Concept Bottlenecks.
@@ -26,18 +26,18 @@ Anders als bei Bildern oder Texten erschließt sich die Bedeutung roher Zeitreih
 
 ### Der industrielle Datensatz FordA im Detail
 
-Für einen realitätsnahen Vergleich ohne synthetische Spielzeugdaten nutzen wir **FordA**, einen etablierten Industrie-Benchmark aus der **IEEE-WCCI-2008-Challenge** (kuratiert im **UCR Time Series Classification Archive**, Dau et al., 2019):
+Für einen realitätsnahen Vergleich ohne synthetische Spielzeugdaten nutze ich **FordA**, einen etablierten Industrie-Benchmark aus der **IEEE-WCCI-2008-Challenge** (kuratiert im **UCR Time Series Classification Archive**, Dau et al., 2019):
 
 - **Industrielle Aufgabenstellung:** Jede Aufnahme erfasst akustische bzw. Schwingungs-Messungen eines Fahrzeug-Subsystems im regulären Betrieb mit geringem Hintergrundrauschen (im Unterschied zum Begleitdatensatz *FordB*, dessen Testdaten unter verrauschten Betriebsbedingungen erfasst wurden). Die binäre Aufgabe besteht darin zu erkennen, ob ein bestimmtes Symptom vorliegt.
 - **Signalstruktur:** Jede Zeitreihe ist eine univariate Sequenz aus **`T = 500`** aufeinanderfolgenden, äquidistanten Messwerten, die per z-Normalisierung auf Mittelwert `0` und Standardabweichung `1` skaliert sind.
-- **Aufteilung & Klassenbalance:** Der Datensatz umfasst **`3.601` Trainingsaufnahmen** (`1.846` Klasse 1 ≈ `51,3 %`; `1.755` Klasse 2 ≈ `48,7 %`) sowie **`1.320` ausbalancierte Testaufnahmen** (mit ~`52 %` Mehrheitsanteil – genau dieser Anteil erklärt den späteren `52 %`-Kollaps bei starker Perturbation). Da das Archiv die Zustände `-1` und `1` kodiert, ohne offenzulegen, welches Vorzeichen „Symptom vorhanden“ bedeutet, bezeichnen wir die beiden Klassen neutral als **Klasse 1** und **Klasse 2**.
+- **Aufteilung & Klassenbalance:** Der Datensatz umfasst **`3.601` Trainingsaufnahmen** (`1.846` Klasse 1 ≈ `51,3 %`; `1.755` Klasse 2 ≈ `48,7 %`) sowie **`1.320` ausbalancierte Testaufnahmen** (mit ~`52 %` Mehrheitsanteil – genau dieser Anteil erklärt den späteren `52 %`-Kollaps bei starker Perturbation). Da das Archiv die Zustände `-1` und `1` kodiert, ohne offenzulegen, welches Vorzeichen „Symptom vorhanden“ bedeutet, bezeichne ich die beiden Klassen neutral als **Klasse 1** und **Klasse 2**.
 - **Warum FordA ein ehrlicher Härtetest für XAI ist:** Mit bloßem Auge lassen sich Klasse 1 und Klasse 2 in den Rohkurven nicht unterscheiden. Da die Schwingungen nicht phasenstarr ausgerichtet sind, erreicht eine logistische Regression direkt auf den Rohwerten lediglich **`49 %`** (Zufallsniveau). Erst das **mittlere Leistungsspektrum** legt den Unterschied offen: einen leicht verschobenen Hauptpeak nahe **`~0,04` Zyklen pro Schritt** sowie unterschiedliche Nebenenergie zwischen **`0,05` und `0,11` Zyklen pro Schritt** – eine anspruchsvolle Ausgangslage für punktbasierte Zeitbereichs-XAI.
 
 ![Beispielaufnahmen und mittleres Frequenzspektrum von FordA](/assets/img/insights/forda/forda-signal-spectrum.png "Abbildung 2: Rohe FordA-Motorgeräusche (links) wirken visuell kaum unterscheidbar, während das gemittelte Leistungsspektrum (rechts) systematische Frequenzunterschiede bei ca. 0,04 sowie 0,05–0,11 Zyklen pro Schritt zeigt.")
 
 ## 2. Zwei orthogonale Dimensionen: Erklärungstyp und Route
 
-Entsprechend unserer Taxonomie in *Explainable AI for Time Series Classification* (Theissler et al., 2022) richten sich Zeitreihen-Erklärungen auf **Zeitpunkte** (Attributionen, Attention, mehrkanalige Relevanzen), **Teilsequenzen** (SAX-Muster, Shapelets, Teilsequenz-Prototypen) oder **ganze Instanzen** (Merkmals-Zusammenfassungen, Prototypen, Counterfactuals). Darüber hinaus können Erklärungen auf Ebene **menschlich definierter Domänenkonzepte** ansetzen und so eine Brücke zwischen Rohsignalen und Ingenieurwissen schlagen.
+Entsprechend der Taxonomie in *Explainable AI for Time Series Classification* (Theissler et al., 2022) richten sich Zeitreihen-Erklärungen auf **Zeitpunkte** (Attributionen, Attention, mehrkanalige Relevanzen), **Teilsequenzen** (SAX-Muster, Shapelets, Teilsequenz-Prototypen) oder **ganze Instanzen** (Merkmals-Zusammenfassungen, Prototypen, Counterfactuals). Darüber hinaus können Erklärungen auf Ebene **menschlich definierter Domänenkonzepte** ansetzen und so eine Brücke zwischen Rohsignalen und Ingenieurwissen schlagen.
 
 ![Taxonomie der Erklärungstypen für Zeitreihen: Zeitpunkte, Teilsequenzen und Instanzen](/assets/img/insights/forda/taxonomy-explanation-types.png "Abbildung 3: Konzeptuelle Übersicht der Erklärungstypen für Zeitreihen – auf Ebene einzelner Zeitpunkte, zusammenhängender Teilsequenzen oder ganzer Instanzen (Theissler et al., 2022).")
 
@@ -52,11 +52,11 @@ Entscheidend ist: Der Erklärungs-*Typ* (was gezeigt wird) ist unabhängig von d
 
 ## 3. Post-hoc-Erklärungen auf einem 1D-CNN
 
-Als Black-Box-Referenz trainieren wir ein dreischichtiges 1D-Convolutional Neural Network (CNN) auf FordA. Das untersuchte Modell erzielt **86 % Testgenauigkeit** (`83–87 %`, Mittelwert `85 %` über drei Trainingsläufe).
+Als Black-Box-Referenz trainiere ich ein dreischichtiges 1D-Convolutional Neural Network (CNN) auf FordA. Das untersuchte Modell erzielt **86 % Testgenauigkeit** (`83–87 %`, Mittelwert `85 %` über drei Trainingsläufe).
 
 ### Widersprüchliche Attributionen für dieselbe Vorhersage
 
-Erklären wir eine einzelne sichere Testvorhersage (`Klasse 1`, `p = 1.00`) mit drei etablierten Post-hoc-Verfahren – **Saliency** (`|gradient|`), **Integrated Gradients** und **Occlusion** (25-Schritte-Fenster) –, liefern alle drei Methoden deutlich abweichende Schwerpunkte:
+Erklärt man eine einzelne sichere Testvorhersage (`Klasse 1`, `p = 1.00`) mit drei etablierten Post-hoc-Verfahren – **Saliency** (`|gradient|`), **Integrated Gradients** und **Occlusion** (25-Schritte-Fenster) –, liefern alle drei Methoden deutlich abweichende Schwerpunkte:
 
 - **Saliency** markiert nahezu jede Schwingung über die gesamte Aufnahme hinweg.
 - **Integrated Gradients** hebt einzelne, über das Signal verstreute Zeitpunkte hervor.
@@ -66,7 +66,7 @@ Erklären wir eine einzelne sichere Testvorhersage (`Klasse 1`, `p = 1.00`) mit 
 
 ### Grenzen von Counterfactuals bei Frequenzaufgaben
 
-Auch instanzbasierte *Was-wäre-wenn*-Erklärungen stoßen bei spektralen Signalen an Grenzen. Erzeugen wir nach **Native Guide** ein Counterfactual – indem wir ausgehend vom nächstgelegenen Trainingsbeispiel der Klasse 2 das Fenster mit der höchsten Integrated-Gradients-Relevanz schrittweise kopieren –, müssen **`381` von `500` Zeitschritten** ersetzt werden, um die Entscheidung gerade auf `p(Klasse 2) = 0.52` zu kippen.
+Auch instanzbasierte *Was-wäre-wenn*-Erklärungen stoßen bei spektralen Signalen an Grenzen. Erzeugt man nach **Native Guide** ein Counterfactual – indem ausgehend vom nächstgelegenen Trainingsbeispiel der Klasse 2 das Fenster mit der höchsten Integrated-Gradients-Relevanz schrittweise kopiert wird –, müssen **`381` von `500` Zeitschritten** ersetzt werden, um die Entscheidung gerade auf `p(Klasse 2) = 0.52` zu kippen.
 
 Über `100` sicher klassifizierte Testaufnahmen der Klasse 1 liegt der Median bei **`381` Schritten** (mittlere 50 %: `300–450`, Spanne `141–500`). Ein Gegenbeispiel, das drei Viertel des gesamten Signals überschreibt, liefert Fachexperten keinen handlungsleitenden Hinweis.
 
@@ -74,7 +74,7 @@ Auch instanzbasierte *Was-wäre-wenn*-Erklärungen stoßen bei spektralen Signal
 
 ### Perturbations-Faithfulness – und Modellfragilität
 
-Da visuelle Karten leicht täuschen, prüfen wir die Faithfulness quantitativ über alle `1.320` Testaufnahmen (Schlegel et al., 2019): Zeitschritte werden nach Attribution sortiert, die wichtigsten `k %` auf null gesetzt und die resultierende Testgenauigkeit mit **zufälligem Entfernen** verglichen.
+Da visuelle Karten leicht täuschen, prüfe ich die Faithfulness quantitativ über alle `1.320` Testaufnahmen (Schlegel et al., 2019): Zeitschritte werden nach Attribution sortiert, die wichtigsten `k %` auf null gesetzt und die resultierende Testgenauigkeit mit **zufälligem Entfernen** verglichen.
 
 - Bereits bei **`1 %` Entfernung** (`5` Zeitschritte) fällt die Genauigkeit unter **Integrated Gradients** von **`86 %` auf `69 %`** – gegenüber `84 %` beim Zufalls-Baseline, `83 %` bei **Occlusion** und `86 %` bei **Saliency**.
 - Nur Integrated Gradients identifiziert somit tatsächlich tragende Signalpunkte, während Saliency und Occlusion im Schnitt schlechter abschneiden als zufälliges Maskieren (im Einklang mit Ismail et al., 2020).
@@ -82,7 +82,7 @@ Da visuelle Karten leicht täuschen, prüfen wir die Faithfulness quantitativ ü
 
 ![Perturbations-Faithfulness-Kurve für Integrated Gradients, Occlusion, Saliency und Zufall auf FordA](/assets/img/insights/forda/forda-perturbation-faithfulness.png "Abbildung 6: Perturbationsprüfung über alle 1.320 FordA-Testreihen. Zwischen 1 % und 5 % entferntem Signal senkt nur Integrated Gradients die Genauigkeit deutlich schneller als zufälliges Maskieren.")
 
-Unsere Post-hoc-Toolbox – von Gradientenverfahren (**Integrated Gradients**) über Perturbationstests (**Occlusion**), segmentierte Surrogate (**TS-MULE**), Counterfactuals (**Native Guide**) bis hin zur **Post-hoc-Konzeptprüfung** wie **TCAV** (Testing with Concept Activation Vectors, Kim et al., 2018), um zu testen, ob latente Repräsentationen auf Fachkonzepte ansprechen – lässt sich flexibel auf jedes trainierte Modell anwenden und bewahrt volle Vorhersagegüte. Doch wie Cynthia Rudin (2019) betont, bleibt eine nachträgliche Erklärung stets nur eine Näherung der Black Box.
+Meine Post-hoc-Toolbox – von Gradientenverfahren (**Integrated Gradients**) über Perturbationstests (**Occlusion**), segmentierte Surrogate (**TS-MULE**), Counterfactuals (**Native Guide**) bis hin zur **Post-hoc-Konzeptprüfung** wie **TCAV** (Testing with Concept Activation Vectors, Kim et al., 2018), um zu testen, ob latente Repräsentationen auf Fachkonzepte ansprechen – lässt sich flexibel auf jedes trainierte Modell anwenden und bewahrt volle Vorhersagegüte. Doch wie Cynthia Rudin (2019) betont, bleibt eine nachträgliche Erklärung stets nur eine Näherung der Black Box.
 
 ## 4. Interpretable by Design: Das Modell selbst ist die Erklärung
 
@@ -90,7 +90,7 @@ Bei von Grund auf interpretierbaren Architekturen ist der Entscheidungsweg selbs
 
 ![Konzeptgrafik für Interpretable-by-Design-Zeitreihenmodelle: Shapelet-Distanz, gelernter Prototyp sowie Trend- und Saisonblöcke](/assets/img/insights/forda/bydesign-concepts.png "Abbildung 7: Drei strukturelle Interpretable-by-Design-Prinzipien für Zeitreihen – Abgleich eines lokalisierten Shapelets (links), Ähnlichkeit zu einer gelernten Prototyp-Sequenz (Mitte) oder additive Zerlegung in Trend- und Saisonkomponenten (rechts).")
 
-Um den Trade-off zwischen Genauigkeit und Transparenz einer minimalen Musterregel auf FordA konkret zu messen, prüfen wir eine einzelne **100-Schritte-Shapelet-Regel** (Ye & Keogh, 2009 – ausgewählt aus rund `2.000` Kandidaten der Längen `25`, `50` und `100` aus `30` Trainingsaufnahmen, bewertet auf `300`):
+Um den Trade-off zwischen Genauigkeit und Transparenz einer minimalen Musterregel auf FordA konkret zu messen, prüfe ich eine einzelne **100-Schritte-Shapelet-Regel** (Ye & Keogh, 2009 – ausgewählt aus rund `2.000` Kandidaten der Längen `25`, `50` und `100` aus `30` Trainingsaufnahmen, bewertet auf `300`):
 
 > Liegt die z-normalisierte euklidische Distanz zum gelernten 100-Schritte-Shapelet unter `0.68`, prognostiziere **Klasse 2**, andernfalls **Klasse 1**.
 
@@ -125,7 +125,7 @@ CBMs bieten zwei starke Vorteile in der Praxis, erfordern jedoch auch zwei sorgf
 | Evaluierung | Perturbations-Checks (ohne Ground Truth) | Direkte Inspektion & Intervention am Modell |
 | Besonders geeignet für | Auditing bestehender Black-Box-Modelle | Kritische & regulierte Entscheidungen |
 
-Bei Merowech Solutions übersetzen wir diese Erkenntnisse in drei Leitlinien für Ihre Praxis:
+In meiner freiberuflichen Beratungspraxis bei Merowech Solutions übersetze ich diese Erkenntnisse in drei Leitlinien:
 
 1. **Bestehende Modelle post-hoc auditieren – aber quantitativ absichern:** Verlassen Sie sich niemals auf eine einzelne Heatmap, sondern kombinieren Sie Integrated Gradients, TS-MULE, TCAV-Konzeptprüfungen oder Counterfactuals mit Perturbationstests und Shortcut-Prüfungen.
 2. **Bei hoher Entscheidungstragweite in interpretierbare Designs investieren:** Verbinden Sie domänengerechte Repräsentationen – wie **Concept Bottleneck Models (CBMs)**, spektrale Konzepte, Trend-/Saisonalitäts-Blöcke oder Prototyp-Merkmale – mit klaren Entscheidungsregeln.

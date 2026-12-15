@@ -19,9 +19,12 @@
   "datePublished": "2026-01-15",
   "inLanguage": "en",
   "author": {
-    "@type": "Organization",
-    "name": "Merowech Solutions",
-    "url": "https://merowech-solutions.de"
+    "@type": "Person",
+    "name": "Udo Schlegel",
+    "url": "https://merowech-solutions.de/en/about/",
+    "sameAs": [
+      "https://www.linkedin.com/in/udo-schlegel/"
+    ]
   },
   "publisher": {
     "@type": "Organization",
@@ -62,7 +65,7 @@
       <div class="article-layout">
         <article class="prose">
 <p>Clinical <strong>12-lead electrocardiogram (ECG)</strong> analysis is one of the highest-stakes domains for sequential Machine Learning. While deep convolutional and recurrent networks achieve high diagnostic accuracy on waveform classification, black-box risk scores give cardiologists little verification of <em>which waves drove a diagnosis</em>, <em>whether demographic confounders polluted latent features</em>, or <em>how uncertain the model is at ambiguous cycle boundaries</em>.</p>
-<p>To demonstrate how <strong>interpretable-by-design Machine Learning</strong> works end-to-end—from audited raw telemetry to live visual inspection—our open-source organization <strong><a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">Explainable ECG Learning</a></strong> brings together curated 12-lead ECG data pipelines, per-timestamp <strong>Concept Bottleneck &amp; Concept Embedding Models</strong>, disentangled <strong>Self-Organizing Maps</strong>, and browser-ready interactive explorers.</p>
+<p>To demonstrate how <strong>interpretable-by-design Machine Learning</strong> works end-to-end—from audited raw telemetry to live visual inspection—the open-source organization I founded, <strong><a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">Explainable ECG Learning</a></strong>, brings together curated 12-lead ECG data pipelines, per-timestamp <strong>Concept Bottleneck &amp; Concept Embedding Models</strong>, disentangled <strong>Self-Organizing Maps</strong>, and browser-ready interactive explorers.</p>
 <aside class="callout"><span class="callout-title">Open-Source Organization &amp; Live Interactive Explorers</span><p>Browse the repositories at <a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">github.com/explainable-ecg-learning</a> (<a href="https://github.com/explainable-ecg-learning/ecg-data-repo" target="_blank" rel="noopener noreferrer">ecg-data-repo</a>, <a href="https://github.com/explainable-ecg-learning/ecg-heartbeat-cbm" target="_blank" rel="noopener noreferrer">ecg-heartbeat-cbm</a>, <a href="https://github.com/explainable-ecg-learning/ecg-som" target="_blank" rel="noopener noreferrer">ecg-som</a>) or launch the live web explorers directly at <a href="https://ecg-heartbeat-cbm.vercel.app" target="_blank" rel="noopener noreferrer">ecg-heartbeat-cbm.vercel.app</a> and <a href="https://ecg-som.vercel.app" target="_blank" rel="noopener noreferrer">ecg-som.vercel.app</a>.</p></aside>
 <figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/explainable-ecg/dense_softseg_cbm_vs_cem.png" alt="Per-timestamp dense soft-segmentation Concept Bottleneck and Concept Embedding predictions with boundary uncertainty on PTB-XL Test Record #9" loading="lazy" decoding="async" /></div><figcaption>Figure 1 — Per-timestamp 100 Hz (10 ms) wave concepts (P, PQ, QRS, ST, T) predicted by DenseSoftSegCEM and DenseSoftSegCBM against Zenodo 7610236 ground truth on PTB-XL Test Record #9, with aleatoric + epistemic uncertainty σ(t) peaking cleanly at wave onsets and offsets.</figcaption></figure>
 <h2 id="1-audited-12-lead-ecg-data-foundations-ecg-data-repo">1. Audited 12-Lead ECG Data Foundations (<code>ecg-data-repo</code>)</h2>
@@ -81,7 +84,7 @@
 <figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/explainable-ecg/ecg_som_explorer.png" alt="Interactive ECG-SOM Explorer displaying a 16x16 toroidal grid of 12-lead ECG node prototypes and diagnostic class overlays" loading="lazy" decoding="async" /></div><figcaption>Figure 4 — The interactive ECG-SOM Explorer (ecg-som.vercel.app): each tile visualizes the learned 12-lead ECG prototype waveform and class distribution across a 16×16 toroidal Self-Organizing Map, enabling immediate visual inspection and live ECG placement.</figcaption></figure>
 <h2 id="4-what-this-reference-suite-demonstrates-for-applied-ml-consulting">4. What This Reference Suite Demonstrates for Applied ML Consulting</h2>
 <p>Although ECG telemetry provides the open benchmark for this suite, its architectural lessons transfer directly to high-stakes <strong>industrial sensor analytics, predictive maintenance, energy forecasting, and regulated healthcare AI</strong>:</p>
-<ol><li><strong>Audit data integrity systematically before training:</strong> Per-record error labels and artifact audits catch resampling glitches, sentinel values, and distribution mismatches long before they corrupt downstream classifiers.</li><li><strong>Design interpretability and disentanglement directly into the trunk:</strong> Whether via structured concept bottlenecks (<code>ecg-heartbeat-cbm</code>, echoing our findings on <a href="/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/">FordA concept bottlenecks</a>) or demographic residualization (<code>ecg-som</code>), interpretable-by-design representations regularly match or surpass black boxes under external shift.</li><li><strong>Deliver interactive evidence—not static accuracy tables:</strong> Precomputed static explorers and uncertainty curves give clinicians, plant engineers, and <strong>EU AI Act Article 27</strong> governance reviewers (<a href="/en/insights/fundamental-rights-impact-assessment-high-risk-ai/">FRIA workflows</a>) inspectable proof at the level of every cycle.</li></ol>
+<ol><li><strong>Audit data integrity systematically before training:</strong> Per-record error labels and artifact audits catch resampling glitches, sentinel values, and distribution mismatches long before they corrupt downstream classifiers.</li><li><strong>Design interpretability and disentanglement directly into the trunk:</strong> Whether via structured concept bottlenecks (<code>ecg-heartbeat-cbm</code>, echoing my findings on <a href="/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/">FordA concept bottlenecks</a>) or demographic residualization (<code>ecg-som</code>), interpretable-by-design representations regularly match or surpass black boxes under external shift.</li><li><strong>Deliver interactive evidence—not static accuracy tables:</strong> Precomputed static explorers and uncertainty curves give clinicians, plant engineers, and <strong>EU AI Act Article 27</strong> governance reviewers (<a href="/en/insights/fundamental-rights-impact-assessment-high-risk-ai/">FRIA workflows</a>) inspectable proof at the level of every cycle.</li></ol>
 <h3 id="open-source-repositories-live-explorers">Open-Source Repositories &amp; Live Explorers</h3>
 <ul><li><strong>GitHub Organization:</strong> <a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">github.com/explainable-ecg-learning</a></li><li><strong>Audited Multi-Cohort Data Pipelines:</strong> <a href="https://github.com/explainable-ecg-learning/ecg-data-repo" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-data-repo</a></li><li><strong>Per-Timestamp Soft-Segmentation CBM &amp; CEM:</strong> <a href="https://github.com/explainable-ecg-learning/ecg-heartbeat-cbm" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-heartbeat-cbm</a> · <a href="https://ecg-heartbeat-cbm.vercel.app" target="_blank" rel="noopener noreferrer">Live Explorer</a></li><li><strong>Disentangled Self-Organizing Maps (DPSOM-ECG):</strong> <a href="https://github.com/explainable-ecg-learning/ecg-som" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-som</a> · <a href="https://ecg-som.vercel.app" target="_blank" rel="noopener noreferrer">Live Explorer</a></li></ul>
         </article>
@@ -105,11 +108,11 @@
         <div class="cta-copy">
           <div class="kicker kicker-tight">TECHNICAL EXCHANGE</div>
           <h2 class="section-title mb-2">Working on a related machine learning or XAI challenge?</h2>
-          <p class="card-body">Reach out directly via email or connect on LinkedIn for a straightforward technical discussion.</p>
+          <p class="card-body">Reach out to me directly via email or connect on LinkedIn for a straightforward technical discussion.</p>
         </div>
         <div class="cta-actions">
           <div class="cta-email-group">
-            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <a href="mailto:udo@merowech-solutions.de" class="btn btn-primary btn-mono">udo@merowech-solutions.de</a>
             <button type="button" class="btn btn-secondary btn-mono" data-copy-email>Copy email</button>
           </div>
           <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>

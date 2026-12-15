@@ -2,9 +2,9 @@ import { SITE_CONFIG, renderLogoMark } from "./config.js";
 
 const FOOTER_I18N = {
   en: {
-    tagline: "Engineering-first consulting for Data Science, Machine Learning, and Explainable AI (XAI).",
-    colPractice: "Practice Areas",
-    colCompany: "Organization & Legal",
+    tagline: "Independent Data Science, Machine Learning & Explainable AI (XAI) consulting and insights by Dr. Udo Schlegel.",
+    colPractice: "Expertise",
+    colCompany: "Profile & Legal",
     practiceLinks: [
       { label: "01 · Machine Learning & Data Science", href: "/en/services/machine-learning/" },
       { label: "02 · Explainable AI (XAI) & Auditing", href: "/en/services/explainable-ai/" },
@@ -12,8 +12,8 @@ const FOOTER_I18N = {
       { label: "04 · LLM / GenAI & Verifiable RAG", href: "/en/services/genai-systems/" }
     ],
     companyLinks: [
-      { label: "About Us", href: "/en/about/" },
-      { label: "Insights & Publications", href: "/en/insights/" },
+      { label: "About Me", href: "/en/about/" },
+      { label: "Insights", href: "/en/insights/" },
       { label: "Contact", href: "/en/contact/" },
       { label: "RSS Feed", href: "/en/insights/rss.xml" },
       { label: "Imprint (Impressum)", href: "/en/imprint/" },
@@ -22,9 +22,9 @@ const FOOTER_I18N = {
     badge: "Zero Cookies · Self-Hosted Fonts · GDPR-Clean"
   },
   de: {
-    tagline: "Engineering-orientierte Beratung für Data Science, Machine Learning und Explainable AI (XAI).",
-    colPractice: "Leistungsbereiche",
-    colCompany: "Unternehmen & Rechtliches",
+    tagline: "Freiberufliche Beratung für Data Science, Machine Learning & Explainable AI (XAI) sowie Insights von Dr. Udo Schlegel.",
+    colPractice: "Schwerpunkte",
+    colCompany: "Profil & Rechtliches",
     practiceLinks: [
       { label: "01 · Machine Learning & Data Science", href: "/de/leistungen/machine-learning/" },
       { label: "02 · Explainable AI (XAI) & Audits", href: "/de/leistungen/explainable-ai/" },
@@ -32,8 +32,8 @@ const FOOTER_I18N = {
       { label: "04 · LLM / GenAI & Nachvollziehbares RAG", href: "/de/leistungen/genai-systeme/" }
     ],
     companyLinks: [
-      { label: "Über uns", href: "/de/ueber-uns/" },
-      { label: "Insights & Fachbeiträge", href: "/de/insights/" },
+      { label: "Über mich", href: "/de/ueber-mich/" },
+      { label: "Insights", href: "/de/insights/" },
       { label: "Kontakt", href: "/de/kontakt/" },
       { label: "RSS-Feed", href: "/de/insights/rss.xml" },
       { label: "Impressum", href: "/de/impressum/" },
@@ -87,7 +87,7 @@ class SiteFooter extends HTMLElement {
           </div>
 
           <div class="footer-bottom">
-            <span>© ${year} ${SITE_CONFIG.brandName} · ${SITE_CONFIG.domain}</span>
+            <span>© ${year} ${SITE_CONFIG.brandName} · Udo Schlegel · ${SITE_CONFIG.domain}</span>
             <span class="privacy-badge">${t.badge}</span>
           </div>
         </div>

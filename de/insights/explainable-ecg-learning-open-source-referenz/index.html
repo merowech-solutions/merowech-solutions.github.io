@@ -19,9 +19,12 @@
   "datePublished": "2026-01-15",
   "inLanguage": "de",
   "author": {
-    "@type": "Organization",
-    "name": "Merowech Solutions",
-    "url": "https://merowech-solutions.de"
+    "@type": "Person",
+    "name": "Udo Schlegel",
+    "url": "https://merowech-solutions.de/en/about/",
+    "sameAs": [
+      "https://www.linkedin.com/in/udo-schlegel/"
+    ]
   },
   "publisher": {
     "@type": "Organization",
@@ -81,7 +84,7 @@
 <figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/explainable-ecg/ecg_som_explorer.png" alt="Interaktiver ECG-SOM Explorer mit 16x16 toroidalem Raster aus 12-Kanal-EKG-Prototypen" loading="lazy" decoding="async" /></div><figcaption>Abbildung 4 — Der interaktive ECG-SOM Explorer (ecg-som.vercel.app): Jede Kachel zeigt den gelernten 12-Kanal-EKG-Prototyp inklusive Diagnoseverteilung auf dem 16×16-Raster – ideal für klinische Qualitätsprüfungen und Live-Projektionen neuer EKGs.</figcaption></figure>
 <h2 id="4-was-diese-referenz-suite-fuer-produktive-ml-projekte-zeigt">4. Was diese Referenz-Suite für produktive ML-Projekte zeigt</h2>
 <p>Auch wenn EKG-Kurven hier als offener Benchmark dienen, lassen sich die Architekturprinzipien unmittelbar auf <strong>industrielle Sensortelemetrie, Predictive Maintenance, Energieprognosen und regulierte Medizin-KI</strong> übertragen:</p>
-<ol><li><strong>Datenqualität systematisch vorab prüfen:</strong> Versionierte Qualitäts- und Fehlerlabels je Messung decken Resampling-Fehler, Sentinel-Werte und Störsignale auf, bevor sie Klassifikatoren verfälschen.</li><li><strong>Erklärbarkeit und Entkopplung in die Architektur integrieren:</strong> Sowohl klinische Concept Bottlenecks (<code>ecg-heartbeat-cbm</code>, passend zu unseren Erkenntnissen bei <a href="/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/">FordA-Concept-Bottlenecks</a>) als auch Kreuzkovarianz-Residualisierung (<code>ecg-som</code>) übertreffen unter Domain-Shift vergleichbare Black-Box-Modelle.</li><li><strong>Interaktive Evidenz statt statischer Tabellen liefern:</strong> Vorgebaute Explorer und Grenzunsicherheitskurven geben Fachärzten, Ingenieuren und Prüfern nach <strong>EU AI Act Artikel 27</strong> (<a href="/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/">FRIA-Workflows</a>) belastbare Kontrolle auf Ebene einzelner Signale.</li></ol>
+<ol><li><strong>Datenqualität systematisch vorab prüfen:</strong> Versionierte Qualitäts- und Fehlerlabels je Messung decken Resampling-Fehler, Sentinel-Werte und Störsignale auf, bevor sie Klassifikatoren verfälschen.</li><li><strong>Erklärbarkeit und Entkopplung in die Architektur integrieren:</strong> Sowohl klinische Concept Bottlenecks (<code>ecg-heartbeat-cbm</code>, passend zu meinen Erkenntnissen bei <a href="/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/">FordA-Concept-Bottlenecks</a>) als auch Kreuzkovarianz-Residualisierung (<code>ecg-som</code>) übertreffen unter Domain-Shift vergleichbare Black-Box-Modelle.</li><li><strong>Interaktive Evidenz statt statischer Tabellen liefern:</strong> Vorgebaute Explorer und Grenzunsicherheitskurven geben Fachärzten, Ingenieuren und Prüfern nach <strong>EU AI Act Artikel 27</strong> (<a href="/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/">FRIA-Workflows</a>) belastbare Kontrolle auf Ebene einzelner Signale.</li></ol>
 <h3 id="open-source-repositories-live-explorer">Open-Source-Repositories &amp; Live-Explorer</h3>
 <ul><li><strong>GitHub-Organisation:</strong> <a href="https://github.com/explainable-ecg-learning" target="_blank" rel="noopener noreferrer">github.com/explainable-ecg-learning</a></li><li><strong>Geprüfte Multi-Kohorten-Datenpipelines:</strong> <a href="https://github.com/explainable-ecg-learning/ecg-data-repo" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-data-repo</a></li><li><strong>Zeitpunktgenaue Soft-Segmentation CBM &amp; CEM:</strong> <a href="https://github.com/explainable-ecg-learning/ecg-heartbeat-cbm" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-heartbeat-cbm</a> · <a href="https://ecg-heartbeat-cbm.vercel.app" target="_blank" rel="noopener noreferrer">Live-Explorer</a></li><li><strong>Entkoppelte Self-Organizing Maps (DPSOM-ECG):</strong> <a href="https://github.com/explainable-ecg-learning/ecg-som" target="_blank" rel="noopener noreferrer">explainable-ecg-learning/ecg-som</a> · <a href="https://ecg-som.vercel.app" target="_blank" rel="noopener noreferrer">Live-Explorer</a></li></ul>
         </article>
@@ -105,11 +108,11 @@
         <div class="cta-copy">
           <div class="kicker kicker-tight">FACHLICHER AUSTAUSCH</div>
           <h2 class="section-title mb-2">Sie arbeiten an einer ähnlichen Fragestellung?</h2>
-          <p class="card-body">Schreiben Sie uns direkt per E-Mail oder vernetzen Sie sich auf LinkedIn für ein unverbindliches Fachgespräch.</p>
+          <p class="card-body">Schreiben Sie mir direkt per E-Mail oder vernetzen Sie sich auf LinkedIn für ein unverbindliches Fachgespräch.</p>
         </div>
         <div class="cta-actions">
           <div class="cta-email-group">
-            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <a href="mailto:udo@merowech-solutions.de" class="btn btn-primary btn-mono">udo@merowech-solutions.de</a>
             <button type="button" class="btn btn-secondary btn-mono" data-copy-email>E-Mail kopieren</button>
           </div>
           <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>

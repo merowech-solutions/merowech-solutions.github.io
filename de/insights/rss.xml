@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Merowech Solutions — Insights (Deutsch)</title>
+    <title>Merowech Solutions · Udo Schlegel — Insights (Deutsch)</title>
     <link>https://merowech-solutions.de/de/insights/</link>
-    <description>Fachbeiträge zu Data Science, Machine Learning und Explainable AI.</description>
+    <description>Insights und Fachbeiträge von Dr. Udo Schlegel zu Data Science, Machine Learning und Explainable AI.</description>
     <language>de</language>
     <item>
       <title>Post-hoc-Erklärungen vs. Interpretable by Design für Zeitreihen</title>
@@ -24,7 +24,7 @@
       <link>https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/</link>
       <guid>https://merowech-solutions.de/de/insights/luecke-schliessen-visuelle-erklaerungen-zeitreihen/</guid>
       <pubDate>Mon, 08 Dec 2025 09:00:00 +0000</pubDate>
-      <description>Basierend auf dem Pitch-Talk von Udo Schlegel für Munich Re &amp; MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen.</description>
+      <description>Basierend auf meinem Pitch-Talk für Munich Re &amp; MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen.</description>
     </item>
     <item>
       <title>Grundrechte-Folgenabschätzung (FRIA) für Hochrisiko-KI: Von VIKING &amp; DIN SPEC 91517 zu automatisierten Workflows</title>
@@ -38,7 +38,7 @@
       <link>https://merowech-solutions.de/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/</link>
       <guid>https://merowech-solutions.de/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/</guid>
       <pubDate>Fri, 20 Dec 2024 09:00:00 +0000</pubDate>
-      <description>Wie die Dissertation von Udo Schlegel an der Universität Konstanz unsere Beratungspraxis für erklärbares Machine Learning und Data Science prägt.</description>
+      <description>Wie meine Dissertation an der Universität Konstanz meine Arbeit für erklärbares Machine Learning und Data Science prägt.</description>
     </item>
   </channel>
 </rss>

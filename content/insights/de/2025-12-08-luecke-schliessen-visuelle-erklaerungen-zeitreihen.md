@@ -1,6 +1,6 @@
 ---
 title: Die Lücke schließen: Visuelle Erklärungen für Zeitreihenmodelle extrahieren und kommunizieren
-subtitle: Basierend auf dem Pitch-Talk von Udo Schlegel für Munich Re & MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen.
+subtitle: Basierend auf meinem Pitch-Talk für Munich Re & MCML im Dezember 2025 – wie Dense-Pixel-Visualisierungen (DAVOTS), globale Projektionen und Counterfactual-Reprojektionen komplexe Zeitreihenmodelle verständlich machen.
 date: 2025-12-08
 date_label: DEZ 2025
 read_time: 10 MIN LESEZEIT
@@ -12,7 +12,7 @@ alt_slug: bridging-the-gap-visual-explanations-time-series
 
 Sequenzielle Messdaten – von Windkraftanlagen-Telemetrie und industriellen Vibrationsprofilen bis hin zu EKG-Kurven und Risikokennzahlen – prägen moderne datengetriebene Prozesse. Tiefe neuronale Netze erzielen auf diesen Zeitreihen hohe Prognosegüten, doch *wie* ein Modell zu seinem Urteil gelangt, bleibt oft schwer greifbar. Gelernte Muster algorithmisch zu extrahieren ist bereits anspruchsvoll; **sie für Fachabteilungen, Aktuariate und Engineering-Teams nachvollziehbar zu kommunizieren, ist oft noch deutlich schwieriger**.
 
-Aufbauend auf dem Pitch-Talk von Udo Schlegel vom 8. Dezember 2025 für **Munich Re & das Munich Center for Machine Learning (MCML)** (*Bridging the Gap: Extracting and Communicating Explanations for Time Series Models*) zeigen wir in diesem Beitrag, wie koordinierte Visual-Analytics-Verfahren lokale XAI-Erklärungen auf ganze Datensätze skalieren und Counterfactuals global prüfbar machen.
+In diesem Beitrag stelle ich meinen Pitch-Talk vom 8. Dezember 2025 für **Munich Re & das Munich Center for Machine Learning (MCML)** (*Bridging the Gap: Extracting and Communicating Explanations for Time Series Models*) vor und zeige, wie koordinierte Visual-Analytics-Verfahren lokale XAI-Erklärungen auf ganze Datensätze skalieren und Counterfactuals global prüfbar machen.
 
 :::callout Interaktive Live-Demos & Forschungsportal
 Testen Sie den interaktiven [DAVOTS Dense-Attribution-Workspace](https://davots.time-series-xai.dbvis.de/), erkunden Sie kombinierte Attributions- und Counterfactual-Projektionen unter [Visual Explanations on Time Series](https://visual-explanations.time-series-xai.dbvis.de/) und entdecken Sie sämtliche Open-Source-Werkzeuge unter [time-series-xai.dbvis.de](https://time-series-xai.dbvis.de/).
@@ -66,11 +66,11 @@ Diese Rückprojektion verhindert Fehlinterpretationen: Teams prüfen unmittelbar
 
 ## 5. Zentrale Erkenntnisse für produktives ML und Risikoanalytik
 
-Die vier Kernbotschaften des Munich Re & MCML Pitch-Talks prägen auch unsere Projektarbeit bei Merowech Solutions in Industrie, Risikoanalytik und regulierter KI:
+Die vier Kernbotschaften des Munich Re & MCML Pitch-Talks prägen auch meine freiberufliche Projektarbeit bei Merowech Solutions in Industrie, Risikoanalytik und regulierter KI:
 
 - **Tiefe Modelle leisten auf Zeitreihen Starkes – doch Gütemaße allein täuschen:** Ohne strukturierte XAI-Prüfung bleiben Scheinkorrelationen leicht unentdeckt.
 - **Erklärungsextraktion braucht gezielte visuelle Vermittlung:** Erst abgestimmte Darstellungen machen mathematische Relevanzen für Fachbereich, Risikomanagement und Engineering gemeinsam diskutierbar.
-- **Die Kombination aus Algorithmen und interaktiven Ansichten schließt die Lücke:** Das Zusammenspiel aus **Dense-Pixel-Matrizen**, **globalen Attributionsprojektionen** und **reprojizierten Counterfactuals** verbindet datensatzweite Modell-Audits mit präziser Einzelanalyse – als Brücke zwischen unserem empirischen Vergleich [Post-hoc vs. Interpretable by Design](/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/), [EU-AI-Act-Grundrechte-Folgenabschätzungen](/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/) und unserer [Visual-XAI-Dissertation](/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/).
+- **Die Kombination aus Algorithmen und interaktiven Ansichten schließt die Lücke:** Das Zusammenspiel aus **Dense-Pixel-Matrizen**, **globalen Attributionsprojektionen** und **reprojizierten Counterfactuals** verbindet datensatzweite Modell-Audits mit präziser Einzelanalyse – als Brücke zwischen meinem empirischen Vergleich [Post-hoc vs. Interpretable by Design](/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/), [EU-AI-Act-Grundrechte-Folgenabschätzungen](/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/) und meiner [Visual-XAI-Dissertation](/de/insights/visual-explainable-ai-fuer-zeitreihen-dissertation/).
 
 ### Primärquellen & Interaktive Demos
 

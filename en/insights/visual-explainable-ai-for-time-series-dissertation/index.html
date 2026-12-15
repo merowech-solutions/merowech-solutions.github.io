@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust — Merowech Solutions</title>
-  <meta name="description" content="How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice." />
+  <meta name="description" content="How my doctoral dissertation at the University of Konstanz shapes how I audit, debug, and explain machine learning models in practice." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href="https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/" />
   <link rel="alternate" hreflang="en" href="https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/" />
@@ -15,13 +15,16 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust",
-  "description": "How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.",
+  "description": "How my doctoral dissertation at the University of Konstanz shapes how I audit, debug, and explain machine learning models in practice.",
   "datePublished": "2024-12-20",
   "inLanguage": "en",
   "author": {
-    "@type": "Organization",
-    "name": "Merowech Solutions",
-    "url": "https://merowech-solutions.de"
+    "@type": "Person",
+    "name": "Udo Schlegel",
+    "url": "https://merowech-solutions.de/en/about/",
+    "sameAs": [
+      "https://www.linkedin.com/in/udo-schlegel/"
+    ]
   },
   "publisher": {
     "@type": "Organization",
@@ -35,7 +38,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Merowech Solutions" />
   <meta property="og:title" content="Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust — Merowech Solutions" />
-  <meta property="og:description" content="How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice." />
+  <meta property="og:description" content="How my doctoral dissertation at the University of Konstanz shapes how I audit, debug, and explain machine learning models in practice." />
   <meta property="og:url" content="https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/" />
   <meta property="og:image" content="https://merowech-solutions.de/assets/img/og-card.svg" />
 
@@ -55,14 +58,14 @@
       </div>
       <div class="kicker">DEC 2024  ·  11 MIN READ  ·  EXPLAINABLE AI × MACHINE LEARNING</div>
       <h1 class="page-title page-title-wide">Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust</h1>
-      <p class="lead">How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.</p>
+      <p class="lead">How my doctoral dissertation at the University of Konstanz shapes how I audit, debug, and explain machine learning models in practice.</p>
     </section>
 
     <section class="section">
       <div class="article-layout">
         <article class="prose">
-<p>At Merowech Solutions, our approach to <strong>Machine Learning</strong>, <strong>Data Science</strong>, and <strong>Explainable AI (XAI)</strong> rests directly on peer-reviewed research. A cornerstone of that foundation is Udo Schlegel’s doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): <strong><em>Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals</em></strong>.</p>
-<p>Deep neural networks and modern ensemble architectures achieve state-of-the-art accuracy on sequential and operational data—from industrial sensor telemetry and energy load profiles to medical diagnostics. Yet their internal decision logic remains largely opaque, limiting trust in high-stakes environments. Below, we walk through the core scientific contributions of the dissertation, illustrate each methodology with concrete diagnostic examples, and show how we translate these ideas into production Machine Learning consulting (for a complementary hands-on benchmark on industrial sensor waves, see our empirical study comparing <a href="/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/">post-hoc explanations and interpretable-by-design models</a>).</p>
+<p>My approach to <strong>Machine Learning</strong>, <strong>Data Science</strong>, and <strong>Explainable AI (XAI)</strong> as an independent consultant rests directly on peer-reviewed research. A cornerstone of that foundation is my doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): <strong><em>Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals</em></strong>.</p>
+<p>Deep neural networks and modern ensemble architectures achieve state-of-the-art accuracy on sequential and operational data—from industrial sensor telemetry and energy load profiles to medical diagnostics. Yet their internal decision logic remains largely opaque, limiting trust in high-stakes environments. Below, I walk through the core scientific contributions of the dissertation, illustrate each methodology with concrete diagnostic examples, and show how I translate these ideas into production Machine Learning consulting (for a complementary hands-on benchmark on industrial sensor waves, see my empirical post comparing <a href="/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/">post-hoc explanations and interpretable-by-design models</a>).</p>
 <aside class="callout"><span class="callout-title">Open-Access Dissertation, Interactive Portal &amp; Code</span><p>Explore the full open-access thesis on <a href="https://kops.uni-konstanz.de/entities/publication/4e108aaf-2cf9-4cfb-bc98-2730b512880b/full" target="_blank" rel="noopener noreferrer">KOPS (University of Konstanz)</a>, browse interactive visual demonstrations at <a href="https://time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">time-series-xai.dbvis.de</a>, and inspect the accompanying PyTorch and visual analytics repositories at <a href="https://github.com/visual-xai-for-time-series" target="_blank" rel="noopener noreferrer">github.com/visual-xai-for-time-series</a>.</p></aside>
 <figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/dissertation/dissertation-pipeline-overview.svg" alt="End-to-end Visual XAI Loop for Time Series Classification" loading="lazy" decoding="async" /></div><figcaption>Figure 1 — The Visual XAI diagnostic loop developed across the dissertation: sequential signals and black-box predictions are audited through complementary attributions (“Why?”) and counterfactuals (“What-If?”), verified quantitatively via perturbation faithfulness and stability (ASI), and explored interactively from global cohort structure down to single cycles.</figcaption></figure>
 <h2 id="1-why-classical-xai-falls-short-on-sequential-data">1. Why Classical XAI Falls Short on Sequential Data</h2>
@@ -77,13 +80,13 @@
 <p>A critical lesson from this line of research is that <strong>perturbation baseline choice matters enormously</strong>. Replacing high-importance steps naively with exact zeros injects artificial step edges into a continuous sensor wave—an out-of-distribution discontinuity that convolutional or residual networks often misread as a new defect. Comparing structured baselines such as <strong>local mean</strong>, <strong>linear interpolation</strong>, <strong>inverse/negation</strong>, and <strong>subsequence swap</strong> isolates genuine feature reliance from synthetic distortion.</p>
 <p>At the same time, <strong>ASI</strong> prevents teams from trusting brittle explanations. By injecting small, domain-plausible jitter (<code>x + ε₁</code>, <code>x + ε₂</code>) that leaves the classifier’s decision intact, ASI quantifies whether an attribution method still highlights the exact same temporal motif or scatters across unrelated timestamps due to noisy gradients:</p>
 <div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Core Research Question</th><th>Practical Consulting Takeaway</th></tr></thead><tbody><tr><td>Perturbation Faithfulness</td><td>Does replacing high-relevance time points or subsequences with realistic baselines degrade confidence as predicted?</td><td>Prevents teams from trusting unverified post-hoc heatmaps</td></tr><tr><td>Attribution Stability (ASI)</td><td>Do explanations remain consistent under minor, domain-plausible perturbations?</td><td>Separates genuine learned motifs from noisy gradient artifacts</td></tr><tr><td>Visual Encoding</td><td>How should attributions be rendered across single series and large cohorts?</td><td>Dense pixel views and enhanced line encodings prevent misinterpretation</td></tr></tbody></table></div>
-<p>In our client audits at Merowech Solutions, this verification-first mindset applies across <strong>both tabular Machine Learning and temporal models</strong>: we never deploy an explanation interface without quantitatively measuring faithfulness and stability first.</p>
+<p>In my client audits, this verification-first mindset applies across <strong>both tabular Machine Learning and temporal models</strong>: I never deploy an explanation interface without quantitatively measuring faithfulness and stability first.</p>
 <h2 id="3-combining-attributions-why-with-counterfactuals-what-if">3. Combining Attributions ("Why?") with Counterfactuals ("What-If?")</h2>
 <p>Attributions highlight <em>where</em> a model concentrates—identifying which timestamps or waveform intervals contributed most to a classification. Yet engineers, clinicians, and quality leads equally need contrastive proof: <strong><em>What minimal, physically plausible change in the signal would flip the model’s decision to another class?</em></strong></p>
 <figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/dissertation/attribution-plus-counterfactual.svg" alt="Paired attribution and counterfactual comparison showing domain-aligned validation versus a Clever-Hans shortcut" loading="lazy" decoding="async" /></div><figcaption>Figure 4 — Combining attributions and counterfactuals to audit an anomaly detector predicting p(Anomaly) = 0.94: in Case A, both explanations converge on the real defect (t = 175–245); in Case B, flattening a minor start-of-recording calibration step (t = 5–40) flips the decision while leaving the true fault untouched, exposing a Clever-Hans shortcut.</figcaption></figure>
 <p>Consider a concrete anomaly-detection example from Figure 4, where a deep classifier predicts <strong>Anomaly (<code>p = 0.94</code>)</strong> on a <code>300</code>-step vibration trace containing a clear physical defect between <code>t = 175</code> and <code>t = 245</code>:</p>
 <ol><li><strong>Case A — Domain-aligned decision:</strong> The attribution band highlights <code>t = 175–245</code>, and the minimal counterfactual <code>x′</code> smoothly suppresses only that abnormal oscillation—lowering <code>p(Anomaly)</code> from <code>0.94</code> to <code>0.42</code> (<em>Normal</em>). Both views agree on the physical fault and even quantify the amplitude tolerance that separates healthy operation from an alarm.</li><li>*<em>Case B — </em>Clever-Hans<em> shortcut uncovered:</em><em> Visually, the signal contains the same defect at <code>t = 175–245</code> plus a minor sensor calibration step at recording start (<code>t = 5–40</code>). Here, attributions concentrate on <code>t = 5–40</code>, and a counterfactual that merely flattens those opening steps flips the class to </em>Normal* (<code>p = 0.39</code>) while leaving the actual fault untouched. An accuracy metric alone would never have caught that the classifier learned a preprocessing artifact instead of machine physics.</li></ol>
-<p>To ensure generated counterfactuals remain useful outside toy benchmarks, the dissertation formalizes four design criteria that guide our implementation work:</p>
+<p>To ensure generated counterfactuals remain useful outside toy benchmarks, the dissertation formalizes four design criteria that guide my implementation work:</p>
 <ul><li><strong>Validity:</strong> The edited trace <code>x′</code> reliably crosses the classifier’s decision boundary to the target class.</li><li><strong>Proximity &amp; Sparsity:</strong> Modifications remain minimal in amplitude and localized to a compact temporal window rather than rewriting the entire sequence.</li><li><strong>Plausibility:</strong> Edited curves stay smooth and realistic relative to physical signal dynamics and in-distribution neighbors.</li><li><strong>Actionability:</strong> Domain specialists can interpret the counterfactual shift against real engineering or clinical tolerances.</li></ul>
 <p>Modular algorithms and evaluation suites from this work are openly maintained in <a href="https://github.com/visual-xai-for-time-series/counterfactual-explanations-for-time-series" target="_blank" rel="noopener noreferrer">counterfactual-explanations-for-time-series</a> and <a href="https://github.com/visual-xai-for-time-series/visual-explanations-on-time-series" target="_blank" rel="noopener noreferrer">visual-explanations-on-time-series</a>.</p>
 <h2 id="4-from-local-inspection-to-global-visual-analytics">4. From Local Inspection to Global Visual Analytics</h2>
@@ -91,8 +94,8 @@
 <figure class="prose-figure"><div class="prose-figure-frame"><img src="/assets/img/insights/dissertation/local-to-global-visual-analytics.svg" alt="Coordinated local-to-global visual analytics linking 2D attribution projection, dense pixel matrix, and local cycle drill-down" loading="lazy" decoding="async" /></div><figcaption>Figure 5 — Local-to-global visual analytics workflow across 1,200 test cycles: (1) projecting attribution vectors into 2D surfaces an unexpected error pocket (n = 38); (2) rendering those 38 cycles as a dense pixel matrix reveals a consistent vertical terracotta band at t = 15–45; (3) drilling into Cycle #14 confirms a shared shift warm-up spike.</figcaption></figure>
 <p>In practice, this coordinated workflow lets analysts diagnose systemic issues in three focused steps:</p>
 <ol><li><strong>Spot cohort strategies globally:</strong> Projecting <code>1,200</code> attribution profiles into a 2D map groups recordings by <em>how</em> the model classified them—separating standard normal and known-fault strategies from an isolated <strong>error pocket (<code>n = 38</code>)</strong>.</li><li><strong>Expose shared patterns via Dense Pixel views:</strong> Plotting every cycle in that <code>38</code>-record pocket as a single pixel row collapses <code>11,400</code> timestamps into one glanceable matrix. A crisp vertical terracotta stripe at <code>t = 15–45</code> reveals immediately that all <code>38</code> errors share the exact same temporal focus.</li><li><strong>Verify root causes locally:</strong> Selecting a representative trace such as <strong>Cycle #14</strong> pairs its raw attribution band with a counterfactual trace, confirming a shift warm-up calibration spike that can be trimmed or normalized before retraining.</li></ol>
-<h2 id="5-how-this-research-powers-our-work-at-merowech-solutions">5. How This Research Powers Our Work at Merowech Solutions</h2>
-<p>While sequential classification served as the demanding scientific testbed of the dissertation, its underlying principles—<strong>quantitative XAI verification, contrastive counterfactual auditing, and local-to-global visual diagnostics</strong>—translate directly across our <strong>Data Science</strong>, <strong>Machine Learning</strong>, and <strong>Explainable AI</strong> engagements:</p>
+<h2 id="5-how-this-research-powers-my-freelance-practice">5. How This Research Powers My Freelance Practice</h2>
+<p>While sequential classification served as the demanding scientific testbed of the dissertation, its underlying principles—<strong>quantitative XAI verification, contrastive counterfactual auditing, and local-to-global visual diagnostics</strong>—translate directly across my <strong>Data Science</strong>, <strong>Machine Learning</strong>, and <strong>Explainable AI</strong> engagements:</p>
 <ul><li><strong>Predictive maintenance &amp; acoustic/vibration diagnostics:</strong> Verifying deep and shapelet-based sensor classifiers against perturbation and ASI checks so engineering teams can trace alarms to genuine mechanical wear rather than sensor drift or fixture resonance.</li><li><strong>Energy load, demand &amp; tabular operational ML:</strong> Auditing boosted trees and temporal neural forecasters with paired feature attributions and realistic <em>what-if</em> counterfactuals to detect seasonal data leakage and calibrate operating thresholds.</li><li><strong>Regulated decision systems &amp; EU AI Act readiness:</strong> Building human-centered visual diagnostic tools and documented model-audit trails that bridge technical validation with compliance and domain-expert oversight.</li></ul>
 <h3 id="primary-references-open-resources">Primary References &amp; Open Resources</h3>
 <ul><li><strong>Doctoral Dissertation (KOPS, University of Konstanz):</strong> <a href="https://kops.uni-konstanz.de/entities/publication/4e108aaf-2cf9-4cfb-bc98-2730b512880b/full" target="_blank" rel="noopener noreferrer">Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals</a></li><li><strong>Research Portal &amp; Interactive Demos:</strong> <a href="https://time-series-xai.dbvis.de/" target="_blank" rel="noopener noreferrer">time-series-xai.dbvis.de</a></li><li><strong>Open-Source GitHub Organization:</strong> <a href="https://github.com/visual-xai-for-time-series" target="_blank" rel="noopener noreferrer">github.com/visual-xai-for-time-series</a></li><li><strong>Companion Empirical Study (Merowech Solutions):</strong> <a href="/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/">Post-Hoc Explanations vs. Interpretable Models by Design on Time Series</a></li></ul>
@@ -106,7 +109,7 @@
               <li><a href="#2-benchmarking-attribution-faithfulness-and-stability">2. Benchmarking Attribution Faithfulness and Stability</a></li>
               <li><a href="#3-combining-attributions-why-with-counterfactuals-what-if">3. Combining Attributions (&quot;Why?&quot;) with Counterfactuals (&quot;What-If?&quot;)</a></li>
               <li><a href="#4-from-local-inspection-to-global-visual-analytics">4. From Local Inspection to Global Visual Analytics</a></li>
-              <li><a href="#5-how-this-research-powers-our-work-at-merowech-solutions">5. How This Research Powers Our Work at Merowech Solutions</a></li>
+              <li><a href="#5-how-this-research-powers-my-freelance-practice">5. How This Research Powers My Freelance Practice</a></li>
             </ul>
           </div>
         </aside>
@@ -118,11 +121,11 @@
         <div class="cta-copy">
           <div class="kicker kicker-tight">TECHNICAL EXCHANGE</div>
           <h2 class="section-title mb-2">Working on a related machine learning or XAI challenge?</h2>
-          <p class="card-body">Reach out directly via email or connect on LinkedIn for a straightforward technical discussion.</p>
+          <p class="card-body">Reach out to me directly via email or connect on LinkedIn for a straightforward technical discussion.</p>
         </div>
         <div class="cta-actions">
           <div class="cta-email-group">
-            <a href="mailto:contact@merowech-solutions.de" class="btn btn-primary btn-mono">contact@merowech-solutions.de</a>
+            <a href="mailto:udo@merowech-solutions.de" class="btn btn-primary btn-mono">udo@merowech-solutions.de</a>
             <button type="button" class="btn btn-secondary btn-mono" data-copy-email>Copy email</button>
           </div>
           <a href="https://www.linkedin.com/in/udo-schlegel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">linkedin.com/in/udo-schlegel ↗</a>

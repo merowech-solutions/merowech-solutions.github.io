@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: "Merowech Solutions",
   domain: "merowech-solutions.de",
-  email: "contact@merowech-solutions.de",
+  email: "udo@merowech-solutions.de",
   linkedinUrl: "https://www.linkedin.com/in/udo-schlegel/",
   linkedinLabel: "linkedin.com/in/udo-schlegel"
 };

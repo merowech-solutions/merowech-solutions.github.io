@@ -2,7 +2,7 @@
 
 ![Merowech Solutions](./assets/img/logo-lockup.svg)
 
-Zero-dependency, bilingual (**EN / DE**) static consulting website and technical publication for **Merowech Solutions** — focused on **Data Science**, **Machine Learning**, and **Explainable AI (XAI)** (including applied **Time-Series Analysis**, AI Strategy, and Verifiable GenAI / RAG).
+Zero-dependency, bilingual (**EN / DE**) static website for **Merowech Solutions — Dr. Udo Schlegel**, an independent freelance consulting practice and insights publication focused on **Data Science**, **Machine Learning**, and **Explainable AI (XAI)** (including applied **Time-Series Analysis**, AI Strategy, and Verifiable GenAI / RAG).
 
 ## Architecture Highlights
 
@@ -42,9 +42,4 @@ docker compose run --rm insights
 
 This updates `/en/insights/`, `/de/insights/`, both `rss.xml` feeds, and `/sitemap.xml`.
 
-## Pre-Launch Checklist
-
-- **Contact email:** Update `email` in `assets/js/config.js` (and `mailto:` links if changing away from `contact@merowech-solutions.de`).
-- **Legal disclosures (`§ 5 DDG` & `DSGVO`):** Replace the `[TODO: ...]` street address / postal city / VAT ID placeholders in:
-  - `en/imprint/index.html` & `de/impressum/index.html`
-  - `en/privacy/index.html` & `de/datenschutz/index.html`
+- **Pre-Launch Status:** Legal disclosures (`§ 5 DDG` & `DSGVO`) populated for `Oettingenstraße 67, 80538 Munich / München, Germany` across `en/imprint/`, `de/impressum/`, `en/privacy/`, and `de/datenschutz/`.

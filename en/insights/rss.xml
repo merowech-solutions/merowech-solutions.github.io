@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Merowech Solutions — Insights (English)</title>
+    <title>Merowech Solutions · Udo Schlegel — Insights (English)</title>
     <link>https://merowech-solutions.de/en/insights/</link>
-    <description>Technical essays on Data Science, Machine Learning, and Explainable AI.</description>
+    <description>Insights and technical essays by Dr. Udo Schlegel on Data Science, Machine Learning, and Explainable AI.</description>
     <language>en</language>
     <item>
       <title>Post-Hoc Explanations vs. Interpretable Models by Design on Time Series</title>
@@ -24,7 +24,7 @@
       <link>https://merowech-solutions.de/en/insights/bridging-the-gap-visual-explanations-time-series/</link>
       <guid>https://merowech-solutions.de/en/insights/bridging-the-gap-visual-explanations-time-series/</guid>
       <pubDate>Mon, 08 Dec 2025 09:00:00 +0000</pubDate>
-      <description>From Udo Schlegel’s December 2025 pitch talk for Munich Re &amp; MCML—how dense pixel visualizations (DAVOTS), global attribution projections, and counterfactual reprojections make black-box time-series models intelligible at dataset scale.</description>
+      <description>From my December 2025 pitch talk for Munich Re &amp; MCML—how dense pixel visualizations (DAVOTS), global attribution projections, and counterfactual reprojections make black-box time-series models intelligible at dataset scale.</description>
     </item>
     <item>
       <title>Fundamental Rights Impact Assessments (FRIA) for High-Risk AI: From VIKING &amp; DIN SPEC 91517 to Automated Workflows</title>
@@ -38,7 +38,7 @@
       <link>https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/</link>
       <guid>https://merowech-solutions.de/en/insights/visual-explainable-ai-for-time-series-dissertation/</guid>
       <pubDate>Fri, 20 Dec 2024 09:00:00 +0000</pubDate>
-      <description>How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.</description>
+      <description>How my doctoral dissertation at the University of Konstanz shapes how I audit, debug, and explain machine learning models in practice.</description>
     </item>
   </channel>
 </rss>

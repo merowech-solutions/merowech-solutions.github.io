@@ -1,6 +1,6 @@
 ---
 title: Visual Explainable AI für Zeitreihen: Attributionen, Counterfactuals und Modellvertrauen
-subtitle: Wie die Dissertation von Udo Schlegel an der Universität Konstanz unsere Beratungspraxis für erklärbares Machine Learning und Data Science prägt.
+subtitle: Wie meine Dissertation an der Universität Konstanz meine Arbeit für erklärbares Machine Learning und Data Science prägt.
 date: 2024-12-20
 date_label: DEZ 2024
 read_time: 11 MIN LESEZEIT
@@ -10,9 +10,9 @@ slug: visual-explainable-ai-fuer-zeitreihen-dissertation
 alt_slug: visual-explainable-ai-for-time-series-dissertation
 ---
 
-Bei Merowech Solutions ruht unsere Arbeit in **Machine Learning**, **Data Science** und **Explainable AI (XAI)** unmittelbar auf begutachteter wissenschaftlicher Forschung. Ein zentraler Baustein dieses Fundaments ist die Informatik-Dissertation von Udo Schlegel an der Universität Konstanz (Arbeitsgruppe Data Analysis and Visualization — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
+In meiner freiberuflichen Arbeit in **Machine Learning**, **Data Science** und **Explainable AI (XAI)** stütze ich mich unmittelbar auf begutachtete wissenschaftliche Forschung. Ein zentraler Baustein dieses Fundaments ist meine Informatik-Dissertation an der Universität Konstanz (Arbeitsgruppe Data Analysis and Visualization — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
 
-Tiefe neuronale Netze und moderne Ensemble-Verfahren erzielen auf sequenziellen und operativen Daten – von industrieller Sensortelemetrie und Energielastgängen bis hin zur medizinischen Diagnostik – herausragende Klassifikations- und Prognosegüten. Gleichzeitig bleibt ihre interne Entscheidungslogik häufig eine Black Box. Im Folgenden stellen wir die Kernergebnisse der Dissertation anhand konkreter Diagnosebeispiele vor und zeigen, wie wir diese Methodik heute in produktive Machine-Learning-Projekte einbringen (eine ergänzende empirische Benchmark-Studie auf industriellen Motorensignalen finden Sie in unserem Beitrag [Post-hoc-Erklärungen vs. Interpretable by Design für Zeitreihen](/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/)).
+Tiefe neuronale Netze und moderne Ensemble-Verfahren erzielen auf sequenziellen und operativen Daten – von industrieller Sensortelemetrie und Energielastgängen bis hin zur medizinischen Diagnostik – herausragende Klassifikations- und Prognosegüten. Gleichzeitig bleibt ihre interne Entscheidungslogik häufig eine Black Box. Im Folgenden stelle ich die Kernergebnisse der Dissertation anhand konkreter Diagnosebeispiele vor und zeige, wie ich diese Methodik heute in produktive Machine-Learning-Projekte einbringe (eine ergänzende empirische Benchmark-Studie auf industriellen Motorensignalen finden Sie in meinem Beitrag [Post-hoc-Erklärungen vs. Interpretable by Design für Zeitreihen](/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/)).
 
 :::callout Open-Access-Dissertation, Forschungsportal & Quellcode
 Die vollständige Dissertation ist frei zugänglich auf [KOPS (Universität Konstanz)](https://kops.uni-konstanz.de/entities/publication/4e108aaf-2cf9-4cfb-bc98-2730b512880b/full). Interaktive Übersichten und Publikationen finden Sie unter [time-series-xai.dbvis.de](https://time-series-xai.dbvis.de/), sämtliche PyTorch- und Visual-Analytics-Implementierungen unter [github.com/visual-xai-for-time-series](https://github.com/visual-xai-for-time-series).
@@ -46,13 +46,13 @@ Ein zentrales Ergebnis dieser Forschung betrifft die **Wahl des Perturbations-Re
 
 Gleichzeitig schützt der **ASI** davor, instabilen Erklärungen zu vertrauen. Durch geringfügiges, fachlich plausibles Signalrauschen (`x + ε₁`, `x + ε₂`), das die Vorhersage selbst unverändert lässt, misst ASI, ob eine Erklärungsmethode verlässlich dasselbe physikalische Motiv markiert oder aufgrund verrauschter Gradienten unkontrolliert über die Zeitachse springt:
 
-| Prüfdimension | Zentrale Forschungsfrage | Nutzen in unseren Beratungsprojekten |
+| Prüfdimension | Zentrale Forschungsfrage | Nutzen in meinen Beratungsprojekten |
 | --- | --- | --- |
 | Perturbations-Faithfulness | Sinkt die Modellkonfidenz erwartungsgemäß, wenn hoch relevante Zeitfenster durch realistische Referenzen ersetzt werden? | Schützt Ihr Team vor trügerischen, ungeprüften Post-hoc-Heatmaps |
 | Attributionsstabilität (ASI) | Bleiben Erklärungen unter geringfügigen, fachlich plausiblen Signalvariationen konsistent? | Trennt echte gelernte Signalmuster von instabilen Gradienten-Artefakten |
 | Visuelle Kodierung | Wie lassen sich Relevanzen über einzelne Kurven und große Datensätze hinweg verzerrungsfrei darstellen? | Dense-Pixel-Ansichten und abgestimmte Linienkodierungen verhindern Fehlinterpretationen |
 
-In unseren Modell-Audits bei Merowech Solutions übertragen wir genau diesen Prüfstandard auf **tabellarische ebenso wie auf sequenzielle Machine-Learning-Systeme**: Keine Erklärungsoberfläche geht ohne quantitative Verifikation in den Betrieb.
+In meinen Modell-Audits übertrage ich genau diesen Prüfstandard auf **tabellarische ebenso wie auf sequenzielle Machine-Learning-Systeme**: Keine Erklärungsoberfläche geht ohne quantitative Verifikation in den Betrieb.
 
 ## 3. Attributionen („Warum?“) und Counterfactuals („Was-wäre-wenn?“) vereinen
 
@@ -65,7 +65,7 @@ Das konkrete Diagnosebeispiel in Abbildung 4 verdeutlicht diesen Mehrwert für e
 1. **Case A — Fachlich konsistentes Modell:** Das Attributionsband markiert genau `t = 175–245`, und das minimale Counterfactual `x′` glättet ausschließlich diese Störschwingung – wodurch `p(Anomaly)` von `0,94` auf `0,42` (*Normal*) fällt. Beide Sichten bestätigen das physikalische Muster und machen sichtbar, ab welcher Amplitudenreduktion die Entscheidungsschwelle unterschritten wird.
 2. **Case B — Entlarvter *Clever-Hans*-Shortcut:** Die Messung enthält denselben physikalischen Defekt bei `t = 175–245`, weist aber zusätzlich eine kleine Kalibrierungsstufe am Aufzeichnungsstart (`t = 5–40`) auf. Hier konzentriert sich die Attribution auf `t = 5–40`, und ein Counterfactual, das lediglich diesen Startbereich begradigt, kippt das Urteil auf *Normal* (`p = 0,39`), obwohl der reale Fehler unverändert vorliegt. Reine Testgenauigkeit hätte diese Scheinkorrelation nie aufgedeckt.
 
-Damit Counterfactuals über Laborbenchmarks hinaus belastbar bleiben, formuliert die Dissertation vier Qualitätskriterien, die wir konsequent in Audit- und Entwicklungsprojekten anlegen:
+Damit Counterfactuals über Laborbenchmarks hinaus belastbar bleiben, formuliert die Dissertation vier Qualitätskriterien, die ich konsequent in Audit- und Entwicklungsprojekten anlege:
 
 - **Validität:** Die angepasste Zeitreihe `x′` überquert zuverlässig die Entscheidungsgrenze zur gewünschten Zielklasse.
 - **Nähe & Sparsamkeit:** Änderungen bleiben amplitudenseitig minimal und auf ein kompaktes Zeitfenster begrenzt.
@@ -86,9 +86,9 @@ In einem typischen Modell-Audit ermöglicht dieser Verbund eine systematische Ur
 2. **Gemeinsame Muster per Dense-Pixel-Matrix erkennen:** Indem jeder Zyklus dieses `38`-Elemente-Clusters als dichte Pixelzeile übereinanderliegt, werden `11.400` Zeitpunkte auf einen Blick vergleichbar. Ein ausgeprägter vertikaler Terrakotta-Streifen bei `t = 15–45` zeigt sofort, dass alle `38` Fehlklassifikationen auf dasselbe Zeitfenster zurückgehen.
 3. **Ursache lokal verifizieren:** Ein Klick auf den repräsentativen **Zyklus #14** blendet das lokale Attributionsband samt Counterfactual-Verlauf ein und bestätigt einen Anlauf-Kalibrierungsspike zu Schichtbeginn, der gezielt bereinigt werden kann.
 
-## 5. Wie diese Forschung unsere Mandate bei Merowech Solutions stärkt
+## 5. Wie diese Forschung meine freiberufliche Praxis stärkt
 
-Während die Zeitreihenklassifikation in der Dissertation als anspruchsvolles Prüffeld diente, prägt die zugrunde liegende Methodik – **quantitative XAI-Validierung, kontrastives Counterfactual-Auditing und nutzerzentrierte Visual Analytics** – heute unsere gesamte Beratungspraxis in Data Science und Machine Learning:
+Während die Zeitreihenklassifikation in der Dissertation als anspruchsvolles Prüffeld diente, prägt die zugrunde liegende Methodik – **quantitative XAI-Validierung, kontrastives Counterfactual-Auditing und nutzerzentrierte Visual Analytics** – heute meine gesamte Beratungspraxis in Data Science und Machine Learning:
 
 - **Predictive Maintenance & Akustik-/Schwingungsdiagnostik:** Validierung tiefer und Shapelet-basierter Sensorklassifikatoren mittels Perturbations- und ASI-Checks, damit Instandhaltungsteams Alarme sicher auf echten Verschleiß statt auf Sensor-Drift oder Prüfstandsresonanzen zurückführen.
 - **Energielast-, Bedarfs- & tabellarisches operatives ML:** Auditierung von Gradient-Boosted-Trees und neuronalen Prognosemodellen mit kombinierten Attributionen und realistischen *What-If*-Counterfactuals zur Aufdeckung saisonaler Data Leakages.

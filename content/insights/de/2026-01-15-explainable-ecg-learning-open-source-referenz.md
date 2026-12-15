@@ -64,7 +64,7 @@ Vor der Zuweisung zur toroidalen `8×8`- oder `16×16`-SOM werden die normierten
 Auch wenn EKG-Kurven hier als offener Benchmark dienen, lassen sich die Architekturprinzipien unmittelbar auf **industrielle Sensortelemetrie, Predictive Maintenance, Energieprognosen und regulierte Medizin-KI** übertragen:
 
 1. **Datenqualität systematisch vorab prüfen:** Versionierte Qualitäts- und Fehlerlabels je Messung decken Resampling-Fehler, Sentinel-Werte und Störsignale auf, bevor sie Klassifikatoren verfälschen.
-2. **Erklärbarkeit und Entkopplung in die Architektur integrieren:** Sowohl klinische Concept Bottlenecks (`ecg-heartbeat-cbm`, passend zu unseren Erkenntnissen bei [FordA-Concept-Bottlenecks](/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/)) als auch Kreuzkovarianz-Residualisierung (`ecg-som`) übertreffen unter Domain-Shift vergleichbare Black-Box-Modelle.
+2. **Erklärbarkeit und Entkopplung in die Architektur integrieren:** Sowohl klinische Concept Bottlenecks (`ecg-heartbeat-cbm`, passend zu meinen Erkenntnissen bei [FordA-Concept-Bottlenecks](/de/insights/post-hoc-vs-interpretable-by-design-zeitreihen-xai/)) als auch Kreuzkovarianz-Residualisierung (`ecg-som`) übertreffen unter Domain-Shift vergleichbare Black-Box-Modelle.
 3. **Interaktive Evidenz statt statischer Tabellen liefern:** Vorgebaute Explorer und Grenzunsicherheitskurven geben Fachärzten, Ingenieuren und Prüfern nach **EU AI Act Artikel 27** ([FRIA-Workflows](/de/insights/grundrechte-folgenabschaetzung-hochrisiko-ki/)) belastbare Kontrolle auf Ebene einzelner Signale.
 
 ### Open-Source-Repositories & Live-Explorer

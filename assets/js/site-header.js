@@ -12,7 +12,7 @@ const NAV_I18N = {
     langLabel: "Switch website language to German",
     items: [
       { label: "Overview", href: "/en/", match: (p) => p === "/" || p === "/index.html" || p === "/en/" || p === "/en/index.html" },
-      { label: "Services", href: "/en/services/machine-learning/", match: (p) => p.startsWith("/en/services/") },
+      { label: "Expertise", href: "/en/services/machine-learning/", match: (p) => p.startsWith("/en/services/") },
       { label: "Insights", href: "/en/insights/", match: (p) => p.startsWith("/en/insights/") },
       { label: "About", href: "/en/about/", match: (p) => p.startsWith("/en/about/") },
       { label: "Contact", href: "/en/contact/", match: (p) => p.startsWith("/en/contact/") }
@@ -29,9 +29,9 @@ const NAV_I18N = {
     langLabel: "Sprache auf Englisch umstellen",
     items: [
       { label: "Übersicht", href: "/de/", match: (p) => p === "/de/" || p === "/de/index.html" },
-      { label: "Leistungen", href: "/de/leistungen/machine-learning/", match: (p) => p.startsWith("/de/leistungen/") },
+      { label: "Schwerpunkte", href: "/de/leistungen/machine-learning/", match: (p) => p.startsWith("/de/leistungen/") },
       { label: "Insights", href: "/de/insights/", match: (p) => p.startsWith("/de/insights/") },
-      { label: "Über uns", href: "/de/ueber-uns/", match: (p) => p.startsWith("/de/ueber-uns/") },
+      { label: "Über mich", href: "/de/ueber-mich/", match: (p) => p.startsWith("/de/ueber-mich/") },
       { label: "Kontakt", href: "/de/kontakt/", match: (p) => p.startsWith("/de/kontakt/") }
     ]
   }

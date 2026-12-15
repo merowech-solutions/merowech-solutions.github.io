@@ -24,7 +24,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = "https://merowech-solutions.de"
 BRAND_NAME = "Merowech Solutions"
-EMAIL = "contact@merowech-solutions.de"
+EMAIL = "udo@merowech-solutions.de"
 LINKEDIN_URL = "https://www.linkedin.com/in/udo-schlegel/"
 LINKEDIN_LABEL = "linkedin.com/in/udo-schlegel"
 
@@ -296,9 +296,9 @@ def render_article_page(lang: str, meta: Dict[str, str], body_html: str, toc: Li
         else "Working on a related machine learning or XAI challenge?"
     )
     cta_body = (
-        "Schreiben Sie uns direkt per E-Mail oder vernetzen Sie sich auf LinkedIn für ein unverbindliches Fachgespräch."
+        "Schreiben Sie mir direkt per E-Mail oder vernetzen Sie sich auf LinkedIn für ein unverbindliches Fachgespräch."
         if is_de
-        else "Reach out directly via email or connect on LinkedIn for a straightforward technical discussion."
+        else "Reach out to me directly via email or connect on LinkedIn for a straightforward technical discussion."
     )
     copy_label = "E-Mail kopieren" if is_de else "Copy email"
 
@@ -316,9 +316,10 @@ def render_article_page(lang: str, meta: Dict[str, str], body_html: str, toc: Li
             "datePublished": meta["date"],
             "inLanguage": lang,
             "author": {
-                "@type": "Organization",
-                "name": BRAND_NAME,
-                "url": ORIGIN,
+                "@type": "Person",
+                "name": "Udo Schlegel",
+                "url": f"{ORIGIN}/en/about/",
+                "sameAs": [LINKEDIN_URL],
             },
             "publisher": {
                 "@type": "Organization",
@@ -400,20 +401,20 @@ def render_insights_index(lang: str, posts: List[Dict[str, str]]) -> str:
     rss_href = f"/{lang}/insights/rss.xml"
 
     title = (
-        f"Insights & Fachbeiträge — {BRAND_NAME}"
+        f"Insights — Dr. Udo Schlegel | {BRAND_NAME}"
         if is_de
-        else f"Insights & Technical Essays — {BRAND_NAME}"
+        else f"Insights — Dr. Udo Schlegel | {BRAND_NAME}"
     )
     desc = (
-        "Fachbeiträge aus Forschung und Praxis zu Machine Learning, Data Science, Explainable AI (XAI), Zeitreihenanalyse und GenAI."
+        "Meine Insights zu Data Science, Machine Learning, Explainable AI (XAI), Zeitreihen und vertrauenswürdiger KI – mit Code, Vorträgen und Erfahrungen aus Forschung und freiberuflicher Beratung."
         if is_de
-        else "Notes and technical deep-dives from research and applied practice on Machine Learning, Data Science, Explainable AI (XAI), Time Series, and GenAI."
+        else "My insights on Data Science, Machine Learning, Explainable AI (XAI), Time Series, and trustworthy AI—sharing code, talks, and lessons from research and freelance consulting."
     )
-    kicker = "INSIGHTS & PUBLIKATIONEN" if is_de else "INSIGHTS & PUBLICATIONS"
+    kicker = "INSIGHTS & NOTIZEN" if is_de else "INSIGHTS & NOTES"
     h1 = (
-        "Methodische Notizen aus Machine Learning, Data Science & Explainable AI."
+        "Persönliche Notizen, Forschungseinblicke & Praxisbeiträge zu ML & XAI."
         if is_de
-        else "Methodological notes from Machine Learning, Data Science & Explainable AI."
+        else "Personal notes, research deep-dives & practical ML essays."
     )
     toolbar_label = "Themenfilter" if is_de else "Topic filter"
     rss_label = "RSS-Feed abonnieren ↗" if is_de else "Subscribe via RSS ↗"
@@ -490,14 +491,14 @@ def render_insights_index(lang: str, posts: List[Dict[str, str]]) -> str:
 def render_rss(lang: str, posts: List[Dict[str, str]]) -> str:
     is_de = lang == "de"
     title = (
-        f"{BRAND_NAME} — Insights (Deutsch)"
+        f"{BRAND_NAME} · Udo Schlegel — Insights (Deutsch)"
         if is_de
-        else f"{BRAND_NAME} — Insights (English)"
+        else f"{BRAND_NAME} · Udo Schlegel — Insights (English)"
     )
     desc = (
-        "Fachbeiträge zu Data Science, Machine Learning und Explainable AI."
+        "Insights und Fachbeiträge von Dr. Udo Schlegel zu Data Science, Machine Learning und Explainable AI."
         if is_de
-        else "Technical essays on Data Science, Machine Learning, and Explainable AI."
+        else "Insights and technical essays by Dr. Udo Schlegel on Data Science, Machine Learning, and Explainable AI."
     )
     items = []
     for p in posts:
@@ -546,7 +547,7 @@ def build_sitemap(en_posts: List[Dict[str, str]], de_posts: List[Dict[str, str]]
         "/en/insights/",
         "/de/insights/",
         "/en/about/",
-        "/de/ueber-uns/",
+        "/de/ueber-mich/",
         "/en/contact/",
         "/de/kontakt/",
     ]

@@ -1,6 +1,6 @@
 ---
 title: Visual Explainable AI for Time Series: Attributions, Counterfactuals, and Model Trust
-subtitle: How Udo Schlegel’s doctoral dissertation at the University of Konstanz shapes how we audit, debug, and explain machine learning models in practice.
+subtitle: How my doctoral dissertation at the University of Konstanz shapes how I audit, debug, and explain machine learning models in practice.
 date: 2024-12-20
 date_label: DEC 2024
 read_time: 11 MIN READ
@@ -10,9 +10,9 @@ slug: visual-explainable-ai-for-time-series-dissertation
 alt_slug: visual-explainable-ai-fuer-zeitreihen-dissertation
 ---
 
-At Merowech Solutions, our approach to **Machine Learning**, **Data Science**, and **Explainable AI (XAI)** rests directly on peer-reviewed research. A cornerstone of that foundation is Udo Schlegel’s doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
+My approach to **Machine Learning**, **Data Science**, and **Explainable AI (XAI)** as an independent consultant rests directly on peer-reviewed research. A cornerstone of that foundation is my doctoral dissertation in Computer Science at the University of Konstanz (Data Analysis and Visualization Group — DBVIS): ***Visual Explainable AI for Time Series Classification: The potential of attributions and counterfactuals***.
 
-Deep neural networks and modern ensemble architectures achieve state-of-the-art accuracy on sequential and operational data—from industrial sensor telemetry and energy load profiles to medical diagnostics. Yet their internal decision logic remains largely opaque, limiting trust in high-stakes environments. Below, we walk through the core scientific contributions of the dissertation, illustrate each methodology with concrete diagnostic examples, and show how we translate these ideas into production Machine Learning consulting (for a complementary hands-on benchmark on industrial sensor waves, see our empirical study comparing [post-hoc explanations and interpretable-by-design models](/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/)).
+Deep neural networks and modern ensemble architectures achieve state-of-the-art accuracy on sequential and operational data—from industrial sensor telemetry and energy load profiles to medical diagnostics. Yet their internal decision logic remains largely opaque, limiting trust in high-stakes environments. Below, I walk through the core scientific contributions of the dissertation, illustrate each methodology with concrete diagnostic examples, and show how I translate these ideas into production Machine Learning consulting (for a complementary hands-on benchmark on industrial sensor waves, see my empirical post comparing [post-hoc explanations and interpretable-by-design models](/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/)).
 
 :::callout Open-Access Dissertation, Interactive Portal & Code
 Explore the full open-access thesis on [KOPS (University of Konstanz)](https://kops.uni-konstanz.de/entities/publication/4e108aaf-2cf9-4cfb-bc98-2730b512880b/full), browse interactive visual demonstrations at [time-series-xai.dbvis.de](https://time-series-xai.dbvis.de/), and inspect the accompanying PyTorch and visual analytics repositories at [github.com/visual-xai-for-time-series](https://github.com/visual-xai-for-time-series).
@@ -52,7 +52,7 @@ At the same time, **ASI** prevents teams from trusting brittle explanations. By 
 | Attribution Stability (ASI) | Do explanations remain consistent under minor, domain-plausible perturbations? | Separates genuine learned motifs from noisy gradient artifacts |
 | Visual Encoding | How should attributions be rendered across single series and large cohorts? | Dense pixel views and enhanced line encodings prevent misinterpretation |
 
-In our client audits at Merowech Solutions, this verification-first mindset applies across **both tabular Machine Learning and temporal models**: we never deploy an explanation interface without quantitatively measuring faithfulness and stability first.
+In my client audits, this verification-first mindset applies across **both tabular Machine Learning and temporal models**: I never deploy an explanation interface without quantitatively measuring faithfulness and stability first.
 
 ## 3. Combining Attributions ("Why?") with Counterfactuals ("What-If?")
 
@@ -65,7 +65,7 @@ Consider a concrete anomaly-detection example from Figure 4, where a deep classi
 1. **Case A — Domain-aligned decision:** The attribution band highlights `t = 175–245`, and the minimal counterfactual `x′` smoothly suppresses only that abnormal oscillation—lowering `p(Anomaly)` from `0.94` to `0.42` (*Normal*). Both views agree on the physical fault and even quantify the amplitude tolerance that separates healthy operation from an alarm.
 2. **Case B — *Clever-Hans* shortcut uncovered:** Visually, the signal contains the same defect at `t = 175–245` plus a minor sensor calibration step at recording start (`t = 5–40`). Here, attributions concentrate on `t = 5–40`, and a counterfactual that merely flattens those opening steps flips the class to *Normal* (`p = 0.39`) while leaving the actual fault untouched. An accuracy metric alone would never have caught that the classifier learned a preprocessing artifact instead of machine physics.
 
-To ensure generated counterfactuals remain useful outside toy benchmarks, the dissertation formalizes four design criteria that guide our implementation work:
+To ensure generated counterfactuals remain useful outside toy benchmarks, the dissertation formalizes four design criteria that guide my implementation work:
 
 - **Validity:** The edited trace `x′` reliably crosses the classifier’s decision boundary to the target class.
 - **Proximity & Sparsity:** Modifications remain minimal in amplitude and localized to a compact temporal window rather than rewriting the entire sequence.
@@ -86,9 +86,9 @@ In practice, this coordinated workflow lets analysts diagnose systemic issues in
 2. **Expose shared patterns via Dense Pixel views:** Plotting every cycle in that `38`-record pocket as a single pixel row collapses `11,400` timestamps into one glanceable matrix. A crisp vertical terracotta stripe at `t = 15–45` reveals immediately that all `38` errors share the exact same temporal focus.
 3. **Verify root causes locally:** Selecting a representative trace such as **Cycle #14** pairs its raw attribution band with a counterfactual trace, confirming a shift warm-up calibration spike that can be trimmed or normalized before retraining.
 
-## 5. How This Research Powers Our Work at Merowech Solutions
+## 5. How This Research Powers My Freelance Practice
 
-While sequential classification served as the demanding scientific testbed of the dissertation, its underlying principles—**quantitative XAI verification, contrastive counterfactual auditing, and local-to-global visual diagnostics**—translate directly across our **Data Science**, **Machine Learning**, and **Explainable AI** engagements:
+While sequential classification served as the demanding scientific testbed of the dissertation, its underlying principles—**quantitative XAI verification, contrastive counterfactual auditing, and local-to-global visual diagnostics**—translate directly across my **Data Science**, **Machine Learning**, and **Explainable AI** engagements:
 
 - **Predictive maintenance & acoustic/vibration diagnostics:** Verifying deep and shapelet-based sensor classifiers against perturbation and ASI checks so engineering teams can trace alarms to genuine mechanical wear rather than sensor drift or fixture resonance.
 - **Energy load, demand & tabular operational ML:** Auditing boosted trees and temporal neural forecasters with paired feature attributions and realistic *what-if* counterfactuals to detect seasonal data leakage and calibrate operating thresholds.

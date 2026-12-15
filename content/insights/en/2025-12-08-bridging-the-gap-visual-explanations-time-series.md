@@ -1,6 +1,6 @@
 ---
 title: Bridging the Gap: Extracting and Communicating Visual Explanations for Time Series Models
-subtitle: From Udo Schlegel’s December 2025 pitch talk for Munich Re & MCML—how dense pixel visualizations (DAVOTS), global attribution projections, and counterfactual reprojections make black-box time-series models intelligible at dataset scale.
+subtitle: From my December 2025 pitch talk for Munich Re & MCML—how dense pixel visualizations (DAVOTS), global attribution projections, and counterfactual reprojections make black-box time-series models intelligible at dataset scale.
 date: 2025-12-08
 date_label: DEC 2025
 read_time: 10 MIN READ
@@ -12,7 +12,7 @@ alt_slug: luecke-schliessen-visuelle-erklaerungen-zeitreihen
 
 Sequential telemetry—from wind-turbine sensor streams and industrial vibration logs to ECG waveforms and financial risk indicators—is everywhere across modern operations. Deep learning models excel at extracting predictive patterns from these sequences, yet understanding *how* a trained model reaches its decisions remains difficult. Finding learned temporal patterns mathematically is already challenging; **communicating them clearly to engineers, actuaries, and decision-makers is often even harder**.
 
-Drawing on Udo Schlegel’s December 8, 2025 pitch talk for **Munich Re & the Munich Center for Machine Learning (MCML)**—*Bridging the Gap: Extracting and Communicating Explanations for Time Series Models*—this insight walks through practical visual analytics workflows that scale local XAI explanations to entire datasets and turn counterfactual edits into global diagnostic evidence.
+Drawing on my December 8, 2025 pitch talk for **Munich Re & the Munich Center for Machine Learning (MCML)**—*Bridging the Gap: Extracting and Communicating Explanations for Time Series Models*—this insight walks through practical visual analytics workflows that scale local XAI explanations to entire datasets and turn counterfactual edits into global diagnostic evidence.
 
 :::callout Interactive Live Prototypes & Research Portal
 Explore the interactive [DAVOTS Dense Attribution Workspace](https://davots.time-series-xai.dbvis.de/), experiment with combined attribution and counterfactual projections in [Visual Explanations on Time Series](https://visual-explanations.time-series-xai.dbvis.de/), and browse all open-source tools and publications at [time-series-xai.dbvis.de](https://time-series-xai.dbvis.de/).
@@ -42,7 +42,7 @@ On an unsorted dataset, those dense pixels look like static noise (`Figure 1B`).
 
 ## 3. Global Summary Exploration: Comparing Projection Spaces
 
-Dense pixel matrices excel at surfacing temporal structure, while dimensionality reduction helps analysts compare *global decision geometry* across competing feature and explanation representations. By projecting an entire dataset via **PCA**, **t-SNE**, and **UMAP** across raw time series, frequency spectra (`FFT`), `model-logits`, and seven attribution extractors (Occlusion, `grad*input`, DeepLIFT, Integrated Gradients, Shapley Sampling, and LIME), we can score class separability quantitatively using a **Cluster Score (`CS`)**.
+Dense pixel matrices excel at surfacing temporal structure, while dimensionality reduction helps analysts compare *global decision geometry* across competing feature and explanation representations. By projecting an entire dataset via **PCA**, **t-SNE**, and **UMAP** across raw time series, frequency spectra (`FFT`), `model-logits`, and seven attribution extractors (Occlusion, `grad*input`, DeepLIFT, Integrated Gradients, Shapley Sampling, and LIME), I score class separability quantitatively using a **Cluster Score (`CS`)**.
 
 ![Three-by-nine projection matrix comparing PCA, t-SNE, and UMAP across raw signals, FFT, model logits, and six attribution extractors](/assets/img/insights/bridging-gap/global-projection-matrix.png "Figure 4 — Global 2D projection comparison across PCA, t-SNE, and UMAP: projecting raw waves (CS = 0.08–0.26) or FFT spectra (CS = 0.28–0.48) leaves classes entangled, whereas attribution spaces such as Shapley Sampling, Occlusion, and LIME reach Cluster Scores between 0.71 and 1.00.")
 
@@ -62,15 +62,15 @@ Once a global projection flags a suspicious outlier—for example, misclassified
 
 ![Global IPCA reprojection comparing model-logits and DeepLIFT spaces as counterfactual cf-41 crosses the decision boundary](/assets/img/insights/bridging-gap/counterfactual-reprojection-id41.png "Figure 6 — Reprojecting counterfactual cf-41 back into global IPCA views: in DeepLIFT attribution space (right, CS = 0.83), the trajectory bridges cleanly across separated class clusters, revealing both local edit magnitude and global class alignment.")
 
-Combining local counterfactuals with global reprojection ensures engineers never over-interpret a single plot: we immediately see whether a minimal fix moves the sample into a genuinely dense in-distribution region or merely across a fragile local boundary.
+Combining local counterfactuals with global reprojection ensures engineers never over-interpret a single plot: analysts immediately see whether a minimal fix moves the sample into a genuinely dense in-distribution region or merely across a fragile local boundary.
 
 ## 5. Key Takeaways for Production ML & Risk Analytics
 
-As summarized at the close of the Munich Re & MCML pitch talk, four practical lessons govern how we build trustworthy sequential and operational Machine Learning systems at Merowech Solutions:
+As summarized at the close of the Munich Re & MCML pitch talk, four practical lessons govern how I build trustworthy sequential and operational Machine Learning systems as a freelance consultant:
 
 - **Deep models perform strongly on time series—until validation lags:** Neural networks and gradient ensembles capture subtle multi-scale patterns, but standard accuracy metrics cannot detect spurious shortcuts.
 - **XAI extracts learned patterns—yet visualization dictates adoption:** Algorithmic attributions only create organizational value when encoded visually so domain specialists, risk officers, and engineers can reason over cohorts together.
-- **Uniting algorithms with coordinated views closes the understanding gap:** Linking **dense pixel matrices**, **global attribution projections**, and **reprojected counterfactuals** connects dataset-wide strategy audits with millimeter-level signal inspection—forming a practical bridge between [post-hoc vs. interpretable-by-design modeling](/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/), [EU AI Act FRIA governance](/en/insights/fundamental-rights-impact-assessment-high-risk-ai/), and our foundational [Time-Series XAI dissertation research](/en/insights/visual-explainable-ai-for-time-series-dissertation/).
+- **Uniting algorithms with coordinated views closes the understanding gap:** Linking **dense pixel matrices**, **global attribution projections**, and **reprojected counterfactuals** connects dataset-wide strategy audits with millimeter-level signal inspection—forming a practical bridge between [post-hoc vs. interpretable-by-design modeling](/en/insights/post-hoc-vs-interpretable-by-design-time-series-xai/), [EU AI Act FRIA governance](/en/insights/fundamental-rights-impact-assessment-high-risk-ai/), and my foundational [Time-Series XAI dissertation research](/en/insights/visual-explainable-ai-for-time-series-dissertation/).
 
 ### Primary References & Interactive Demos
 
