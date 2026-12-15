@@ -24,7 +24,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = "https://merowech-solutions.de"
 BRAND_NAME = "Merowech Solutions"
-EMAIL = "udo@merowech-solutions.de"
+EMAIL = "contact@merowech-solutions.de"
 LINKEDIN_URL = "https://www.linkedin.com/in/udo-schlegel/"
 LINKEDIN_LABEL = "linkedin.com/in/udo-schlegel"
 
